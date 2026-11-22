@@ -2,6 +2,8 @@
 
 Skills for coding agents, and the root operating contract they work under.
 
+Whether a skill helps is measured: the same model does the same task without the skill and with it. The results, with every task, checklist and answer, are on the [benchmark page](https://erikhazzard.github.io/vasir-benchmarks/). A skill with no results yet is listed there as not measured.
+
 | Path | What it is |
 | --- | --- |
 | [skills/](skills/) | One folder per skill. Each has a `SKILL.md` and the references, templates and scripts it needs. |
