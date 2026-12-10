@@ -14,7 +14,7 @@
 <!-- vasir:engineering-doctrine-inserts:start -->
 # Backend Development Canon
 
-Scope: all backend runtime code and its infrastructure in this repo. Root §1 precedence and ownership bind: this insert may name backend risks, authority environments, and credible fidelity seams; it may not automatically require tests, evals, harnesses, artifacts, audits, or postmortems. Narrower law refines only its owned surface. Laws live here once — other sections cite them.
+Scope: all backend runtime code and its infrastructure in this repo. Root precedence and ownership (`How We Work`) bind: this insert may name backend risks, authority environments, and credible fidelity seams; it may not automatically require tests, evals, harnesses, artifacts, audits, or postmortems. Narrower law refines only its owned surface. Laws live here once — other sections cite them.
 
 ---
 
@@ -204,7 +204,7 @@ Before editing infrastructure, read: `infra/README.md`, `infra/AGENTS.md`.
 
 ## 10. Backend Testing
 
-Backend behavior changes require risk-preserving confidence, not integration tests by default. Boundary-crossing risks — serialization, permissions, persistence, queues/workers, async/error behavior, dependency semantics, delivery/order/idempotency, or producer/consumer compatibility — identify where a contract/integration proof may be credible; root §5's proportional-proof rule decides whether a new durable test is worth adding. Pure local behavior may use existing/focused proof; mechanical/static changes may need only inspection. Add nothing when existing evidence catches the meaningful failure.
+Backend behavior changes require risk-preserving confidence, not integration tests by default. Boundary-crossing risks — serialization, permissions, persistence, queues/workers, async/error behavior, dependency semantics, delivery/order/idempotency, or producer/consumer compatibility — identify where a contract/integration proof may be credible; the root proportional-proof rule (`Work Specs & Proof`) decides whether a new durable test is worth adding. Pure local behavior may use existing/focused proof; mechanical/static changes may need only inspection. Add nothing when existing evidence catches the meaningful failure.
 
 Rules:
 

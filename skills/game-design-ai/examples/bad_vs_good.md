@@ -26,7 +26,7 @@ Good:
 The enemy should feel cautious, readable, and punishable. Use a behavior tree for sequencing combat flow, but place tactical choice inside a utility selector because cover, attack, flank, and retreat are continuous tradeoffs. Required primitives are cover quality, exposure time, line-of-sight confidence, flank route risk, active attacker budget, and player reload/opportunity windows. Hard invariants prevent shooting before perception delay, choosing unreachable cover, or exceeding squad pressure budget. The director assigns active attackers and staggers grenades. Debug views show cover scores, current role, utility scores, target confidence, and veto reasons. Tests cover no-wallhack, reaction delay, blocked cover fallback, dogpile cap, and replay determinism.
 ```
 
-## Example 2: ML hype
+## Example 2: ML hype (for player-facing enemies/NPCs)
 
 Bad:
 
@@ -48,7 +48,7 @@ No fallback.
 Good:
 
 ```text
-Default to deterministic utility/HTN behavior because the game needs designer control, replay determinism, and readable difficulty. Use offline simulation/autoplay agents to tune thresholds and discover exploits. Consider RL only for a separate nightmare bot or development tool if training cost, interpretability, and reproducibility are acceptable.
+Default to deterministic utility/HTN behavior because player-facing enemies need designer control, replay determinism, and readable difficulty. Use offline simulation/autoplay agents to tune thresholds and discover exploits. If the user's explicit goal is to train a learned RL policy or competitive self-play bot, state that RL training pipelines sit outside this skill and contribute only the observation/fairness boundaries, legal invariants, scripted baselines, and deterministic replay/exploit checks.
 ```
 
 ## Example 3: Natural language too vague

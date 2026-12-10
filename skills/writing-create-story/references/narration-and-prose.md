@@ -103,7 +103,11 @@ For a lore-heavy paragraph, identify the piece needed now, the pleasure offered 
 
 ## Embodied writing
 
-Replace a generic label when the specific experience matters. Palahniuk's unpacking exercises are useful temporary constraints; they are not permanent bans on “thought,” “felt,” “knew,” “was,” or similes. Try withholding the label long enough to discover the material you would otherwise skip.
+Replace a generic label with concrete physical experience when the moment matters. Unpacking exercises—withholding abstract labels like "nervous", "realized", or "angry" to render embodied conduct instead—sharpen dramatic prose dramatically, while still permitting plain direct interiority when compression serves the scene better.
+
+**Cut two signature prose tells before finishing:**
+- **Narrator worksheet-decoding:** Never follow a tense gesture or choice with a summarizing interior sentence that explains what the gesture meant or lays out the dilemma like a flowchart (*"Refuse the payment and the restaurant closes; send it and the fraud becomes hers"*). Trust the concrete clock, object, and faces in the room to carry the bind.
+- **Stock visceral clichés:** Cut prefabricated body-shorthand at turning points (*"something cold slipped behind her ribs"*, *"a deadbolt clicked shut in her chest"*, *"a muscle feathered in his jaw"*, *"breath caught in her throat"*). Find a fresh physical perception belonging uniquely to this person and this room.
 
 Before:
 
@@ -199,4 +203,4 @@ Choose one experiment that answers the current problem, then return to the passa
 
 Finish with the language the user asked for. Craft commentary should explain an actual consequential choice; it should not bury a short piece beneath its own workshop notes.
 
-Source basis: the local narration-and-language synthesis; Palahniuk's craft essays, physical PDF pp. 16–18, 25–27, 49–52, 59–61, 75–84, 98–101, and 108–111; McKee's Dialogue, pp. 32–33, 38–41, and 78–87. The examples and revision experiments here are original applications. See [sources-and-lineage.md](sources-and-lineage.md); the essays' absolute prohibitions and physiological claims are not adopted as universal rules.
+See [sources-and-lineage.md](sources-and-lineage.md) for provenance and source distinctions.

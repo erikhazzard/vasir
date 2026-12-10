@@ -149,6 +149,8 @@ Look for:
 
 Do not merge materials when independent render state is semantically required. Compare shared programs plus per-object/instance data against compatible specialized groups in the existing passes. Include upload and submission costs, conditional shader coherence, indexing, compiled register demand, and specialization's compilation/warmup/state-switching costs. Fewer draws or variants alone do not establish a win.
 
+For custom `WebGLRenderer` `ShaderMaterial`s using the default `glslVersion` (not `RawShaderMaterial`, explicit `glslVersion: THREE.GLSL3`, or `WebGPURenderer`/TSL), place `#include <tonemapping_fragment>` immediately before `#include <colorspace_fragment>` when you want per-fragment linear HDR output to roll off cleanly before sRGB conversion (it stays a no-op under `NoToneMapping`; note that multi-draw additive framebuffer overlap still happens after fragment output unless tone-mapped in an HDR post pass).
+
 ## 5. Batching and instancing eligibility
 
 Batching is a representation and invalidation decision, not merely a draw-call reduction.
@@ -167,6 +169,8 @@ Use when objects can share geometry, material/program, attribute layout, and com
 - transparent ordering
 - shadows and alternate-pass participation
 - lifecycle/capacity behavior
+- Hide empty `InstancedMesh` pools (`visible = false` when `count === 0`) and restore visibility on refill. Visible empty pools can reach draw setup while adding zero to `renderer.info.render.calls`.
+  `WebGLRenderer.compile()` visits hidden meshes. Allocate `instanceColor` before warmup if the live pool uses per-instance colors.
 - whether full instance-buffer uploads erase the CPU win
 
 ### `BatchedMesh` candidate

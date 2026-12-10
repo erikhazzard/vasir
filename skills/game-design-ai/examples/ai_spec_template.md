@@ -1,6 +1,6 @@
 # Example Template: Game AI Design Spec
 
-Use this template when the user asks for a concrete AI design.
+Use this template when the user asks for a full formal AI design (`full_design` mode). Omit sections that do not apply rather than padding with `N/A`, and run [checklists/final_review.md](../checklists/final_review.md) privately before delivering instead of printing a self-graded audit section.
 
 ```text
 # Game AI Design
@@ -100,15 +100,4 @@ Natural-language explanation plus pseudocode.
 - Data structures:
 - Integration concerns:
 - Open questions:
-
-## 13. Final Audit
-- Player experience explicit:
-- Primitives identified:
-- World queries specified:
-- Hard/soft split clear:
-- Architecture justified:
-- Director evaluated:
-- Difficulty/personality tunable:
-- Tests/debug included:
-- Assumptions labeled:
 ```

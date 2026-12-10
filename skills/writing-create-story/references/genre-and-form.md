@@ -46,6 +46,8 @@ In revision, remove one supporting strand temporarily. If the central encounter 
 
 ## Novels and novellas
 
+For chapter shapes, single-scene versus multi-scene sequence chapters, scene-to-scene third-element transitions, and pacing rhythm/tempo, use [chapters-and-sequences.md](chapters-and-sequences.md).
+
 Long form can sustain delayed consequences, contradictory attachments, distributed causes, recurrence, and changes in the reader's understanding of earlier events. Use that capacity. Repeating the same refusal in a new room does not become development because the work needs another chapter.
 
 A chapter can close on a consequential choice, a new question, a completed local experience, a reversal of interpretation, or an image that gathers what preceded it. Avoid compulsory cliffhangers. Constant interruption before answers can make the novel feel afraid of its own scenes.
@@ -163,4 +165,4 @@ An open ending can leave future consequence, motive, evaluation, or the world's 
 
 Test finality against the chosen form. A thriller may need the last operative threat resolved; a lyric sequence may end when an image returns under changed light; a comedy may finish by perfectly restoring the familiar delusion. The final passage should make the edge felt in its own language. Stop where the encounter completes, not automatically where every possible question ends.
 
-Source basis: the local form-and-expectation synthesis; Coyne, physical PDF pp. 58–61, 114–115, and 230–231; McKee's Dialogue, pp. 240–243 and 254–257; Palahniuk, pp. 75–84. The medium-specific procedures, genre applications, and original samples are synthesis and craft extensions, not a taxonomy jointly asserted by those authors. See [sources-and-lineage.md](sources-and-lineage.md).
+See [sources-and-lineage.md](sources-and-lineage.md) for provenance and source distinctions.

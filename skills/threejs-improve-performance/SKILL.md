@@ -13,7 +13,7 @@ metadata:
   gc-source: "https://github.com/erikhazzard/vasir-archive/tree/d04347b0d515d4c3c46b5e012e2c334fdabf83bd/.agents/skills/threejs__improve-performance"
   gc-source-revision: "d04347b0d515d4c3c46b5e012e2c334fdabf83bd"
   gc-source-sha256: "31b27609b8417da88f14a4620fd1e24e9669e5564fb508525eae119cdc0d9a9e"
-  gc-adaptations: "Portable name and metadata; one reference self-name updated; runtime guidance preserved; legacy authored evaluations retained separately from generated results. Two lines on Quest GPU timing added on 2026-11-18; the migration notes say where from."
+  gc-adaptations: "Portable name and metadata; one reference self-name updated; runtime guidance preserved; legacy authored evaluations retained separately from generated results. Two lines on Quest GPU timing added on 2026-11-18; updated on 2026-12-05 to route physical Quest 2 / Quest 3 / Quest 3S headless capture and Perfetto GPU profiling to quest-automate-headset (or a workspace-native Quest CLI when present), and to add WebGL2/Adreno/Windows D3D11 ANGLE FXC shader portability, OVR_multiview2 pitfalls, KTX2/handle lifecycle traps, and GPU-analytic particle/ribbon patterns."
 ---
 # Three.js + Rapier Performance Engineering
 
@@ -64,8 +64,8 @@ Do not output generic optimization folklore. Tie recommendations to applicable s
 - **Architecture:** route into deep specialist references rather than producing one shallow all-subsystem checklist.
 - **Implementation:** content may scale its own bounded work, but must not multiply frame/tick owners, whole-scene passes/traversals, physics steps, or worker round trips. Inspect touched structure before implementation; directly observed violations need no benchmark.
 - **Adaptive quality:** diagnose with fixed settings first. Once GPU pressure is confirmed and quality trades are allowed, match the control to the implicated work: resolution/foveation require pixel-scaled pressure; other effect tiers need their own causal evidence and supported runtime controls.
-- **Quest/WebXR GPU timing:** Collect native **App GPU Time** through Quest Developer Hub/OVR Metrics; unsupported WebGL timer queries do not mean device GPU timing is unavailable.
-  Tested read path: `adb shell content call --uri content://com.oculus.ovrmonitormetricsservice.provider/settings --method GET_UNIFIED_SNAPSHOT --arg com.oculus.browser` → `app_gpu_time_microseconds`; GPU time overlaps CPU time, so do not add them.
+- **Quest/WebXR GPU timing & headless Quest 2/3/3S profiling:** When a physical Quest headset is connected, use the `quest-automate-headset` skill (if installed) or the workspace's native Quest profiling CLI (for example `npm run quest -- vr` / `perf` when present) for zero-CDP VrApi timing (`App GPU Time`, stale frames, refresh rate) and native Perfetto GPU counter traces (`metavr perf capture --mode vr` + `analyze-trace`); do not treat CDP-attached or instrumented profiling FPS as a baseline or extrapolate desktop FPS to Quest. Collect native **App GPU Time** through VrApi, Perfetto, or Quest Developer Hub/OVR Metrics; unsupported WebGL timer queries do not mean device GPU timing is unavailable.
+  Manual OVR Metrics snapshot path: `adb shell content call --uri content://com.oculus.ovrmonitormetricsservice.provider/settings --method GET_UNIFIED_SNAPSHOT --arg com.oculus.browser` → `app_gpu_time_microseconds`; GPU time overlaps CPU time, so do not add them.
 - **Warmup:** stage likely-next-use resources; do not blindly prewarm the entire application.
 
 ## Reference routing
@@ -94,13 +94,13 @@ Read only the relevant specialist references for the current work:
 | mobile/WebXR profiling, multiview, GC, first-use stalls | [House profiling process](references/mobile-xr-profiling.md) |
 | mobile/WebXR collision proxies, worker ownership, replication | [House physics and networking rules](references/mobile-xr-physics-networking.md) |
 | draw calls, GPU, DPR, passes, materials, shaders, shadows, transparency, VRAM, batching, WebGL/WebGPU | `references/three-rendering-gpu.md` |
-| shader branches, loop tails, indexing, register pressure, specialization, compute work organization | [Shader execution](references/shader-execution.md) |
+| shader branches, loop tails, indexing, register pressure, specialization, GLSL ES 3.00 / Adreno / Windows D3D11 ANGLE FXC portability & compile spikes, compute work organization | [Shader execution](references/shader-execution.md) |
 | Rapier step, contacts, colliders, sleeping, CCD, solver, events, queries, fixed timestep | `references/rapier-physics.md` |
 | worker migration, postMessage, transfer buffers, SharedArrayBuffer, backlog, interpolation | `references/worker-handoff.md` |
 | GC, heap growth, resource leaks, teardown, pooling, long-session degradation | `references/memory-lifecycle.md` |
 | startup, first use, GLTF, Draco, Meshopt, KTX2, upload, compile, spawn spikes | `references/load-first-use-assets.md` |
 | XR diagnosis or measured verification—headset/runtime, compositor deadlines, foveation, multiview, layers | `references/xr.md` |
-| animation, skinning, morphs, particles, raycasting, interaction or scene-query cost | `references/animation-particles-queries.md` |
+| animation, skinning, morphs, particles, GPU-analytic instanced batches, spline trails, third-party particle libraries, raycasting, interaction or scene-query cost | `references/animation-particles-queries.md` |
 
 Do not restate every reference. Pull only the rules and evidence needed for the current diagnosis.
 

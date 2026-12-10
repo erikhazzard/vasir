@@ -23,7 +23,7 @@ Every artifact must satisfy these standards:
 3. **Interaction with a job.** Each interactive element supports prediction, manipulation, comparison, inspection, linking, or reflection.
 4. **Interesting defaults.** Every figure teaches before the reader touches anything.
 5. **D3-first visuals.** Use D3 v7 for nontrivial charts, scales, axes, layouts, transitions, brushing, Delaunay hover, data joins, and cross-chart dispatch.
-6. **Fully offline delivery.** No CDN, remote fonts, remote scripts, external image hosts, runtime API calls, or remote datasets.
+6. **Fully offline runtime delivery.** Zero CDN scripts, remote fonts, remote stylesheets, external image hosts, runtime API calls, or remote datasets in the finished page. Build-time local assets (local bundled `.woff2` fonts, or local `./assets/*.png`/`.webp` textures, spot art, or sprites generated via `gpt-image-2.6-sunburst` when they genuinely elevate the subject) are allowed as long as every runtime path is local and zero API keys enter any file.
 7. **Accessible, robust behavior.** Captions, keyboard-accessible controls, non-color-only encodings, reduced-motion handling, responsive layout, and no console errors.
 8. **Required writing style.** All prose follows `references/writing-from-reader-perspective.md` without weakening truth, technical clarity, or figure comprehension.
 
@@ -42,7 +42,7 @@ Avoid dashboard defaults unless there is a specific explanatory rationale:
 - Decorative gradient hero sections, glowing shadows, pulsing borders, or novelty animation.
 - Generic blue-purple palettes unrelated to the concept.
 - Emoji headers or decorative icons.
-- A sandbox at the top of the article before the reader knows what to look for.
+- An unexplained multi-slider control-panel sandbox at the top of the article before the reader knows what the controls do. *(Do open with a focused, zero-clutter **first-viewport visual hook** — a single living miniature demonstration, animated state comparison, or one-button prediction reveal visible inside the opening `1440×900` screen so the reader sees the phenomenon before reading paragraph 2!)*
 - Generic “insight,” “tip,” or “key takeaway” callout boxes.
 
 Rationale-based exception: a card, badge, or colored region is allowed only when it represents a concept-specific object or state in the explanation. Example: small “cells” in a memory-allocation article may be card-like because memory blocks are the content. A generic “Insight” card is not enough.
@@ -223,7 +223,10 @@ Implementation rules:
 - Default to one standalone `index.html` with inline CSS, JS, SVG, data, model definitions, and inlined D3 when feasible.
 - For larger projects, create `lib/d3.v7.min.js` as a local bundled dependency and package the full directory as a zip.
 - Use no CDN and no runtime network request.
-- Use no remote fonts. Use local/system font stacks.
+- Use no remote fonts at runtime; either choose deliberate system/platform stacks or bundle licensed local `.woff2` files under `./assets/`.
+- Derive palette, surface materiality, and visual motif from the concept's own world (see `../../bespoke-visual-forms.md` §5) rather than recycling one fixed blog palette.
+- Place a focused, zero-clutter **visual hook** inside the opening `1440×900` desktop viewport alongside the title and deck — never force the reader through 300 words of prose before seeing a visual.
+- When headless Chrome/Chromium/Playwright is available, capture and inspect `1440×900` and `390×844` renders (verifying above-the-fold visual hook, zero SVG text overlaps or clipping, zero console errors, and zero horizontal overflow) and run at least one visual refinement pass.
 - Use D3 v7 for nontrivial charts and interactive figures.
 - Use `.join()` with key functions for object constancy when updating marks.
 - Use `d3.dispatch` or a tiny store for linked views and state coordination.

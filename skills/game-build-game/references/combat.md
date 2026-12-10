@@ -72,6 +72,8 @@ emitCombatEvent({
 ```
 This is the contract between combat and everything else. Design it first.
 
+**In networked combat, the server owns truth, never frame zero.** The acting player's swing, muzzle flash, tracer, recoil, and impact feedback emit from local input (or the locally simulated travel/contact time) as predicted events carrying the `attackId`. The authoritative result reuses that `attackId` to confirm, correct, or retract — it never re-emits the feedback. Damage numbers, kills, ammo, and persistent marks commit only from the authority. Juice subscribed only to authoritative events lands every hit one ping late.
+
 ---
 
 ## Required Workflow
@@ -700,6 +702,7 @@ Work backwards: `TTK ≈ targetHP / (attackDPS × hitRate)`. Adjust all three kn
 - [ ] Hitstop / slowmo doesn't break combat timers or DoT ticks
 - [ ] Combat events carry enough data for juice (position, knockback, type, crit flag)
 - [ ] Combat events carry enough data for UI (damage number, damage type, kill flag)
+- [ ] Networked: the acting player's feedback fires on local input, never on the server's reply; a confirmed attack plays once (dedupe by `attackId`) and a rejected one retracts without a persistent mark
 
 ---
 

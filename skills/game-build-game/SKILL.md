@@ -60,6 +60,7 @@ Build the game and make it feel right. One procedure here runs a whole build. Th
 - A path to a file that ships with a procedure is relative to that procedure's own file. A path the procedure tells you to read, run or write in the project, such as `docs/...`, `tmp/...` or a source file, is relative to the project you are working in, never to this package.
 - The destination project's instructions and the user's existing scope come first. A procedure adds judgement. It grants no authority, and it adds no approval step the user did not ask for.
 - Each procedure states what it must deliver. Deliver that, and say which procedure you used.
+- **In a networked game the server owns truth, never frame zero.** The acting player's own feedback (animation, effects, decals and paint, tracers and projectiles, recoil, sound, HUD response) starts from their local input, at once or at the locally simulated travel or contact time, and never waits on a network round trip. The authority's reply reconciles that prediction by action id: it confirms, corrects or retracts it, and never plays it a second time. Damage, kills, ammo and world state stay the authority's, so whatever a rejection would have to take back stays provisional until it is confirmed.
 
 ## Other skills
 

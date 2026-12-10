@@ -6,7 +6,7 @@ Use this reference to create an arc, connect internal development to plot, repai
 
 - [Choose what develops](#choose-what-develops)
 - [Track different changes separately](#track-different-changes-separately)
-- [Use Bird's corrective progression where it fits](#use-birds-corrective-progression-where-it-fits)
+- [Use the corrective progression where it fits](#use-the-corrective-progression-where-it-fits)
 - [Build a causal arc rather than a lesson schedule](#build-a-causal-arc-rather-than-a-lesson-schedule)
 - [Make recognition and action different achievements](#make-recognition-and-action-different-achievements)
 - [Design steadfast and adverse development](#design-steadfast-and-adverse-development)
@@ -42,9 +42,9 @@ Track Nera's moral insight and documentary outcome separately. If the ending cla
 
 The same distinction is essential in the LOTR case. Frodo's mercy grows while the Ring increasingly overpowers his capacity to resist it. At the climax he claims the Ring; he does not voluntarily renounce it. Earlier mercy preserves Gollum, whose possessiveness contributes to the Ring's destruction. Do not redescribe Frodo's collapse as a simple moral failure, make moral growth guarantee strength, or give every character his exact trajectory. Use [lotr-case-study.md](lotr-case-study.md) for the fuller interpretive argument.
 
-## Use Bird's corrective progression where it fits
+## Use the corrective progression where it fits
 
-Bird's progression is particularly useful when the plot is an argument with a protagonist's method. Use its causal functions without imposing exact percentages or forcing all stories to begin in dissatisfaction.
+This six-stage corrective progression fits cleanly when the plot is an argument with a protagonist's working philosophy. Use its causal functions without imposing arbitrary percentages or forcing every story to begin in dissatisfaction.
 
 1. **Challenge:** An existing problem or aspiration meets an intimidating opportunity and unforeseen opposition. Establish what the person believes can be gained, why the opportunity attracts them, and what they do not yet understand.
 2. **Easy way:** They tackle the challenge while protecting the old philosophy. “Easy” describes avoidance of the necessary reconsideration; the attempt may require immense labor or courage. Give the old method real advantages so its persistence is intelligible.
@@ -53,7 +53,7 @@ Bird's progression is particularly useful when the plot is an argument with a pr
 5. **Spiritual crisis:** A further consequence makes competing commitments impossible to reconcile in the old way. The crisis concerns what kind of life or action they will now endorse. It may be quiet, religious, relational, or morally divided; a confession of “my flaw” is not required.
 6. **Corrected philosophy tested in action:** The new approach directs a costly, still-difficult act. The act meets reality, and its consequences complete or complicate the correction. The universe does not owe the character a reward for insight.
 
-Bird's own examples include characters who need to stop trying to become someone else. Preserve that possibility. His developmental model also has boundaries: systemic deprivation is not necessarily caused by a victim's philosophy, a rescue story need not correct an initially adequate commitment, and contemplative or communal forms may organize time differently.
+Some characters need to stop trying to become someone else rather than acquire a new virtue—preserve that possibility. This developmental model also has boundaries: systemic deprivation is not necessarily caused by a victim's philosophy, a rescue story need not correct an initially adequate commitment, and contemplative or communal forms may organize time differently.
 
 ## Build a causal arc rather than a lesson schedule
 
@@ -89,15 +89,15 @@ Weak turning point:
 
 More consequential version:
 
-> “You can sign the ordinary claims,” Nera said.
+> “You may sign off on the ordinary household claims yourself this afternoon,” Nera said, straightening the margins of her blotter.
 >
-> “Without bringing them back to you?”
+> Jo didn't reach for the pen. “And hand them straight to the ferrymen, or leave them stacked on your desk until you've checked the spelling?”
 >
-> “Put a mark beside anything disputed.”
+> “Put a red tally beside any boundary dispute so I can review it before boarding.”
 >
-> “That wasn't my question.”
+> “You still didn't answer me, Nera.”
 >
-> Nera set her seal beside Jo's hand. “Without bringing them back.”
+> For a beat Nera stared at the brass seal beside her elbow. Then she slid it across the oak until it touched Jo's knuckles. “Hand them straight to the ferrymen.”
 
 Jo's follow-up distinguishes shared labor from delegated authority. Nera's physical act creates a practical option; the final sentence accepts its terms. Whether this is durable trust still depends on what she does when Jo makes a decision she dislikes.
 
@@ -148,4 +148,4 @@ Use these tests selectively:
 
 Do not score every life for moral improvement. Judge whether the chosen development is earned and whether the ending claims more than the represented acts establish.
 
-Lineage: Bird's *The Secrets of Story*, especially the structure chapter, supplies the easy way, crash, hard way, spiritual crisis, and corrected philosophy sequence. McKee's *Character* distinguishes change, revelation, completion, and different domains of development; the broader alternatives and agency boundaries here preserve disagreements and exceptions documented in the critical synthesis. See [sources-and-lineage.md](sources-and-lineage.md).
+See [sources-and-lineage.md](sources-and-lineage.md) for provenance and source distinctions.

@@ -156,6 +156,12 @@ Measure:
 
 Do not make every texture KTX2 by policy. Some small UI/data textures or high-fidelity assets may have different best tradeoffs.
 
+Practical WebGL2 / Three.js KTX2 & atlas pitfalls to guard against:
+
+- **GPU-compressed containers vs CPU-canvas RGBA8 decode trap:** Keep shared GPU-compressed atlases in `CompressedTexture` or `CompressedArrayTexture` pages (e.g. UASTC+Zstd KTX2 with full mip chains and pre-baked `flipY = false`). Decoding compressed inputs through a 2D `<canvas>` into an uncompressed RGBA8 texture or `DataArrayTexture` silently multiplies VRAM `~4×` versus 8 bpp formats (ASTC 4×4, BC7, ETC2 RGBA) and up to `~8×` versus 4 bpp opaque formats (BC1, ETC2 RGB).
+- **Transfer-function separation, native format detection, worker pool & mip slicing:** Encode KTX2 DFD transfer functions accurately (`KHR_DF_TRANSFER_LINEAR` → `LinearSRGBColorSpace` for non-color masks; `KHR_DF_TRANSFER_SRGB` → `SRGBColorSpace` for visual sheets, with matching `UNORM`/`SRGB` encoder inputs) and strip all-255 alpha where unused. Call `loader.detectSupport(renderer)` without stripping supported native formats (`etc2`/`dxt`/ASTC/BC7). Size `setWorkerLimit(n)` with **`n >= 1`** based on memory/decode budget and avoid instantiating (or `dispose()`) `KTX2Loader` when unused — **never call `setWorkerLimit(0)`**, which permanently deadlocks Three.js's `WorkerPool`. When enforcing lower-tier/mobile resolution caps before initial upload via `texture.mipmaps.slice(k)`, also update `texture.image.width`/`height` (and `minFilter` if only 1 mip remains), and note that slicing trims GPU upload/VRAM only — full KTX2 bytes are still fetched and transcoded.
+- **Bundler-owned URLs & real handle dedup:** Reference local KTX2/atlas assets through static bundler-visible URLs (e.g. literal `new URL('...', import.meta.url).href`) rather than dynamically concatenated strings that drop out of production builds (`404` at runtime). Verify unique `WebGLTexture` handle deduplication (`gl.createTexture`/`gl.bindTexture` tracking or `renderer.info.memory.textures`) on a real decode/upload path rather than stubbed test paths that skip KTX2 decode.
+
 ## 8. Shader/program/pipeline warmup
 
 Build the exact variant set expected for near-term use. Variant identity may include:
@@ -241,7 +247,7 @@ Handle:
 - stale warmup task competes with current interaction
 - priority inversion between background warmup and critical asset
 
-Use cancellation tokens/generations and ownership. Background warmup must yield or cancel when it threatens current frame budgets.
+Use cancellation tokens/generations and ownership. Background warmup must yield or cancel when it threatens current frame budgets. For ref-counted shared textures/atlases, key the cache on normalized effective parameters (e.g. resolved cap dimensions rather than raw profile names) so equivalent quality profiles share one handle, deduplicate in-flight loads, release newly resolved handles immediately if the owner disposed mid-flight, and dispose superseded `1×1` fallback placeholder textures.
 
 ## 12. Load/first-use action example
 

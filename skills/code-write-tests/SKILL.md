@@ -11,6 +11,7 @@ metadata:
   gc-tags: "testing, test-authoring, regression"
   gc-source: "https://github.com/erikhazzard/vasir-archive/tree/b5ba2208bba5f0dc261768a3495bec7a445863e4/.agents/skills/testing__enforcing-mandate"
   gc-source-revision: "b5ba2208bba5f0dc261768a3495bec7a445863e4"
+  gc-adaptations: "Portable name and metadata; added guidance for real producer or predecessor compatibility inputs, paired discriminating controls, and keeping prompt/review instructions out of test titles and comments."
 ---
 
 # Protect Behavior Without Test Debt
@@ -41,7 +42,7 @@ Choose the smallest boundary that still exposes the claimed failure; convenience
 
 Exercise changed journeys early: UI claims through actual controls, service claims through public routes, CLI claims through real commands. Assert the consequential result through an independent observation: the recipient receives the message, a reopened session loads saved progress, or a rejected action leaves protected state unchanged. Successful responses, callback counts, DOM presence, and screenshots alone do not establish these outcomes. A focused test cannot establish wiring it bypasses.
 
-Keep the behavior under test real. Use controlled external boundaries and isolated local infrastructure where appropriate. A fake that removes the transaction, timing, serialization, or failure semantics cannot establish those claims. Disclose substituted providers rather than calling their live integration verified.
+Keep the behavior under test real. Use controlled external boundaries and isolated local infrastructure where appropriate. A fake that removes the transaction, timing, serialization, or failure semantics cannot establish those claims. Disclose substituted providers rather than calling their live integration verified. If the claim concerns producer compatibility, exercise the real producer output or sibling operation. For backward compatibility, use the relevant predecessor.
 
 Do not give every feature a companion suite at every layer. Overlap can earn retention through distinct inputs, failure modes, materially better diagnosis, or a useful fast feedback loop. A class name, coverage percentage, or E2E label alone justifies nothing.
 
@@ -53,7 +54,7 @@ Read [Proof patterns](references/proof-patterns.md) for concurrency, properties,
 
 Use contract-derived examples, literal expected values, independent invariants, or observable business effects. Interaction assertions are valid when the interaction is itself the obligation, such as a required request shape. A controlled double may expose a real production error path; merely verifying that a configured mock returned its configured value proves nothing.
 
-Name a plausible wrong implementation and the assertion that rejects it. Check that existing or new coverage distinguishes a restrictive rule from blanket rejection: suppress duplicate effects while allowing a distinct operation. An always-empty result can satisfy negative assertions. Tighten valuable guards with missing assertions rather than deleting them.
+Name a plausible wrong implementation and the assertion that rejects it. Check that existing or new coverage distinguishes a restrictive rule from blanket rejection: suppress duplicate effects while allowing a distinct operation. An always-empty result can satisfy negative assertions. Tighten valuable guards with missing assertions rather than deleting them. When two plausible implementations differ only under one condition, hold other inputs fixed and assert the consequential result.
 
 Preserve the strength of the oracle. An exact value, membership set, error, or conservation relationship cannot be replaced by truthiness, type, nonemptiness, or a broad range unless the contract actually permits that variation. Freshness and stability checks do not establish exact persisted-value retrieval.
 
@@ -69,7 +70,7 @@ Delete tautologies, test-owned forwarding checks, obsolete behavior, and genuine
 
 Choose reuse, tighten, add, or no new test. Prefer an existing sufficient guard. Add a test when a material behavior lacks protection or the new guard earns its cost through reliable feedback. Add no test for a low-impact internal change already caught by existing proof. Weigh severity, plausible recurrence, reconstruction cost, and maintenance rather than a test-count target.
 
-Organize tests by domain capability. Each test file needs a concise header naming protected behavior, exercised boundary, and scope limits; preserve accurate headers and update stale claims. Titles name conditions and outcomes. Keep setup and expectations visible; avoid opaque scenario engines.
+Organize tests by domain capability. Each test file needs a concise header naming protected behavior, exercised boundary, and scope limits; preserve accurate headers and update stale claims. Titles name conditions and outcomes — never leak prompt instructions or review notes into test descriptions or comments (such as `"uses real services, no mocks"` or `"fixes PR comment"`). Keep setup and expectations visible; avoid opaque scenario engines.
 
 **Domain-bearing identifiers must be explicit and repo-searchable, even in short tests.** Search production code and adjacent tests for canonical domain terms; use them consistently in variables, parameters, fixtures, and helpers. Prefer long names identifying the actor/entity, role, and relevant state, unit, or encoding: `submittedCheckpointGzipBase64`, `loadedCheckpointResponse`, `expectedCheckpointRevision`. Reject `x`, `data`, `res`, `tmp`, `value`, and `bytes` when they hide domain meaning. Searchability comes from canonical concepts, not arbitrary prefixes or uniqueness. Preserve protocol fields and dependency APIs; short mathematical coordinates or counters are acceptable only when they carry no hidden domain role.
 

@@ -37,6 +37,7 @@ Judge a game that already runs, or footage of one. Each of these three procedure
 - QA is written for browser games. First-playable treats a game as mobile portrait, captured at 390 by 844, unless its brief or project says it is a desktop, landscape, console or VR game; that game is captured at the size it is played in.
 - Each ships scripts beside it: a TypeScript runner and adapter template for QA, a canvas inspection script for first-playable, Python media tools for video. If the environment cannot run them, report that. Do not judge from memory in their place.
 - A verdict on a runnable build is about the current build: evidence captured before the last change does not count. Footage is judged as the record it is, whenever it was captured.
+- Localhost has no ping. A verdict on how a networked game responds to the acting player's input needs realistic round-trip latency in the run: feedback that waits on the server passes locally and fails for every real player. If the environment cannot add latency, report that part unverified.
 
 ## What holds for every procedure
 

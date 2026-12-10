@@ -25,3 +25,7 @@ This skill is shaped by the practical game-AI tradition associated with these so
 - Director systems often create perceived intelligence through pacing, spawning, and pressure.
 - Testing, debug visualization, telemetry, and deterministic replay are part of the AI, not afterthoughts.
 - LLMs are best treated as authoring/spec/testing assistants by default; runtime behavior should usually remain deterministic and bounded.
+
+## Verification & autoplay provenance
+
+The headless parity checks (*Shallow Passive Oracle*, *Library Parity Illusion*, SHA-256 reset fingerprints, `expectedVersion` sync), multi-tick and odd-count parallel determinism invariants, deterministic+stochastic evaluation, and replay forensics checklist in [modules/autoplay_testing.md](../modules/autoplay_testing.md) adapt MIT-licensed engineering patterns from `gameautoresearch/gameautoresearch.github.io` (revision `708509eb569a1c1f7dcbf2461801e8eee1fde1f1`).

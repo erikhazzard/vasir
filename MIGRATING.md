@@ -80,3 +80,7 @@ The earlier Vasir repository, now [vasir-archive](https://github.com/erikhazzard
 ## Skills that were never in Vasir
 
 - `agent-report-status`
+- `agent-review-process`
+- `agent-run-review-council`
+- `agent-write-retrospective`
+- `quest-automate-headset`

@@ -12,7 +12,7 @@ metadata:
   gc-source: "https://github.com/erikhazzard/vasir-archive/tree/b5ba2208bba5f0dc261768a3495bec7a445863e4/.agents/skills/pr__audit"
   gc-source-revision: "b5ba2208bba5f0dc261768a3495bec7a445863e4"
   gc-source-sha256: "a87913647f93da72818a835cf7f5ce949612a1cb0928b46d331ab3da4cba8830"
-  gc-adaptations: "Portable name and metadata; replaced PR placeholder; optional code-audit handoff no longer assumes Vasir skills; clarified local revision review, workspace preservation, unavailable delegation, remote freshness, and report-only authority."
+  gc-adaptations: "Portable name and metadata; replaced PR placeholder; optional code-audit handoff no longer assumes Vasir skills; clarified local revision review, workspace preservation, unavailable delegation, remote freshness, and report-only authority; added handoff checks with paired controls and explicit P0/P1 reachability admission."
 ---
 # Pull Request Audit
 
@@ -32,7 +32,7 @@ Do not manufacture findings. Severity must follow demonstrated impact and realis
 
 ## Review method
 
-1. Resolve and pin the PR head and base commits, fetching when needed and available. Supplied local revisions can be reviewed without remote access; disclose any inability to verify current remote state. Read applicable repository instructions. Inspect the complete diff and relevant surrounding code. Identify any files or behavior you cannot adequately review. Use an isolated worktree or temporary directory when reproductions or merge checks would disturb shared-workspace changes; do not reset or switch the user's active checkout.
+1. Resolve and pin the PR head and base commits, fetching when needed and available. Supplied local revisions can be reviewed without remote access; disclose any inability to verify current remote state. Read applicable repository instructions. Inspect the complete diff and relevant surrounding code. Identify any files or behavior you cannot adequately review. Follow the destination repository's checkout rules (use read-only `git fetch`/`git show` in a single-shared-checkout repo rather than creating worktrees or switching the active checkout; use a temporary directory only where allowed and needed for isolated reproduction).
 
 2. Establish the load-bearing invariants, ownership boundaries, and externally observable promises. Trace changed behavior through callers, consumers, state transitions, persistence, and failure/recovery paths. Check the integrated merge result where interaction with current base could change behavior.
 
@@ -47,11 +47,11 @@ Do not manufacture findings. Severity must follow demonstrated impact and realis
 
 4. Look especially for locally reasonable changes that break another consumer; success reported before the promised effect occurs; lost or stale state; conflicting ownership; swallowed failures; bypassable validation; and incompatible rollout assumptions.
 
-5. Audit test quality independently. Look for circular expectations, unrealistic mocks, weakened assertions, missing negative cases, and checks that pass while relevant work is skipped. Run appropriate existing checks and build minimal reproductions for suspected defects.
+5. Audit test quality independently. Look for circular expectations, unrealistic mocks, weakened assertions, missing negative cases, and checks that pass while relevant work is skipped. Run appropriate existing checks and build minimal reproductions for suspected defects. When acceptance depends on a handoff, run the same input through the consuming gate and inspect its promised result. Use a paired control when it distinguishes the suspected cause.
 
 6. Compare suspected failures against the base revision. Distinguish problems introduced or worsened by this PR from consequential pre-existing defects and environment failures.
 
-7. Use independent parallel reviewers for distinct risk areas when available. Challenge and deduplicate their findings. Have an independent reviewer attack the proposed merge verdict, its weakest evidence, and scenarios initially considered safe. If delegation is unavailable, perform that challenge yourself without claiming independent review.
+7. When the lead runs a multi-lens PR panel or review council (`$agent-run-review-council`), challenge and deduplicate independent specialist findings and stress-test the proposed merge verdict, its weakest evidence, and scenarios initially considered safe. If you are already a delegated fresh reviewer (or delegation is unavailable), perform that challenge yourself directly without spawning nested reviewers and without claiming independent corroboration.
 
 8. Attempt to disprove every suspected bug. Verify reachability, triggering conditions, causal mechanism, and impact. Keep confirmed defects, unresolved suspicions, and missing validation clearly distinguished.
 
@@ -60,7 +60,7 @@ Do not manufacture findings. Severity must follow demonstrated impact and realis
 For each confirmed P0/P1/P2:
 - Severity and precise title.
 - File and smallest relevant line range.
-- Triggering conditions and concrete impact.
+- Triggering conditions and concrete impact. For a P0/P1, show how a supported operation, reachable trust boundary, or supported stored state can trigger the demonstrated impact; decisive code evidence or a faithful constructed input suffices, accounting for published APIs and dynamic consumers. If reach remains uncertain, name the smallest check that resolves it; route a demonstrated unsupported extension to the owner when adopting it would change the contract.
 - Causal explanation.
 - Reproduction or decisive code evidence.
 - Smallest sound fix.

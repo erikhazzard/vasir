@@ -101,15 +101,15 @@ For an invented ritual, develop the occasion, participants, material preparation
 
 Example: the city rings each district's bell at the first thaw. An older keeper insists that every name be pronounced; a younger keeper wants to add names that do not fit the inherited meter; a vendor times the ovens by the ceremony; a bereaved visitor leaves before it starts. None needs to represent the culture's one correct attitude. Let a particular person contradict the role the outline assigns them.
 
-When drawing from actual traditions, identify whose account and which version informs the borrowing. Separate an inherited narrative, a scholar's interpretation, a translation, and your invention. Do not use Campbell's comparison as permission to treat names, rituals, and deities from different cultures as interchangeable decorations. If the work makes factual or cultural claims beyond available material, research those claims rather than declaring a generic “mythic” authority.
+When drawing from actual traditions, identify whose account and which version informs the borrowing. Separate an inherited narrative, a scholar's interpretation, a translation, and your invention. Never treat names, rituals, and deities from different cultures as interchangeable decorations. If the work makes factual or cultural claims beyond available material, research those claims rather than declaring a generic “mythic” authority.
 
 Avoid turning social difference into shorthand for virtue, evil, mystery, simplicity, or spiritual wisdom. A stranger can be competent without becoming the protagonist's teacher. A community can preserve beauty while containing exclusions. A member may refuse a practice without standing outside all belonging. Particular histories and relationships generate better choices than a thesis divided among demographic groups.
 
-Transmission itself can be a story. In Estés's separately authored introduction to the supplied Campbell edition, women re-create conditions for storytelling after losing the gathering place that sustained it. The useful craft question is what must exist for a practice to continue: time, place, skill, invitation, material benefit, and listeners. Preserve the difference between continuing a function and claiming that all losses have been repaired.
+Transmission itself can be a story—communities re-creating conditions for storytelling after losing the gathering place that sustained it. The useful craft question is what must exist for a practice to continue: time, place, skill, invitation, material benefit, and listeners. Preserve the difference between continuing a function and claiming that all losses have been repaired.
 
 ## Myth as a generative lens
 
-Campbell offers a powerful pattern of departure, unfamiliar encounter, transformation, and return. Use it to generate questions about leaving, receiving, carrying, and returning. Do not impose every named stage, a compulsory masculine quest, or an anthropology in which all traditions secretly say the same thing. Campbell's own Keys permits omitted, enlarged, repeated, and fused elements; the usefulness of a pattern does not establish its universality.
+The classic mythic cycle of departure, unfamiliar encounter, transformation, and return generates strong structural questions about leaving, receiving, carrying, and returning. Use it as a generative lens without imposing every stage rigidly or forcing unrelated traditions into one identical script—omitted, enlarged, repeated, and fused stages are all valid.
 
 Instead of assigning boxes, ask which relation opens the work:
 
@@ -127,7 +127,7 @@ Archetypal roles are temporary interpretive lenses. A mentor can need help; a he
 
 ## Cosmogony and succession
 
-Campbell's cosmogonic material expands the frame from a person's adventure to a world's emergence, maintenance, transformation, and dissolution. Use that change of scale when the story needs conditions that precede and outlast the protagonist. A world may be shaped by communal labor, inherited error, divine presence, material accident, or competing origin accounts. Do not collapse those possibilities into one mechanism.
+Cosmogonic framing expands the canvas from a single person's adventure to a world's emergence, maintenance, transformation, and dissolution. Use that change of scale when the story needs conditions that precede and outlast the protagonist. A world may be shaped by communal labor, inherited error, divine presence, material accident, or competing origin accounts. Do not collapse those possibilities into one mechanism.
 
 Keep three levels distinct: what happened in the invented world; what its inhabitants believe happened; and what the narration or symbolic form suggests. The founding song may be historically inaccurate and socially consequential. A divine origin may be true without validating every institution claiming descent from it. An inexplicable phenomenon need not conceal a correct technical answer.
 
@@ -165,4 +165,4 @@ When offering alternatives, state what each changes. “The bells reproduce any 
 
 End a worldbuilding pass with an encounter the world can now produce, or a decision it makes meaningfully harder. Let the next piece of lore earn its place through what the work actually discovers.
 
-Source basis: the local meaning-and-world synthesis; Campbell, physical PDF pp. 321–322, 332–336, and 413–415; Estés's separate introduction, pp. 37–39; and the associated critical analysis. The bell city and operational tests are original applications. See [sources-and-lineage.md](sources-and-lineage.md) for the distinction between source claims, synthesis, and craft extensions.
+See [sources-and-lineage.md](sources-and-lineage.md) for provenance and source distinctions.

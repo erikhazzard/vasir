@@ -67,7 +67,9 @@ Use a small set of contrast situations when a person feels flat: being corrected
 
 ## Make contradictions playable
 
-McKee's character dimensions are sustained contradictions, not a collection of unrelated adjectives. A contradiction can occur between public conduct and acknowledged desire, between two wants, between conduct in different relationships, or between what a person believes and what their actions suggest. First make its two sides observable; then decide whether an explanation is needed.
+Character depth comes from sustained contradictions, not a collection of unrelated adjectives. A contradiction can occur between surface characterization and true character exposed under dilemma, between public conduct and acknowledged desire, between two wants, between conduct in different relationships, or between what a person claims to value and what their choices cost. First make both sides observable; then decide whether any explanation is needed.
+
+**The Antagonist's Self-Story:** Every compelling opponent acts to protect a coherent, personally flattering moral narrative about why their conduct is justified, and holds real counter-leverage. Under pressure, true character strips away the polite or dutiful mask to reveal an unexpected deeper priority.
 
 “Nera trusts strangers but mistrusts Jo” is incomplete. Perhaps she expects nothing from strangers but holds a trainee to professional standards. Perhaps she fears being replaced. Perhaps strangers receive only public records while Jo handles sensitive petitions. Those explanations predict different behavior. Let a stranger request sensitive material, or let Jo perform a task on which Nera's status does not depend. The response discriminates among hypotheses.
 
@@ -77,7 +79,7 @@ Role variation can also be truthful. A mechanic speaks differently to a colleagu
 
 ## Entangle strengths and flaws precisely
 
-Bird's useful question is what the person would fear losing by changing. A capacity that has helped them can make their present method attractive despite its damage. Specify the mechanism before prescribing an arc.
+Ask what the person fears losing by changing. A capacity that has helped them can make their present method attractive despite its damage. Specify the mechanism before prescribing an arc.
 
 | Mechanism | Nera's precision becomes harmful when… | A relevant change |
 |---|---|---|
@@ -93,11 +95,11 @@ A strong design preserves the capacity while making its governance consequential
 
 ## Make attachment specific
 
-Bird's Believe, Care, and Invest identify distinct audience commitments. Use them diagnostically when the work asks us to follow a person through a pursuit.
+Track three distinct audience commitments—**Believe**, **Care**, and **Invest**—diagnostically when the work asks us to follow a person through a pursuit.
 
 - **Believe:** We accept a particular person inhabiting a consequential world. Evidence includes coherent attention, situated conduct, patterned responses, an ongoing life, and the friction of other people's realities. Belief does not mean trusting the character's testimony.
 - **Care:** Their circumstances have a significance we can feel. Prepare what an injury, opportunity, pleasure, or threatened future means to them. Concern does not imply innocence, approval, or agreement.
-- **Invest:** In Bird's narrower sense, we place hopes in this person's capacity to address the problem. Show a relevant response: asking the needed question, using an established skill, noticing an opportunity, organizing help, or preserving one available choice. This does not guarantee success or ethical conduct.
+- **Invest:** We place hopes in this person's capacity to address the problem. Show a relevant response: asking the needed question, using an established skill, noticing an opportunity, organizing help, or preserving one available choice. This does not guarantee success or ethical conduct.
 
 If the work instead invites fascination with a voice, admiration for refusal, contemplation, or curiosity about consequences, name that invitation. Do not redefine Invest to mean every reason anyone might continue reading. The framework has useful limits.
 
@@ -137,25 +139,25 @@ Weak opening:
 
 Revised opening:
 
-> Jo laid two slips on the desk.
+> Jo laid two yellowing slips beside Nera's inkwell.
 >
-> “Same house,” Nera said. “Different clerk.”
+> “Different clerks on the same parcel,” Nera murmured, already reaching for her magnifying glass. “You can tell by the loop on the seven.”
 >
-> “Same clerk. Different hand. He broke his wrist that winter.”
+> “Same clerk, actually—just his left hand,” Jo said, tapping the second date with a pencil eraser. “Old Brecht broke his right wrist on the ice that January, remember? He wouldn't let anybody else touch the register.”
 >
-> Nera bent close enough for her spectacles to touch the paper. Then she pulled open the drawer where she kept the good biscuits.
+> Nera leaned close enough for her spectacles to brush the paper, then smiled and slid open the desk drawer where she kept the tin of ginger biscuits.
 >
-> The warning bell rang. Jo counted its strokes with one finger still on the claim.
+> Outside, the river warning bell began its slow iron toll. Jo counted four strokes with one finger still resting on the claim.
 >
-> “I'll take the lower shelves,” Jo said. “Give me the storeroom key.”
+> “I'll clear the lower shelves before the cellar takes water,” Jo said, wiping chalk off her palms onto her apron. “Hand me the storeroom key.”
 >
-> Nera put a biscuit on Jo's application letter. “Start a list. I'll fetch them.”
+> Nera set a ginger biscuit right on top of Jo's upriver school acceptance letter. “Start a clean inventory list first, Jo, and I will pull the boxes myself.”
 >
-> “There isn't time for a list.”
+> “The water isn't going to wait for an inventory list, Nera.”
 >
-> “Then begin with the oldest.”
+> “Then begin with the oldest holdings so we do not lose track of what leaves this room.”
 >
-> Jo looked at the letter. Nera looked where Jo was looking and moved the biscuit onto a saucer.
+> Jo looked down at her acceptance letter under the biscuit. Nera followed her eyes, cleared her throat, and quietly moved the biscuit onto a saucer.
 
 The revision changes behavior rather than adding descriptive polish. Nera's pleasure in another person's skill makes affection and contradiction available together. The key request tests an actual transfer of authority. Her response preserves supervision when speed requires delegation. The application has a practical existence before it carries thematic meaning. The next event can now grow from this refusal: Jo must wait, improvise, or challenge her, and any of those changes the evacuation.
 
@@ -177,4 +179,4 @@ Useful diagnostic substitutions:
 | The ending erases the original personality. | Did revision confuse philosophy with temperament? | Retain a recognizable habit while changing its use. |
 | Every flaw is blamed on childhood. | Is present conduct already understandable? | Remove unnecessary explanation and strengthen current incentives, relationships, and choices. |
 
-Lineage: Bird's *The Secrets of Character* supplies the attachment distinctions, ongoing life, voice patterns, and strength/flaw relation; *The Secrets of Story* connects philosophy, personality, and action. McKee's *Character* supplies dimensions and reciprocal cast design. The agency tests and distinctions among entanglement mechanisms are critical synthesis, not diagnostic psychology. See [sources-and-lineage.md](sources-and-lineage.md).
+See [sources-and-lineage.md](sources-and-lineage.md) for provenance and source distinctions.

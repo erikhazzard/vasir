@@ -76,7 +76,7 @@ Use the shared [benchmark contract](benchmark-replay.md#1-benchmark-contract), t
 
    | Evidence needed | Tool and interpretation |
    |---|---|
-   | Headset frame delivery and GPU/runtime context | [OVR Metrics through MQDH](https://developers.meta.com/vr/documentation/spatial-sdk/ts-mqdh-logs-metrics/): record available app GPU, compositor GPU, stale-frame, eye-buffer, refresh, and clock/thermal signals. |
+   | Headset frame delivery and GPU/runtime context | [OVR Metrics through MQDH](https://developers.meta.com/vr/documentation/spatial-sdk/ts-mqdh-logs-metrics/) or headless VrApi / `metavr` Perfetto capture (`quest-automate-headset` skill or workspace Quest CLI when available): record available app GPU, compositor GPU, stale-frame, eye-buffer, refresh, and clock/thermal signals with zero CDP observer overhead for timing baselines. |
    | JavaScript, GC, update, traversal/submission | [Quest Browser remote DevTools](https://developers.meta.com/vr/documentation/web/browser-remote-debugging/): inspect named frame regions and main-thread traces; timing `renderer.render()` measures CPU-side work and any stalls, not GPU execution duration. |
    | Expensive draws, depth rejection, vertex/fragment evidence | [RenderDoc for Browser](https://developers.meta.com/vr/documentation/web/webxr-perf-renderdoc/) for frame inspection; [ovrgpuprofiler](https://developers.meta.com/vr/documentation/web/webxr-perf-tools/) where supported for device GPU evidence. Capture/replay draw timings guide attribution; they do not establish normal headset presentation cost. |
 
@@ -141,6 +141,14 @@ Before recommending it:
 
 Do not call multiview a universal 2× win. Pixel shading for two views still exists, and incompatibilities can add complexity.
 
+Concrete traps on WebGL2 `OVR_multiview2` paths (custom `WebGLRenderer` multiview integrations or `WebGPURenderer`'s WebGL2 backend — verify actual multiview support first, as stock `WebGLRenderer` through r185 does not implement single-pass `OVR_multiview2`; see `mobile-xr-profiling.md`):
+
+- If the multiview integration requires `DEPTH24_STENCIL8` for its `texture-array` layer, request `{ depth: true, stencil: true }` on the canvas’s first `getContext('webgl2', …)`. A bootstrap that omits stencil locks that canvas into per-eye fallback.
+- **Visible `PointLight` cost & fallback leaks:** In stock `WebGLRenderer`, a `visible = true`, `intensity === 0` `PointLight` still enters `WebGLLights` (`NUM_POINT_LIGHTS`), triggering shader-variant recompiles and fragment light loops — and in custom `OVR_multiview2` integrations that restrict dynamic light layouts, it can also force per-eye fallback. Hide or omit non-essential `PointLight`s on XR/mobile profiles (guarding dynamic Desktop→XR entry transitions cleanly) and prefer pooled emissive ground-bounce decals where appropriate.
+- **Stereo-safe shader coordinates:** On GLSL `OVR_multiview2` vertex-stage matrix-rewriting paths where scalar `cameraPosition` is not per-eye and fragment `projectionMatrix` is not rewritten, derive view directions from `viewMatrix` / `mvPosition` and forward any needed projection-depth terms from the vertex shader.
+- **Per-eye hooks & batching compatibility:** Per-eye `onBeforeRender` callbacks (e.g. depth-copy soft particles) and `BatchedMesh` / `WEBGL_multi_draw` (`GL_ANGLE_multi_draw`) paths can disqualify meshes from single-pass multiview depending on the renderer/runtime integration; verify actual multiview admission rather than assuming it.
+- **Mobile vertex-shader uniform cap:** Single-pass multiview consumes extra vertex uniform slots for per-eye matrices. Inspect vertex-stage uniform usage against `gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)` (WebGL2 spec minimum & Adreno 650 floor: `256 vec4`s; note `gl.getActiveUniform` enumerates program-wide default-block uniforms across both vertex and fragment stages, so use it only as an upper bound alongside vertex-shader inspection), and switch to UBOs or `DataTexture`/`texelFetch` when batched state exceeds that floor.
+
 ## 5. Foveation and framebuffer scale
 
 Diagnose at a fixed declared scale/foveation first.
@@ -192,6 +200,8 @@ XR input can add:
 - DOM overlay or UI layout
 
 Track active joints, queries, updated objects, and allocations. Use candidate filtering and appropriate spatial structures; do not raycast the entire render scene for every joint/controller by default.
+
+When `frame.fillPoses` is available for `XRHand` polling, batch the needed joint spaces into a reused `Float32Array` instead of calling `getJointPose` per joint, falling back to `getJointPose` when `fillPoses` returns `false` or a joint space is absent so partial-digit wrist tracking survives. Because `fillPoses` returns Float32 matrices, refine through Float64 `getJointPose` inside a small guard band around discrete pinch/grip thresholds and align quaternion hemisphere sign against the prior valid sample across both paths (clearing history on wrist loss) to prevent sign flips across transitions.
 
 ## 8. Standalone thermal and sustained behavior
 

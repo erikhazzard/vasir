@@ -130,17 +130,17 @@ Weak design: “Nera's devoted assistant helps her learn to trust. The heartless
 
 Revision changes an actual scene. Nera offers Jo the future she assumes Jo wants:
 
-> “When this is over,” Nera said, “the office will be yours.”
+> “Once the river drops and the council finishes the audit, Jo, I mean to recommend you for chief archivist,” Nera said, smoothing the corner of the manifest as though the matter were settled.
 >
-> Jo tied the last bundle. “I sent you my acceptance letter.”
+> Jo pulled the twine taut around the last bundle and bit the end off. “I mailed my acceptance to the upriver college on Tuesday, Nera.”
 >
-> “I know. I meant you wouldn't have to go.”
+> “I saw the envelope on the hall table. I assumed you were only keeping an option open in case the district froze hiring.”
 >
-> “I want to go.”
+> “I'm not keeping an option open. I'm going.”
 >
-> Nera watched the string cut into the damp paper. “After everything we've done here?”
+> Nera watched the wet twine dig a crease into the brown paper. “After four years of building this ledger system together, you're walking out the week it actually becomes yours?”
 >
-> “Because of it.”
+> “I learned how to build it here—that's why I'm not staying to spend twenty years guarding a locked drawer.”
 
 Jo's response preserves gratitude while refusing the proposed reward. Nera must answer a person rather than an assigned lesson. If she now asks Jo to stay, the request carries a known cost. If Jo helps for one more hour, the hour becomes a bounded gift rather than assumed service.
 
@@ -152,4 +152,4 @@ For an ensemble request, deliver the cast's distinct pursuits, a compact map of 
 
 Useful checks: can a supporting person credibly refuse; does the refusal change anything; is a helper's future still present after the hero improves; does affection have a positive texture; do unequal resources change the interpretation of behavior; can the same central good support different legitimate plans; does the climax preserve the contributions it depends on?
 
-Lineage: McKee's *Character* supplies the reciprocal cast principle and distinctions among narrative functions. Bird's character and story books contribute comparative responses, life beyond the plot, friendship, friction, and recognition. Distributed agency, boundaries of help, and asynchronous development are synthesis extensions. See [sources-and-lineage.md](sources-and-lineage.md).
+See [sources-and-lineage.md](sources-and-lineage.md) for provenance and source distinctions.

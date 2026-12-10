@@ -157,7 +157,7 @@ Map/nav issues
 Long-session stability
 ```
 
-Autoplay agents do not replace human playtests. They find structural failures and regression bugs.
+Autoplay agents do not replace human playtests. They find structural failures and regression bugs. For headless parity checks, multi-tick and parallel determinism invariants, greedy+sampled evaluation, and replay exploit forensics, read [modules/autoplay_testing.md](../modules/autoplay_testing.md).
 
 ## Final test-plan output
 

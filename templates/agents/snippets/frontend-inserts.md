@@ -46,7 +46,7 @@ Hard requirements:
 # BROWSER PROOF ADMISSION
 User visibility alone never mandates browser automation. Require a real rendered-browser gate only when the plausible failure is browser-specific: interaction or event wiring; focus, keyboard, touch, or pointer behavior; routing/history; hydration; accessibility semantics; responsive layout; canvas/WebGL; browser-owned auth/session behavior; or client/server orchestration that a cheaper public boundary cannot preserve.
 
-Static copy, markup, tokens, and isolated styling normally earn diff inspection and the cheapest relevant existing check. A rendered screenshot may be warranted when visual state itself is the claim; it does not automatically require Playwright, a journey harness, or a durable test. Apply root §5's proportional-proof rule before creating any browser instrument.
+Static copy, markup, tokens, and isolated styling normally earn diff inspection and the cheapest relevant existing check. A rendered screenshot may be warranted when visual state itself is the claim; it does not automatically require Playwright, a journey harness, or a durable test. Apply the root proportional-proof rule (`Work Specs & Proof`) before creating any browser instrument.
 
 When a browser gate is warranted:
 - Start the smallest real local app environment that exercises the value path.

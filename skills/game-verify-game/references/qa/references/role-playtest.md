@@ -23,7 +23,7 @@ NO SESSION SHEET, NO SESSION.
 3. **Play.** Real input against the running game; probes and the debug surface for observation only — the Laws' arrange/shortcut discipline binds you too: setting up a state to explore is legal, faking the experience you were sent to have is not.
 4. **Take notes as you go**, timestamped against your budget. Notes are raw: what you did, what happened, what you felt, immediately followed by *why* — the observable underneath the feeling.
 5. **Translate feel into observables.** The vocabulary that makes a feel finding actionable:
-   - **Latency** — the gap between input and visible/audible response, and whether it reads as intentional weight or as lag
+   - **Latency** — the gap between input and visible/audible response, and whether it reads as intentional weight or as lag. In a networked game, play with realistic round-trip latency injected and report whether the gap grows with it: a response that waits on the server is a finding, not weight
    - **Feedback presence** — which of the game's own juice conventions fire on this action, and which are missing
    - **Readability** — can the state be parsed at a glance, mid-motion, at arm's length
    - **Discoverability** — did the affordance teach itself, or did you need the spec you conveniently have

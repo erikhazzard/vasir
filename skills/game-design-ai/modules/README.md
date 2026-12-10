@@ -1,6 +1,6 @@
 # Genre Modules
 
-Use the core skill first. Then load the relevant modules below.
+Load only the module(s) matching the game's genre or problem shape; combine modules when a role spans more than one.
 
 - `territory_arena.md` — Paper.io-like, Tron/Snake-like, capture loops, arena territory control.
 - `combat_shooter.md` — enemies, squads, cover, line of sight, flanking, bosses.

@@ -14,7 +14,7 @@ Guidance:
 Hard requirements:
 - Use size, position, contrast, color, grouping, whitespace, and motion to make the primary state and action visually dominant.
 - Do not rely on text / paragraph copy to explain the control surface; copy may support decisions, but visual structure creates them.
-- Risk and errors must interrupt attention through visual treatment, not hide inside helper text.
+- Risk and errors must interrupt attention through visual treatment, not hide inside helper text; for irreversible or high-stakes decisions, tint the decision container itself via its own block modifier (such as `.ui-modal--tone-danger` using a subtle `color-mix()` danger surface, never ancestor overrides on child blocks) so consequence reads preattentively before the button label.
 - Similar actions must look similar; dangerous, disabled, selected, loading, and completed states must look meaningfully different.
 - A screenshot at the target viewport should reveal state, primary action, and consequence without reading body text.
 
@@ -40,9 +40,9 @@ Before writing a single line of CSS or markup, complete this step. Do not skip t
 - **Environment**: app shell / landing page / in-game UI / admin tool / artifact
 - **Constraints**: framework, a11y level, performance, theming
 
-### 1B. Commit to ONE bold aesthetic direction
+### 1B. Commit to ONE bold, domain-matched aesthetic direction
 
-Pick a clear style lane and execute it with conviction:
+Pick a clear style lane that fits the actual medium and problem domain — and resist **both** distributional clichés: generic Tailwind purple/aurora SaaS **and** the second-order "tasteful AI" over-correction (warm oatmeal `#FBF9F5` + Fraunces/Playfair/Cormorant serif + JetBrains Mono + terracotta/clay/sage + decorative `//` slashes). An enterprise inventory tracker should not look like a 19th-century apothecary catalogue.
 
 > brutally minimal · editorial · brutalist · retro-futuristic · toy-like · industrial · luxe · organic · art deco · vapor · terminal · diagrammatic · collage · newspaper · etc.
 

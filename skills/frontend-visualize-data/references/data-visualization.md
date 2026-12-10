@@ -18,7 +18,8 @@ Never optimize for:
 * false certainty
 * a story that outruns the data
 * code before editorial judgment
-* novelty at the expense of legibility
+* novelty that hides the protagonist variable or lacks a 5-second visual legend
+* timid boilerplate charts (generic KPI cards + disconnected bars/scatters) when a bespoke visual geometry would make a multi-dimensional story unforgettable
 
 A chart is **optional**. Sometimes the right answer is:
 
@@ -94,10 +95,11 @@ Use these by default:
 * **[Consensus]** One highlight color against muted context is the default storytelling emphasis pattern.
 * **[Consensus]** Split overloaded views into coordinated views, small multiples, or a chart + table instead of cramming.
 * **[Consensus]** Sometimes the correct choice is a table.
-* **[Historical]** Minard rule: one protagonist, one plot, linked supporting context.
-* **[Historical]** Du Bois rule: bold geometry, graphic identity, and moral force are allowed when they increase clarity, dignity, and consequence without distorting evidence.
+* **[Historical]** Minard rule: one protagonist, one cohesive coordinate geometry, synchronized companion context on the exact same axis.
+* **[Historical]** Du Bois / Data Sketches rule: bold geometry, custom composite glyphs, bespoke visual metaphors, and strong graphic identity are actively preferred for editorial, narrative, and multi-dimensional stories — whenever the protagonist stays on an honest scale and a compact 5-second visual legend teaches how to read one mark.
 * **[House]** If the main claim is not legible in 3 seconds, redesign.
 * **[House]** In a single static view, prefer ≤3 major callouts unless the format is explicitly editorial or poster-like.
+* **[House]** Put the hero visual above the fold (`1440×900`): never bury the primary graphic below a full-width banner and 3–4 KPI cards.
 
 ## Start Every Request by Classifying It
 
@@ -199,13 +201,18 @@ Example:
 
 If the user supplies a thesis the data do not support, say so and rewrite the claim around the evidence.
 
-### Pass 0 — Choose Narrative Mode
+### Pass 0 — Choose Form Register & Narrative Mode
 
-Choose:
+First decide the **Form Register** — this prevents both boring default dashboards and gimmicky charts:
+
+* **Standard Analytical Form** (sorted bar, dot plot, line, scatter, beeswarm, table): choose for recurring operational monitoring, rapid financial/clinical lookup, or a simple 1–2 variable claim.
+* **Bespoke Visual Composition** (read [Bespoke visual forms](bespoke-visual-forms.md)): choose for editorial data stories, executive decision briefs with 4+ coupled dimensions, historical/cultural/scientific datasets, or any piece meant to be understood at a glance AND studied deeply. Design ONE anchor visual geometry (coupled tapered flow + companion track, composite custom glyphs, capital-weighted Marimekko, keyed-morph multi-act canvas, or radial/spiral plate) with a 5-second annotated specimen legend instead of stacking 4 disconnected standard charts.
+
+Then choose:
 
 * artifact type
 * author-driven vs reader-driven vs hybrid
-* single hero view vs coordinated views
+* single hero view (or keyed-morph canvas) vs coordinated views
 * static vs interactive vs mixed
 
 Defaults by mode:
@@ -273,9 +280,9 @@ If more than three important variables compete for attention, split the story in
 
 ### Pass 3 — Choose the Encoding
 
-Use the highest-accuracy encoding the task can support.
+Put the **protagonist variable** on the highest-accuracy honest scale (position on a common axis, aligned baseline, or true linear width/length), then earn every additional variable channel.
 
-Defaults:
+**In Standard Analytical Form:**
 
 * **Magnitude / ranking**: sorted bar chart or dot plot
 * **Change over time**: line chart, slope chart, sparkline
@@ -286,6 +293,12 @@ Defaults:
 * **Flow**: Sankey or alluvial only if the node count remains readable
 * **Connection**: network only when topology is the actual story
 
+**In Bespoke Visual Composition (see [Bespoke visual forms](bespoke-visual-forms.md)):**
+
+* Synthesize 4–6 coupled variables into **one coherent visual form** (Minard tapered flow + aligned companion track, composite specimen glyphs, capital-weighted Marimekko, keyed-morph narrative canvas, or scale-honest radial/spiral plate) rather than splitting the story across 4 disconnected generic charts.
+* Always include a compact **"How to read one mark"** annotated visual legend showing one real record at ~2× scale with leader lines naming every channel.
+* Verify area and radial honesty: scale circle radius by $\sqrt{\text{value}}$ (never linear radius), keep protagonist baselines aligned, and provide an inspectable table/drawer for exact values.
+
 Avoid by default unless you can justify them:
 
 * 3D charts
@@ -294,8 +307,9 @@ Avoid by default unless you can justify them:
 * dual-axis charts
 * overloaded Sankeys or networks
 * pie/donut charts beyond a very small number of slices, unless the only point is one dominant share
+* unfamiliar visual metaphors shipped without a 5-second visual legend
 
-If you choose a lower-precision or risky form, explain why it is still the right tradeoff.
+If you choose a lower-precision or bespoke form, verify that the protagonist remains legible on an honest scale and explain the tradeoff briefly.
 
 ### Pass 4 — Build the Structural Layer
 
@@ -473,126 +487,27 @@ If inputs are not sufficient for final code, provide:
 
 ## Output Format
 
-Unless the user explicitly asks for a different format, return these sections in this exact order:
+Match the response shape to what the user asked for:
 
-### 1. Working assumptions
+### Build Mode (when building `index.html`, React/D3 code, or an interactive artifact)
 
-Only include if needed. List any inferred audience, units, constraints, or data assumptions.
+Do Passes -1 through 9 internally so every visual, scale, caveat, and interaction is rock-solid — do **not** burn your output budget writing a 13-section text memo. Spend your effort crafting the bespoke visual geometry, keyed transitions, specimen legend, responsive layout, and headless browser visual QA (`1440×900` and `390×844`, zero label overlap, zero console errors). Return a concise delivery summary covering:
 
-### 2. Task classification
+1. What was built and where it lives (`index.html` and any local `./assets/`).
+2. The core visual thesis and chosen form register (why this bespoke geometry or standard form beats the obvious default).
+3. Key data/framing caveats enforced in the visual (denominators, skew/outliers, small-`n` uncertainty, right-censored cohorts).
+4. Verification note (what was checked in a headless browser or statically, and any limitation).
 
-State:
+### Audit or Design-Only Mode (no full build requested)
 
-* exploratory / explanatory / hybrid
-* artifact type
-* author-driven / reader-driven / hybrid
-* advocacy posture
+Run Passes -1 through 9 internally as a thinking checklist — **never dump a 13-section bureaucratic binder onto the reader.** Scale length strictly to the question's complexity (a focused form-choice question deserves a crisp, decision-ready answer in a few tight sections; a full editorial design spec gets a dense, scannable blueprint).
 
-### 3. Editorial diagnosis
+Lead with the verdict and include only the sections the task actually needs:
 
-State:
-
-* audience
-* medium
-* stakes
-* intended response
-* data quality / provenance summary
-* false belief, incomplete belief, or open question
-
-### 4. Candidate stories
-
-Include only if the thesis is not already strong and defensible, or if the supplied thesis conflicts with the data.
-List 2–4 candidates and choose one.
-
-### 5. Recommended artifact
-
-State:
-
-* chart / table / text / chart + table / mixed artifact
-* why this is the correct form
-* at least one rejected alternative and why it lost
-
-### 6. Story proof
-
-Use this exact structure:
-
-* **Claim**
-* **Key evidence**
-* **Not claimed / uncertainty**
-* **Why this framing is defensible**
-
-### 7. Encoding & normalization table
-
-For each important variable, provide:
-
-* variable
-* analytical role
-* transform / normalization
-* visual channel
-* why this channel is appropriate
-* rule strength tag: [Empirical] / [Consensus] / [Historical] / [House]
-
-### 8. Narrative plan
-
-Include:
-
-* headline title
-* subtitle
-* callouts
-* reference lines / bands
-* emphasis strategy
-* caption or scene sequence if needed
-* plain-language summary
-
-### 9. Truth & framing audit
-
-State:
-
-* main distortion risks
-* what was omitted
-* skeptical reading
-* uncertainty treatment
-* caption-salience alignment result
-* any headline weakening or redesign you applied
-
-### 10. Accessibility & literacy plan
-
-Include:
-
-* aria-label concept
-* long description concept
-* data table fallback
-* color independence
-* keyboard / motion notes
-* audience literacy adjustment
-
-### 11. Implementation plan
-
-Specify:
-
-* component structure
-* scale types
-* layout logic
-* annotation layer
-* responsive behavior
-* performance strategy
-* interaction strategy
-
-### 12. Code or structured spec
-
-* If implementation is requested or clearly implied, provide production-grade code.
-* If final code would be premature, provide a structured spec and scaffold.
-
-### 13. Evaluation snapshot
-
-Always end with:
-
-* **3-second takeaway**
-* **30-second evidence**
-* **2-minute nuance**
-* **non-expert takeaway**
-* **skeptical takeaway**
-* **why this form beats the main alternative**
+1. **Verdict & Defensible Claim** — state immediately what is broken (for audits) or what artifact wins (table, standard chart, or bespoke visual composition), why rejected alternatives lose, and a truthful replacement headline when a supplied claim outruns the data.
+2. **Truth & Framing Proof** — the concrete distortion risks, denominator/normalization corrections, missingness/right-censoring/small-`n` caveats, and what the data does **not** prove.
+3. **Visual Architecture & Encoding Spec** — exact variable-to-channel mapping (keeping the protagonist on an honest scale), direct annotations, and a **"How to read one mark"** 5-second visual legend whenever proposing a bespoke form.
+4. **Accessibility & Implementation Essentials** — color-independent encoding, contrast/grayscale legibility, keyboard/tabular fallback, and concrete D3/responsive notes where web implementation is in scope.
 
 ## Artifact-Specific Rules
 

@@ -97,9 +97,21 @@ Audit:
 
 Prefer dense structures and bounded free lists when justified. Update only alive particles and changed ranges when supported.
 
+### GPU-analytic instanced batches & pooled GPU ribbons
+
+When building new burst, impact, slash, trail, or sustain systems — or when measured CPU particle simulation/upload cost justifies migrating an existing CPU system — evaluate whether trajectories and envelopes can run analytically in the vertex shader:
+
+- **Closed-form `InstancedInterleavedBuffer` batches:** Pack seeded spawn attributes once into one interleaved per-instance VBO and evaluate motion from `age = uTime - aStartTime` in the vertex shader. In fixed-parameter steady state this keeps draw calls flat under overlap, eliminates per-frame simulation uploads and per-spawn `createBuffer` allocations, and supports `O(1)` seek/rewind without late-join tick spirals. When spawns or moving anchors dirty active rows, use `addUpdateRange` to avoid full-buffer re-uploads, skip updating culled or disabled tiers, and read/write via `InterleavedBufferAttribute` stride-safe accessors (`getX..getW` / `setX..setXYZW`, never raw unstrided array slices).
+- **Pooled GPU vertex-spline ribbons:** For live swinging weapon or hand trails, packing `N` active trails × `K` `[base, tip]` pose knots into a GPU uniform/UBO/storage buffer and evaluating Cardinal/Hermite cubic splines in the vertex shader replaces per-trail CPU mesh tessellation and per-trail VBO uploads with one shared draw plus compact knot uploads (watch mobile vertex-shader uniform limits on WebGL2 uniform-array backends per `xr.md` §4).
+- **Batching tradeoffs:** Verify per-effect frustum culling/bounds, inter-instance and world transparency sorting, dead-slot vertex cost (compact `instanceCount` when inactive slots dominate), and `float32` precision drift in `uTime - aStartTime` over long sessions (rebase epochs when needed) per `three-rendering-gpu.md` §5.
+
 ### GPU particle path
 
 Moving simulation to shaders/compute is an architecture change. Require evidence that CPU simulation/upload dominates and verify backend/device support, spawn/control semantics, readback needs, sorting, determinism/replay, and debugging complexity.
+
+### Evaluating third-party particle libraries
+
+Before adopting any external Three.js particle library, audit the **installed version** against the project's actual invariants and renderer backend: hardcoded `Math.random()` or forward-only `update(dt)` loops (breaks replay/seek when required), per-frame trail or particle node GC churn, blanket `frustumCulled = false`, import-time global `THREE.ShaderChunk` mutation or omitted `#include <tonemapping_fragment>` / `#include <colorspace_fragment>` (`WebGLRenderer` custom shader paths), and hidden per-eye `onBeforeRender` depth-copy hooks (audit against `render-topology-guard.md` and WebXR multiview compatibility). Adopting only a lean data layout (e.g. single `InstancedInterleavedBuffer` + shared billboard batcher) can lower dependency surface, overhead, and invariant mismatches — verify against the candidate library on the target workload.
 
 ### Rendering
 

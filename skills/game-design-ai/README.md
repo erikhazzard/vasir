@@ -1,18 +1,18 @@
-# Game AI Architect Skill Package
+# Game AI Architecture Skill Package
 
-This package defines a reusable skill for designing production-grade game AI. It is intended for agents that produce natural-language design specs and pseudocode, not engine-specific runtime code.
+This package defines a reusable skill for designing, critiquing, and tuning deterministic classical game AI (enemies, companions, NPCs, bots, encounter directors, and scripted/utility autoplay harnesses). It defaults to clear natural-language design specs and implementation-neutral pseudocode, and supports engine-specific code when asked to implement or modify a codebase. Neural/RL policy training loops are outside its scope.
 
 ## Files
 
-- `SKILL.md` — main operating procedure and output format.
-- `references/` — core frameworks used by the skill.
-- `modules/` — genre/problem modules layered on top of the core skill.
-- `examples/` — templates and concrete examples.
-- `checklists/` — review rubrics for final validation.
+- `SKILL.md` — core judgment, authority rules, mode routing, and progressive-disclosure map.
+- `references/` — core frameworks loaded on demand.
+- `modules/` — genre and problem modules (including `autoplay_testing.md`) layered only when relevant.
+- `examples/` — full-spec template and concrete contrastive examples.
+- `checklists/` — diagnostic and private pre-delivery review rubrics.
 
 ## Default design philosophy
 
-- Offline LLM/spec authoring is allowed.
-- Runtime AI is deterministic by default.
-- Every design includes agent AI, director-layer evaluation, testing, observability, and tuning.
-- Plausible implementation guesses may be used as inspiration but should be labeled when discussing existing shipped games.
+- Offline LLM/spec authoring is allowed; runtime AI is deterministic classical AI by default.
+- Separate hard legality/fairness invariants from soft scored preferences, and agent-perceived truth from omniscient/debug truth.
+- Evaluate agent AI, director AI, and deterministic autoplay/observability proportionally to the task.
+- Label claims about existing shipped games as `Observed`, `Inferred`, or `Speculative`.

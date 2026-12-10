@@ -41,7 +41,7 @@ For diffuse opposition, distribute roles accurately. One person supplies danger,
 
 ## Use a value field to find qualitative differences
 
-McKee distinguishes a positive value, a contrary condition, its direct contradiction, and a qualitatively deeper corruption called the negation of the negation. Treat this as a way to discover different conditions of the chosen value. It is **not an obligatory chronological ladder**, a scene-count template, or a universal ranking of human lives.
+Map antagonism across four distinct qualitative conditions of the central value—**Positive**, **Contrary**, **Contradictory**, and the **Negation of the Negation**—to push opposition beyond shallow villainy into the dark limit of human experience. Treat this field as a design compass for qualitative depth, not an obligatory four-step chronological quota.
 
 | Function | What to investigate | Justice example | Freedom example |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Build the field from the particular value at risk. Ask what enables it, what com
 
 ## When the remedy becomes part of the harm
 
-One powerful extension of McKee's examples is to examine what happens when antagonism captures a means of correction. This is a recurring mechanism, not an exhaustive definition of every negation of the negation.
+One devastating form of the negation of the negation occurs when antagonism captures the very institution or remedy designed to correct the harm.
 
 A character reports a missing letter to the office that should recover it. The office requires the original correspondence to authenticate the claim. Authentication then identifies a relationship the office wants to suppress. The protagonist's reasonable effort to obtain redress now supplies the institution with the means of further harm.
 

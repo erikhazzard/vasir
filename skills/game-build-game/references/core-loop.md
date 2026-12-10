@@ -676,6 +676,7 @@ These are the numbers that make or break how the loop *feels*. Every value here 
 | Input → game state change | <100ms | The world should react within 2 frames |
 | Input → full feedback | <300ms | Particles, sound, haptic can layer in over 300ms |
 | Input acknowledgment during processing | immediate | Show a visual cue (button press anim) even if the result isn't computed yet |
+| Any of the above with a server in the loop | same budgets at real-player RTT | Start the acting player's feedback from local input; the server's reply reconciles it (confirm, correct, retract) and never triggers or replays it. Localhost hides the failure — measure with latency injected. |
 
 **Feedback timing patterns:**
 ```js
@@ -1417,6 +1418,7 @@ When responding to any loop design request, structure your answer:
 | "I keep dying unfairly" | Output randomness too high; agency deficit | Shift toward input randomness; increase player control over outcomes |
 | "I can't stop playing" (negative) | No natural stopping points; attention trapping | Add explicit session-end moments every 1–3 minutes; no penalties for stopping |
 | "It's laggy" | Frame budget exceeded | Profile and optimize: reduce particles, pool objects, simplify render |
+| "It's laggy online but fine locally" | The acting player's feedback waits on the server's reply | Fire feedback from local input and let the reply reconcile it; a round trip is never part of the response budget |
 | "I lost progress" | Interruption recovery failure | Audit save system: auto-save frequency, lifecycle event handling, state serialization |
 | "The early game is great but it falls off" | Skill chain runs out; no deeper layers | Design Layer 3+ atoms; add meta-game depth that changes how the core loop is played |
 | "It feels pay-to-win" | Economy modifiers distort loop fairness | Cap economic advantages in the loop; separate cosmetic from mechanical modifiers |
@@ -1436,6 +1438,7 @@ When responding to any loop design request, structure your answer:
 
 ### Feel & feedback
 - [ ] Input → first visual response <50ms
+- [ ] Networked: input → first visual response is unchanged with realistic round-trip latency injected (try 100–200ms plus jitter), and each action plays its feedback once after the server confirms or rejects it
 - [ ] Every action has feedback on ≥3 channels (visual, motion, timing; plus haptic where available)
 - [ ] Feedback magnitude scales with event significance
 - [ ] Juice budget is progressive (scales down on slow devices)

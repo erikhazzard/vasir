@@ -1,8 +1,8 @@
 # Plot and structure: make each solution change the problem
 
-Use this reference for a premise, synopsis, outline, sagging middle, subplot design, crisis, climax, or ending. Use [scenes-and-beats.md](scenes-and-beats.md) for individual encounters; [controlling-idea.md](controlling-idea.md) for the meaning expressed by the overall movement; [genre-and-form.md](genre-and-form.md) for the promises of the chosen form.
+Use this reference for a premise, synopsis, outline, act architecture, sagging middle, subplot design, crisis, climax, or ending. Use [chapters-and-sequences.md](chapters-and-sequences.md) for multi-scene chapters, sequences, and transitions; [scenes-and-beats.md](scenes-and-beats.md) for individual encounters; [controlling-idea.md](controlling-idea.md) for the meaning expressed by the overall movement; [genre-and-form.md](genre-and-form.md) for the promises of the chosen form.
 
-Contents: [establish the pursuit](#establish-the-pursuit) · [incitement](#make-the-inciting-incident-organize-desire) · [causal progression](#build-a-causal-progression) · [complications](#complicate-progressively) · [scales](#organize-scales-of-consequence) · [subplots](#weave-subplots-and-distributed-agency) · [crisis](#design-the-crisis-as-a-decision) · [climax](#deliver-the-climax-as-action-and-result) · [resolution](#give-consequences-the-right-ending-space) · [worked outline](#worked-outline-a-success-that-creates-the-next-problem) · [revision](#diagnose-the-structure-before-replacing-it).
+Contents: [establish the pursuit](#establish-the-pursuit) · [five essential movements](#the-five-essential-movements) · [incitement](#make-the-inciting-incident-organize-desire) · [causal progression](#build-a-causal-progression) · [complications and escalation](#complicate-progressively) · [acts, midpoint, and scales](#organize-scales-of-consequence) · [subplots](#weave-subplots-and-distributed-agency) · [crisis](#design-the-crisis-as-a-decision) · [climax](#deliver-the-climax-as-action-and-result) · [resolution](#give-consequences-the-right-ending-space) · [worked outline](#worked-outline-a-success-that-creates-the-next-problem) · [revision](#diagnose-the-structure-before-replacing-it).
 
 ## Establish the pursuit
 
@@ -23,15 +23,32 @@ The object can be continued protection, access, reconciliation, escape, knowledg
 
 Identify the actual center of agency in an ensemble. Several viewpoint characters do not automatically constitute a collective protagonist. A shared pursuit can be carried by people with different motives; separate pursuits can intersect without merging into one. Name the arrangement the work uses so that its climax does not promise a convergence the story cannot deliver.
 
+## The five essential movements
+
+Every dramatic unit — global story, act, sequence/chapter, and scene — runs on the same five connected movements at increasing magnitude and decreasing reversibility:
+
+1. **Inciting Incident** (*Causal* or *Coincidental*): Upsets equilibrium and launches desire.
+2. **Progressive Complications & Turning Point** (*Action* or *Revelation*): Escalating resistance closes cheaper options until a decisive turning point rips open the gap between expectation and reality.
+3. **Crisis** (*Best Bad Choice* or *Irreconcilable Goods*): Compresses the turning point into an urgent dilemma where every option carries unavoidable loss.
+4. **Climax**: Active choice executed under maximum pressure, turning the governing value.
+5. **Resolution**: Complementary fallout that establishes what the climax means and sets the new baseline.
+
+Treat these five movements as the **default engine of dramatic storytelling**. Depart only consciously for explicitly quiet, lyrical, or associative forms (see [genre-and-form.md](genre-and-form.md)).
+
 ## Make the inciting incident organize desire
 
-The inciting incident changes the balance and makes a consequential pursuit necessary, attractive, or newly possible. It can be disaster, opportunity, arrival, discovery, accident, invitation, or another person's decision. The protagonist need not cause it. Their response establishes what kind of story follows.
+The inciting incident changes the balance and makes a consequential pursuit necessary, attractive, or newly possible. Classify every inciting incident as either:
+
+- **Causal:** Triggered by a deliberate choice (an arrest, a resignation, an ultimatum, an assigned mission).
+- **Coincidental:** Triggered by chance or an external accident (a body washing ashore, a storm stranding strangers, an overheard mistake).
+
+**Rules of incitement:** Mix causal and coincidental inciting incidents across acts, chapters, and scenes so the story never turns predictable. Coincidence may *launch* a story or act by creating the problem, but **coincidence must never resolve the climax** — endings must be earned by character choice and planted causes.
 
 Distinguish the event from its recognition. A departure may occur on Monday, be discovered on Thursday, and acquire a different meaning when a letter arrives on Friday. Each can cause a separate turn. Decide which one organizes the central pursuit rather than using “inciting incident” for whichever event occurs first.
 
 An effective disturbance often does several jobs at once: interrupts an existing activity, puts a valued condition at stake, exposes a limitation in the current approach, and creates an anticipated encounter. A missing child promises a consequential confrontation with what happened to them. A marriage proposal may promise a decision about a life already being shared.
 
-Place the disturbance when the audience can experience its force. A first-page catastrophe can work if the telling gives immediate human access; a later disturbance can work if preceding scenes already sustain a compelling undertaking. Do not fill the opening with neutral biography to reach an arbitrary percentage.
+Place the disturbance early enough that the opening carries immediate human stakes; a delayed main inciting incident requires a live setup subplot to hold tension until it lands. Never pad the opening with neutral biography.
 
 The response may be denial or refusal, provided it causes something. Refusing an assignment can transfer it to an unprepared colleague; refusing a farewell can leave a relationship defined by the last argument. Passive delay that leaves every condition unchanged needs another source of present interest.
 
@@ -60,11 +77,35 @@ Keep the story world's chronology separate from presentation order. Suspense, my
 
 ## Complicate progressively
 
-Progressive complications make the pursuit harder, riskier, and less solvable by the previous approach. They accumulate consequences and mounting antagonism. The standard is changed difficulty, not an unbroken increase in volume, violence, or the number of obstacles.
+Progressive complications make the pursuit harder, riskier, and less solvable by the previous approach. A character always takes the minimum, conservative action they expect will work; when objective reality answers back harder or from an unexpected angle, **the expectation–result gap rips open**, shattering the old model and forcing a riskier, more exposed move.
 
-McKee's progression and Coyne's reversibility question share a useful demand: why can the protagonist no longer solve this with the earlier, cheaper action? Make the answer visible.
+Ask the **reversibility test** at every major beat: *why can the protagonist no longer solve this with the earlier, cheaper action?* Grade major turning points from 1 (easily reversed) to 10 (permanently irreversible) and drive the sequence upward. Also apply the **risk test**: if failing meant life simply returned to normal, the stakes are too thin.
 
-Different ways to progress include:
+### Turning points: action vs. revelation and the four-fold effect
+
+Every complication sequence culminates in a **Turning Point** that closes earlier tactics and forces a Crisis. Turn units by one of two engines — and **alternate them** so the pacing stays alive:
+
+- **Action turning point:** A physical maneuver, confrontation, seizure, refusal, or environmental shift alters the field.
+- **Revelation turning point:** New information overturns prior assumptions. Reserve major **backstory revelations** for sequence, chapter, and act climaxes where their weight hits hardest.
+
+Every genuine turning point triggers a **four-fold audience effect**: (1) **Surprise** as expectation breaks; (2) **Curiosity** (*"Why?"*); (3) **Insight** as memory rushes backward and reconfigures earlier setups; (4) **New Direction** (*"What happens now?"*). Remember **retrospective logic**: invent bold turns forward, then work backward to plant setups with plausible first meanings that gain a second, sharper meaning on payoff.
+
+### Four modes of escalation
+
+When escalating beyond mere louder obstacles, drive progression along four structural dimensions:
+
+1. **Social progression:** Widen consequences outward from a private circle into institutions, communities, or public power.
+2. **Personal progression:** Drive pressure downward into intimate loyalties, hidden dependencies, and buried motives beneath the social mask.
+3. **Symbolic ascension:** Let concrete objects, roles, and settings quietly deepen from particular to archetypal across the story — keep it subliminal; naming the symbol ruins it.
+4. **Ironic ascension:** Turn escalation on the gap between intent and consequence. Six durable ironic patterns:
+   - Getting what you wanted only too late to have it.
+   - Being pushed away from a goal only to be delivered straight to it.
+   - Throwing away what later proves indispensable.
+   - Taking precise steps toward a goal that unwittingly drive you away from it.
+   - Acting to destroy something and creating the exact instrument of your own defeat.
+   - Acquiring an unwanted burden and trying to shed it, only to discover it brings what you truly needed.
+
+Concrete complication tactics within these modes include:
 
 - **Close a route.** The last public denial destroys the possibility of settling the matter privately.
 - **Change the kind of problem.** Finding the missing work reveals that another person's authorship must be acknowledged.
@@ -79,29 +120,47 @@ Different ways to progress include:
 
 Choose complications from the story's actual people and conditions. A random attacker can raise danger without developing the governing conflict. A helpful reply can transform it: the protagonist wins permission but must now let someone else lead the project.
 
-Success should sometimes remain success. If every pleasure instantly conceals punishment, the reader learns to distrust all positive movement and the rhythm flattens. Let a victory provide competence, rest, intimacy, or wonder; let its changed conditions matter later. Progression can create commitment without exposing the good itself as fraudulent.
+**Obey the Law of Diminishing Returns:** Repeating the exact same emotional polarity back-to-back cuts its impact roughly in half, and a third straight repeat turns numb or unintentionally comic. Let genuine positive turns land (a real victory, trust earned, respite won) so subsequent losses hurt — or, when driving negative-to-negative (`-` to `--`), make the escalation so steep in kind that the earlier trouble looks mild in hindsight.
 
-Avoid repeated refusal disguised by scenery. Three officials saying no, three near-identical chases, or three scenes of a lover almost confessing need a developing relation. Perhaps each refusal removes a different evasion; perhaps the third chase reverses who pursues whom. If order can be shuffled without meaningful damage, inspect whether the middle is accumulating or merely occupying time.
+Avoid repeated refusal disguised by scenery. Three officials saying no, three near-identical chases, or three scenes of a lover almost confessing need a developing relation. If scene order can be shuffled without damage, the middle is occupying time rather than escalating.
 
 Irreversibility is concrete, not a melodramatic adjective. What cannot be recalled, unlearned, unspent, unpromised, or restored without a changed relationship? Even where an outward condition can be repaired, its history may remain consequential. A returned key does not erase what happened while it was withheld.
 
 ## Organize scales of consequence
 
-Let beats compose scenes, scenes compose larger movements, and those movements carry the story to culmination. The units are distinguished by consequence and emphasis, not just location or page count.
+Beats compose scenes, 2–5 scenes compose a **sequence or multi-scene chapter**, 3–6 sequences compose an **act**, and 3+ acts compose the **global story** (typically 12–18 sequences and 40–60 scenes in a full-length narrative). See [chapters-and-sequences.md](chapters-and-sequences.md) for the exact chapter/sequence hierarchy, titling test, and transition rules.
 
-A scene changes the terms of an encounter. A sequence settles a subordinate undertaking: obtaining access, winning an ally, surviving a crossing, testing a plan. An act changes the governing situation enough to require a substantially different phase of pursuit. The whole story delivers the decisive change in the central value.
+### Act proportions, the 15-scene baseline, and the midpoint
 
-The units need not be identical little machines. Every sentence does not require its own crisis; every chapter need not climax at equal intensity. A strong large turn depends on lesser movements that make its importance legible. If every scene claims to be the greatest possible catastrophe, the story loses hierarchy.
+Use the three-act baseline as the **working architectural default** for full-length dramatic stories:
 
-Use a structural template when it helps the requested form, especially to expose a missing beginning, development, or payoff. Treat ratios and beat positions as adjustable planning aids. Do not distort a working tragedy, short story, mystery, or episodic design to force identical act arithmetic.
+| Act | Target share | Core dramatic job | Internal / psychological movement |
+| --- | --- | --- | --- |
+| **Opening Act (Act I)** | ~25% | Establish ordinary balance, launch the global Inciting Incident, exhaust conservative denial, and force an irreversible commitment across the Act I Climax. | Shock → Denial → First commitment |
+| **Middle Build (Act II)** | ~50% (split at the Midpoint) | Escalate progressive complications through rising attempts (first half), invert the pursuit at the **Midpoint**, and drive through deepening losses into the Act II Crisis ("all is lost") and Climax. | Anger → Bargaining → Midpoint turn → Descent & Deliberation |
+| **Final Act (Act III)** | ~25% (often tightest, accelerating ≤20–25%) | Cash in every setup at maximum speed and cost; resolve the central dilemma in an absolute, irreversible **Story Climax** and brief **Resolution**. | Active Choice → Irreversible Climax → Integration |
 
-For a midpoint or other major turn, name the functional change: a false victory, discovered antagonist, public commitment, reversal of pursuit, new scale of harm, or collapse of the original plan. “The midpoint happens here” is not a justification. The event earns its place by changing the story's operative question.
+*Real masterpieces flex around these targets (for example, 19% / 57% / 24% in a tight thriller, or 4–5+ acts when a mid-act climax splits Act II cleanly) without discarding the structural jobs.* Every full-length story anchors on **15 core structural scenes** — the five essential movements executed inside Act I, inside Act II, and inside Act III — with progressive complication scenes carrying the build between them, tracking External and Internal value charges separately.
 
-Build contrast in tempo and texture. After a major reversal the reader may need time to discover what the new condition feels like. Processing a loss can create the next decision; a quiet sequence can deepen what later action puts at stake. Preserve such movement when it is doing observable experiential work. “Breather” does not excuse a passage with no life of its own.
+**Midpoint mechanics (Point of No Return):** Split the 50% Middle Build around a functional Midpoint that irreversibly changes the operative question — shifting the protagonist from reactive defense to proactive pursuit (or from confident pursuit to exposed survival) via a False Victory, False Defeat, newly exposed true antagonist, or public commitment that burns the bridges back.
+
+**Penultimate climax contradiction:** The two biggest turns in the work — the **Penultimate Act Climax** (end of Act II) and the **Story Climax** (end of Act III) — sit close together and **must carry opposite emotional charges**:
+- An **up-ending** (positive Story Climax) requires a **negative** Penultimate Act Climax (*never* "things were great, then they got even better").
+- A **down-ending** (negative Story Climax) requires a **positive** Penultimate Act Climax (*never* "things were terrible, then they got even worse").
+- An **ironic** Story Climax must contradict its dominant net charge (net-positive irony follows a dark Act II climax; net-negative irony follows an apparent triumph).
+
+Build contrast in **rhythm** (scene lengths) and **tempo** (internal beat density). Telescope rhythm and spiral tempo upward into major act climaxes so you earn the room to slow down at the crisis; allow deliberate tonal recovery afterward so the audience's emotional capacity resets before the next climb.
 
 ## Weave subplots and distributed agency
 
-Give a subplot a desire, consequential change, and relation to the larger work. Useful relations include causal complication, thematic contradiction, variation, exposure of costs, preparation of an enabling condition, and a changed perspective on the same event.
+Every subplot must execute its own mini-arc of desire, complication, turn, and outcome — and justify its page space through one of **four structural functions**:
+
+1. **Contradict the controlling idea** of the central plot, sharpening the work with thematic irony and testing the thesis against a harder case.
+2. **Resonate the controlling idea** with variations across different characters, classes, or stakes (as a great epic uses multiple subplots to test one governing value from every angle).
+3. **Open as a setup subplot** to sustain live tension when the main plot's Inciting Incident must arrive later.
+4. **Complicate the central plot** by generating active antagonism, conflicting obligations, or scarce resources that collide with the protagonist's main pursuit.
+
+A subplot running parallel without serving one of these four functions fractures unity and loses the audience.
 
 Do not make every side character solve a convenient piece of the protagonist's problem. People may contribute for conflicting reasons, refuse an expected role, or pay unequal costs. A final action can concentrate distributed work without making the central person its sole author.
 
@@ -115,9 +174,16 @@ Resolve side movements in the order their consequences require. Some combine wit
 
 ## Design the crisis as a decision
 
-The crisis concentrates the strongest antagonism into a consequential commitment. Its alternatives should differ in the values, costs, and futures they preserve. The decision can be instantaneous in presentation; the conflict must already be intelligible.
+The crisis concentrates the strongest antagonism into a consequential commitment — the obligatory scene where emotional momentum dams up before exploding into the climax.
 
-A useful dilemma is between incompatible goods, between harms, or between mixed options. “Save the child or be selfish” is usually an easy moral label. “Expose the child's hiding place to secure medicine, or preserve the refuge while the child worsens” identifies actual competing conditions. The form may be a moral dilemma, strategic commitment, refusal, acceptance of irreversible uncertainty, or tragic impasse.
+**The choice between obvious good and obvious evil is no choice at all.** Build every dramatic crisis strictly as one of two true dilemmas:
+
+1. **Best Bad Choice (lesser of two evils):** Every available path entails real loss, danger, or betrayal; the protagonist must choose which wound to accept.
+2. **Irreconcilable Goods:** Two deeply desired, positive goods cannot coexist; winning one permanently forfeits the other.
+
+**Prefer triangular dilemmas over two-sided tug-of-war:** A bare two-sided conflict (A vs. B) tends to vacillate (`+ / - / + / -`) with no natural closure. Introducing a third competing pull, obligation, or character (A, B, and C) generates shifting alliances and makes the final crisis irreversible: committing to B requires visibly sacrificing C.
+
+“Save the child or be selfish” is an easy moral label, not a crisis. “Expose the child's hiding place to secure medicine, or preserve the refuge while the child worsens” forces an authentic Best Bad Choice.
 
 Audit the choice from the protagonist's position:
 
@@ -150,11 +216,15 @@ The end of the line is specific to the governing undertaking. It does not mean n
 
 ## Give consequences the right ending space
 
-After the decisive result, choose what must be received: the practical aftermath, the cost, the new relationship, the spread of consequences, the possibility of continuation. A single gesture may suffice; a long novel may need substantial aftermath.
+The resolution does not merely summarize plot fallout — it establishes **what the climax means** and completes three concrete jobs:
+
+1. **Deliver complementary resolution:** If the climax is an *external* action (defeating a rival, burning the ledger, escaping custody), let the resolution register the *internal* shift in worldview or relationship. If the climax is an *internal* shift (relinquishing pride, facing complicity), let the resolution settle the *external* ripple.
+2. **Climax lingering subplots and show the spread of effects:** Settle any secondary strand that could not fold cleanly into the main climax, and show how the decisive change reaches the wider circle.
+3. **Give a brief slow-curtain exit:** Grant the reader a beat to absorb the cost and catch their breath without lecturing or diluting the final image.
 
 Distinguish completing an action from proving the durability of a condition. Opening a school once establishes an opening; a later ordinary morning can establish a working practice. One apology establishes an attempt at repair, not forgiveness. An ending should not silently claim more than its selected duration shows.
 
-For irony, preserve the gain and loss distinctly. A public triumph does not repay a private betrayal automatically. Let the party and the empty room both exist. For tragedy, do not require a redemptive consolation the work has not earned. For a positive ending, do not add an arbitrary death to make happiness seem respectable.
+For irony, preserve the gain and loss distinctly — never blur them into a 50/50 wash; let the ending lean decisively net-positive or net-negative while letting both the party and the empty room exist. For tragedy, do not require a redemptive consolation the work has not earned. For a positive ending, do not add an arbitrary death to make happiness seem respectable.
 
 An open ending should specify the kind of openness. The external result may be known while its valuation remains unsettled; the choice may be made while its long-term consequences remain unknown; several futures may remain possible after a completed encounter. An omitted answer is not automatically a profound one.
 

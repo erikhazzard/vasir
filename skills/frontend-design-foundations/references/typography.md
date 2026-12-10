@@ -19,7 +19,7 @@ If a typographic flourish doesn’t improve recognition speed, reading comfort, 
 2) **Exact values** — every role gets explicit `font-size`, `line-height`, `font-weight`, and (when relevant) `letter-spacing`.  
 3) **Font stack(s)** — explicit `font-family` stacks with fallbacks (no “use a nice sans”).  
 4) **Style budget** — state limits and enforce them:  
-   - Max **2 families** per product surface (UI + optional display)  
+   - Max **2 families** per product surface (UI + optional display or reading-grade content voice — never UI + display + voice)  
    - Max **3 weights** per family  
    - Max **6 text styles per view** (screens get noisy fast)  
 5) **Spacing rules** — explicit rules for:  
@@ -36,7 +36,7 @@ If a typographic flourish doesn’t improve recognition speed, reading comfort, 
 9) **Deliverable format** — output tokens + mapping, not just prose. If you propose a system, you must provide token code.
 
 **Global default when in doubt (stable, UI-first):**
-- **Families:** system UI sans for functional text; optional single display face for big moments only.
+- **Families:** system UI sans for functional chrome; optional single second face for big display moments or a signature content surface.
 - **Base size:** `16px`  
 - **Base line-height:** `24px` (4px rhythm)  
 - **Default label:** `14px / 20px`  
@@ -133,7 +133,7 @@ User has inconsistent typography.
 
 Push back immediately when the request produces fragile or noisy UI:
 
-* **Decorative font for functional UI text** → keep it for display moments only.
+* **Decorative font for functional UI or reading text** → keep decorative faces for large display moments only; a content-surface second face must be reading-grade.
 * **More than 2 font families** → consolidate.
 * **More than 3 weights** → reduce; use size/spacing for hierarchy instead.
 * **Too many styles per view** → enforce the style budget.
@@ -176,7 +176,7 @@ Default order of preference:
 
 1. **System UI sans** for core UI (fast, stable metrics, widely tuned)
 2. **Single custom UI sans** if brand demands it (must ship with a disciplined loading plan on web)
-3. **Optional display face** for large headings/marketing moments only (never for small functional text)
+3. **Optional second face** — either a display face for large headings/marketing moments only (never small functional text), OR a **reading-grade voice face** (editorial serif, humanist sans, or crisp mono) reserved for the product's signature content surface (messages, creative cards, dialogue, long-form) while UI chrome stays in the UI sans. It still occupies the same second slot in the 2-family cap (never stack UI + display + voice), and must stay legible at working size and survive localization.
 
 ### Step 4: Define roles (keep it small)
 
@@ -264,7 +264,7 @@ Use this set unless constraints demand otherwise.
 :root {
   /* Families */
   --type-family-ui: var(--font-ui);
-  --type-family-display: var(--font-ui); /* override only if you truly need a display face */
+  --type-family-display: var(--font-ui); /* override only if you need a display face or a signature content-surface face (2 families max total) */
   --type-family-mono: var(--font-mono);
 
   /* Sizes + line-heights (px) */

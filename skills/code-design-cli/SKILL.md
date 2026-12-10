@@ -11,6 +11,7 @@ metadata:
   gc-tags: "cli, terminal, output-design"
   gc-source: "https://github.com/erikhazzard/vasir-archive/tree/d04347b0d515d4c3c46b5e012e2c334fdabf83bd/.agents/skills/design__designing-cli"
   gc-source-revision: "d04347b0d515d4c3c46b5e012e2c334fdabf83bd"
+  gc-adaptations: "Added Motivated Move anti-patterns (no tactical eyebrows or fake telemetry on static output, no emoji decoration, no tech-stack leakage or hype copy)."
 ---
 
 # CLI Design — The Terminal Is a Canvas (When It Should Be)
@@ -200,12 +201,17 @@ Hyperlinks       | Limited — iTerm2, some others
 
 ## Anti-Patterns
 
+Every piece of terminal chrome must be **motivated** — orienting the user, showing a real state change, or highlighting a failure. If a border, badge, or banner only announces that you knew how to draw it, delete it.
+
 | Don't | Do Instead |
 |-------|------------|
 | Wall of unformatted text | Group with whitespace, use hierarchy |
 | Color without meaning | Semantic color system |
 | Animation in pipeable tools | Detect TTY, skip if piped |
 | Forcing a style on utilities | Match context — boring is often correct |
+| Tactical furniture & fake telemetry (`// SYSTEM STATUS: OPTIMAL`, pulsing dots or `READY` badges on static/instant output) | Reserve badges and spinners for active in-flight work or non-default failures (`ERROR`, `DISCONNECTED`, `SYNCING 3/10`) |
+| Emoji decoration (`🚀`, `✨`, `💡` on headers/status lines) | Use consistent monochrome/semantic Unicode symbols (`✓`, `✗`, `⚠`, `▸`) that survive terminals and `NO_COLOR` |
+| Tech-stack leakage or hype copy (`"Powered by zero-copy Rust"`, `"Supercharge your build"`) | Literal, plain-spoken nouns and verbs describing what the command did for the user |
 | Ignoring exit codes | 0 = success, non-zero = failure, always |
 | Mixing stdout/stderr | Errors → stderr, results → stdout |
 | Heavy framework for simple tool | Match complexity to need |

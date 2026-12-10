@@ -36,9 +36,10 @@ Lower rungs never break higher rungs.
 
 ## What else to read
 
-This file is what every interface needs. Read one more only when the work has what it covers:
+This file is what every interface needs. Add every guide that matches the work:
 
 - **A web app or product screen** with forms, dialogs, menus, components or touch: [app.md](app.md).
+- **A consumer, social, collaborative, creative, or playful interface** with live presence, direct manipulation, or sound and haptics: [expressive.md](expressive.md) (stack with [app.md](app.md) whenever it has forms, dialogs, menus, components, or touch; for a game interface, use [game-ui.md](../game-ui.md) instead).
 - **A marketing page, docs or long-form writing**: [pages.md](pages.md).
 - **A game interface**, a menu, a HUD or an inventory: [game-ui.md](../game-ui.md).
 
@@ -53,6 +54,8 @@ Build these deliberately, not as afterthoughts. If two states look the same, use
 - **selected/current:** visually distinct without layout shift.
 - **focus-visible:** obvious, offset, not swallowed by overflow.
 - **active:** tactile press feedback without moving layout, such as `transform: scale(0.97)`.
+- **anchored outcome feedback:** show local confirmation or error directly on the control, item, or row the user acted on. Reserve corner toasts for async background events or undoable removals whose source left the screen, and announce critical failures via an accessible alert.
+- **state-reactive geometry:** when a control or surface tracks genuinely bounded time, capacity, or progress (a character limit, quota, or non-critical auto-dismissing notice), express that state directly in its geometry with compositor-safe transforms (`scaleX` with `transform-origin`, `opacity` — never animated `width` or `border-width`) rather than only a detached text counter. Announce threshold crossings to assistive tech rather than every tick, and replace continuous motion with a clear static or stepped indicator under `prefers-reduced-motion`.
 
 ## Type
 
@@ -172,4 +175,13 @@ Run this silently and fix issues before returning work:
 - Does anything jump, resize, flash, autofocus badly, or trigger mobile hover weirdness?
 - At the narrowest width it will be used at, does every screen still fit? No navigation item cut off, no column pushed past the edge, no label wrapped a word at a time.
 - Are the primary action, destructive action, and recovery path obvious?
-- Did you remove generic copy, arbitrary values, duplicate primaries, and fake polish?
+
+| Smell check | Pass condition | Cut immediately |
+| :--- | :--- | :--- |
+| **Motivation** | Every animation, gradient, border, and eyebrow orients the user or shows state. | "It looked too plain without it." |
+| **Eyebrows** | Monospace tags/numbers only for real terminal output, code, or serial numbers. | `01 // OVERVIEW — ACTIVE` above a heading. |
+| **Telemetry** | Badges/pills only for exceptional or changing states; animation only for in-flight work. | Pulsing dots on static things; perpetual `ACTIVE` or `VERIFIED` pills. |
+| **Leakage** | Every visible string serves the user's task, never the stack, brief, or DB schema. | `"Processed client-side in browser"`, `"Built with React"`, `"in the queue"`, `[Save as known people]`. |
+| **Copy voice** | Direct, literal nouns and verbs; self-sufficient button labels. | *Elevate, Unleash, Supercharge*; helper text repeating its button; disabled buttons giving instructions. |
+| **Containers** | Whitespace, dividers, and asymmetric priority structure the screen. | Uniform grids of rounded bordered cards; "fingernail" notch tabs; nested cards. |
+| **Aesthetic & icons** | Domain-matched register; clean single-weight icon set where icons add clarity. | Purple/aurora slop, second-order oatmeal+Fraunces+terracotta+`//` cliché, or `🚀`/`✨`/`💡` emojis. |

@@ -33,6 +33,8 @@ by exploding texture size, material complexity, overdraw, or dynamic buffer uplo
 Inspect wireframe at actual gameplay viewpoints. Find tiny props with dense tessellation,
 repeated bevels, hidden undersides/interiors, and inconsistent density. Balance density
 by silhouette, deformation, and projected size—not equal triangles per square meter.
+Audit peak animated VFX and dynamic-effect triangle counts across their full cast timeline,
+not only static environment meshes.
 Wireframe is a diagnostic, not a valid production timing comparison.
 
 Author near/mid/far simplifications for substantial and heavily repeated assets. Remove
@@ -64,7 +66,8 @@ the calculation. [S9]
 
 Use this reduction order:
 
-1. Delete unused maps and replace constant maps with scalar material values. For an
+1. Delete unused maps, audit active material/shader texture bindings against loaded textures to
+   reclaim dead unreferenced handles, and replace constant maps with scalar material values. For an
    entirely nonmetal material, remove the metalness map and explicitly set metalness=0.
    When ORM is shared, drop a slot without disposing data still needed by roughness/AO.
 2. Retain the lowest color resolution that preserves identity/readability. Test normals
@@ -116,9 +119,8 @@ file count. Prefer scalar values or standard ORM before custom packing. [S12–S
 Use `FrontSide`; repair winding/normals and model intended visible surfaces. Truly thin
 two-sided sheets may justify an exception; duplicated geometry also costs work.
 For opaque materials, DoubleSide disables backface culling but does not inherently
-create two draw calls. In the documented WebGL path, transparent DoubleSide can render
-back and front separately. `forceSinglePass` is a targeted option where that two-pass
-behavior has no visual benefit—not a universal transparency fix. [S15]
+create two draw calls. For flat transparent `DoubleSide` meshes using `MeshBasicMaterial` or `MeshStandardMaterial`, set `forceSinglePass: true` to avoid back/front draws and repeated program-cache key generation.
+`ShaderMaterial` already defaults to one pass. Keep two passes where a transparent volume needs back faces drawn first. [S15]
 
 Prefer opaque surfaces and deliberate cutout foliage over large layers of blending.
 Alpha-tested surfaces still have shader/overdraw costs. Treat transparent hair cards,

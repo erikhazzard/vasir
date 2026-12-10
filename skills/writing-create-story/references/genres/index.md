@@ -14,14 +14,14 @@ Choose by the central struggle and promised experience. A setting or sales categ
 | [Thriller](thriller.md) | Life / damnation | Hero at the villain's mercy |
 | [War](war.md) | Honor / dishonor | Big battle |
 
-Two extensions accompany the genres: [Romantasy](romantasy.md), centered on love/isolation and a love revelation; and [MMORPG](mmorpg.md), rewritten around earned power, gradual stature, and local impact in a persistent world. These are workshop models, not additional canonical Story Grid categories.
+Two extensions accompany the genres: [Romantasy](romantasy.md), centered on love/isolation and a love revelation; and [MMORPG](mmorpg.md), rewritten around earned power, gradual stature, and local impact in a persistent world. These are workshop models extending the core genres.
 
 ## Apply the guide
 
-Use the [Four Core Framework](https://storygrid.com/articles/four-core-framework) to connect need, value, reader emotion, and core event. Then derive the [controlling idea](../controlling-idea.md): **value + final charge + chief cause**. Genre supplies the initial value hypothesis; the actual ending and causal progression must earn the rest. A genre's core event need not be the story's final scene.
+Connect core human need, value spectrum, reader emotion, and core obligatory event before outlining. Then derive the [controlling idea](../controlling-idea.md): **value + final charge + chief cause**. Genre supplies the initial value hypothesis; the actual ending and causal progression must earn the rest. A genre's core event need not be the story's final scene.
 
-Conventions establish expectations; obligatory moments pay them off. Preserve their dramatic functions, adapting their embodiment and order to the work. The source's twenty-scene skeletons elaborate hook, two builds, and payoff; they are optional outlining scaffolds, not a quota for every request. Example controlling ideas are provisional design propositions, not theses to paste onto unrelated events.
+Conventions establish expectations; obligatory moments pay them off. Preserve their dramatic functions, adapting their embodiment and order to the work. Longer scene skeletons elaborate hook, build, and payoff as optional outlining scaffolds, not a quota for every request. Example controlling ideas are provisional design propositions, not theses to paste onto unrelated events.
 
-Keep global, internal, and [scene-level values](https://storygrid.com/articles/value-shift-101) distinct. External victory can accompany moral loss. Refine the genre hypothesis when actual stakes contradict it. For internal arcs use [character arcs](../character-arcs.md); for medium, length, quiet work, and mixed promises use [genre and form](../genre-and-form.md).
+Keep global, internal, and scene-level values distinct. External victory can accompany moral loss. Refine the genre hypothesis when actual stakes contradict it. For internal arcs use [character arcs](../character-arcs.md); for medium, length, quiet work, and mixed promises use [genre and form](../genre-and-form.md).
 
 Source: the user's `tmp/writing-info/genre.md`, a compilation of templates, propositions, and generation prompts, with the MMORPG guide revised from the user's design brief and MMO research. Examples are design hypotheses, not certified interpretations of named books. See [sources and lineage](../sources-and-lineage.md).

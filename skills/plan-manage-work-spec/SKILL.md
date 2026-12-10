@@ -11,37 +11,32 @@ metadata:
   gc-source: "https://github.com/erikhazzard/vasir-archive/tree/d04347b0d515d4c3c46b5e012e2c334fdabf83bd/.agents/skills"
   gc-source-skills: "plan__maintain-work-spec, plan__question-spec, plan__implement-work-spec, eval__design-proof-gates, eval__implement-proof-gate, handoff__final-quality-gate, plan__prepare-summary"
   gc-source-revision: "d04347b0d515d4c3c46b5e012e2c334fdabf83bd"
+  gc-adaptations: "Single-procedure routing guard against pre-reading unrelated procedures; silent fallback when root AGENTS.md is absent; greenfield/design-request mode delivering concrete, domain-proportional full-vFinal architecture directly in a crisp plain-English work-spec.md with minimal M1 slices, workload-matched concurrency, epistemic honesty, earned supporting files, recommended defaults on genuine product forks, and concise non-repetitive output."
 ---
 
 # Manage a Work Spec
 
-**The work spec is the core of this package. Read [the work-spec procedure](references/work-spec/work-spec.md) first.**
+**Read only the ONE procedure below that matches the user's request.** Do **not** open other procedures or their sub-references (`eval-cases.md`, examples, templates) unless the user specifically asks for that operation.
 
-Every substantial feature starts there. It creates and maintains the work spec: the one product map the work is built from, with the request, the North Star, the contracts, the vertical-slice ladder and the active rung. Everything else in this package serves that file.
+For planning a feature, describing how to build one, or creating or updating a work spec, open **only** [the work-spec procedure](references/work-spec/work-spec.md). It creates and maintains the one product map the work is built from: `vFinal`, the North Star journey, observable contracts, lasting architecture, the vertical-slice ladder, and real-journey proof.
 
-## The work spec, and its proof
+## Choose ONE procedure
 
-| When | Read |
+| When the user asks to... | Open ONLY |
 | --- | --- |
-| **Any substantial work.** Planning it, creating its work spec, updating the spec, or changing its journey, contracts, active rung or a load-bearing decision. | **[The work-spec procedure](references/work-spec/work-spec.md)** |
-| The spec exists and its proof has to be designed: proof gates, or an eval plan. | [The proof-gates procedure](references/proof-gates/proof-gates.md) |
+| Plan a feature, describe how to build one, create a work spec, or update its journey, contracts, active rung, or load-bearing decisions. | **[The work-spec procedure](references/work-spec/work-spec.md)** |
+| Design a separate multi-session or multi-actor eval plan / proof-gate suite (only when explicitly asked, or when inline proof in `work-spec.md` cannot coordinate the risk). | [The proof-gates procedure](references/proof-gates/proof-gates.md) |
+| Build or repair a runnable proof harness named in an existing `eval-plan.md`. | [The proof-harness procedure](references/proof-harness/proof-harness.md) |
+| Challenge or audit an existing drafted spec before building from it. | [The question-the-spec procedure](references/question-spec/question-spec.md) |
+| Begin, continue, resume, or finish implementing code from a spec. | [The implement procedure](references/implement.md) |
+| Recover status or next action after lost context. | [The summary procedure](references/summary.md) |
+| Deliver an independent ship or no-ship judgment on a high-regret lane. | [The final-gate procedure](references/final-gate.md) |
 
-## The other procedures
+## Operating rules
 
-Read one of these only when the request is exactly that. Each of them works from the work spec.
-
-| When | Read |
-| --- | --- |
-| A current eval card names a proof harness that does not exist yet, or one is defective. | [The proof-harness procedure](references/proof-harness/proof-harness.md) |
-| A drafted spec is to be challenged before anything is built from it. | [The question-the-spec procedure](references/question-spec/question-spec.md) |
-| Building from a spec is to begin, continue, resume or finish. | [The implement procedure](references/implement.md) |
-| A status or summary is asked for, or context was lost. | [The summary procedure](references/summary.md) |
-| An independent ship or no-ship judgment is wanted on a high-regret lane. | [The final-gate procedure](references/final-gate.md) |
-
-## How to read a procedure
-
-- Each procedure was written as a skill of its own. Where it says "this skill", it means that procedure.
-- A link to another procedure, such as [the proof-gates procedure](references/proof-gates/proof-gates.md), is a file in this package. Open it.
-- A skill called with a dollar sign, such as `$code-audit-codebase`, is another package of this library. If it is not installed, carry on and say which judgement was not available.
-- "Root `AGENTS.md` §N" is section N of the project's root instructions: 1 Constraint Precedence, 2 Project-Specific Non-Obvious Constraints, 3 The Working Relationship, 4 Lanes & Work Artifacts, 5 Proof Doctrine, 6 Audits & Postmortems Are Exceptional, 7 Multi-Agent & Model Routing, 8 Custody, 9 Engineering Doctrine. This library ships that file as `templates/agents/engineering/AGENTS.md`. Where a project's root instructions have no such section, follow the rule as the procedure states it and say the root section was not there.
-- A path to a file that ships with a procedure is relative to that procedure's own file.
+- **Do not vacuum unrelated procedures.** A link to another procedure in this package is a local file—open it **only** when the user's request actually calls for that operation. Never pre-read `implement.md`, `summary.md`, `final-gate.md`, `question-spec.md`, `proof-harness.md`, `proof-gates.md`, or any `eval-cases.md` / example file during an ordinary feature-planning or design request.
+- **Deliver the concrete spec directly, even without a codebase.** When asked to plan or describe how to build a feature—including in an empty or greenfield workspace with no repository yet—always write `<feature-slug>/work-spec.md` (or use the repo's existing spec folder) with concrete architectural decisions across the full `vFinal` scope. Never skip creating the spec because no repo exists yet, and never reply with a meta-essay describing how this skill's workflow works.
+- **Write for the team building the feature, not about this skill.** Keep internal skill names, procedure filenames, and absolute or temporary local paths (`file:///...`, `.agents/skills/...`) out of the spec and reply; refer to created files by clean workspace-relative paths (such as `<feature-slug>/work-spec.md`).
+- **Silent fallback when root `AGENTS.md` is absent.** Procedures may cite "Root `AGENTS.md` §N" (1 Constraint Precedence, 2 Project-Specific Non-Obvious Constraints, 3 The Working Relationship, 4 Lanes & Work Artifacts, 5 Proof Doctrine, 6 Audits & Postmortems Are Exceptional, 7 Multi-Agent & Model Routing, 8 Custody, 9 Engineering Doctrine; shipped in `templates/agents/engineering/AGENTS.md`). Where a project has no root `AGENTS.md` or lacks a cited section, apply the rule as stated in the procedure directly and silently—never add disclaimers about missing root instructions or section numbers.
+- **Keep planning and implementation boundaries clear.** If the user asked to both plan and build a feature in a codebase, author or update the spec as needed and then open the implement procedure listed above to build; if the user asked only to plan or describe the design, stop after delivering the spec and concise summary.
+- **Sibling skills and relative paths.** A skill named with a dollar sign (such as `$code-audit-codebase`) is another optional package; if it is not installed, carry on without mentioning it unless a requested specialist judgment was genuinely unavailable. Each procedure uses "this skill" to mean itself, and paths inside a procedure are relative to that procedure's file.

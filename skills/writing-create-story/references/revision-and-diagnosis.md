@@ -2,7 +2,7 @@
 
 Use this reference when a draft is not producing its intended effect, the user requests critique or revision, feedback conflicts, or changes have introduced continuity problems. Diagnose before mutating. A review request authorizes an evidence-backed diagnosis; a revision request authorizes the scoped edit. Route specific repairs to the relevant craft reference after locating the problem.
 
-Contents: [begin with the intended encounter](#begin-with-the-intended-encounter); [separate observation from explanation](#separate-observation-from-explanation); [locate the cause](#locate-the-cause); [match the test to the uncertainty](#match-the-test-to-the-uncertainty); [contrastive and counterfactual tests](#contrastive-and-counterfactual-tests); [causal and rhetorical repairs](#causal-and-rhetorical-repairs); [dependencies](#dependencies); [feedback](#feedback); [revision sequence](#revision-sequence); [worked diagnosis](#worked-diagnosis); [stopping and handoff](#stopping-and-handoff).
+Contents: [begin with the intended encounter](#begin-with-the-intended-encounter); [separate observation from explanation](#separate-observation-from-explanation); [locate the cause](#locate-the-cause); [global and scene-by-scene structural audits](#match-the-test-to-the-uncertainty); [contrastive and counterfactual tests](#contrastive-and-counterfactual-tests); [causal and rhetorical repairs](#causal-and-rhetorical-repairs); [dependencies](#dependencies); [feedback](#feedback); [revision sequence](#revision-sequence); [worked diagnosis](#worked-diagnosis); [stopping and handoff](#stopping-and-handoff).
 
 ## Begin with the intended encounter
 
@@ -58,15 +58,33 @@ These are starting questions, not automated verdicts. A scene can sustain atmosp
 
 ## Match the test to the uncertainty
 
-Use a representation capable of containing the problem. An outline can test whether a cause precedes its effect. It cannot establish whether a voice is funny. A polished scene can test a relationship's plausibility while concealing that the full investigation has no solution.
+Use a representation capable of exposing the actual defect. An outline or blueprint exposes missing acts, sagging middles, and broken causality; a scene-by-scene audit table exposes nonevents, repeated polarities, and continuity breaks; live prose tests rhythm, voice, implication, and emotional contact.
 
-Use a chronology for travel, age, sequence, and duration. Use a minimal information map for consequential differences in knowledge or proof. Use a cast map when relational functions overlap or disappear. Use an event inventory to distinguish progression from repetition. Use actual prose or rehearsal when rhythm, charm, silence, implication, or performance is the uncertainty.
+### Macro audit: the six core design questions and one-page blueprint
 
-Do not treat any map as neutral measurement. A value label, scene boundary, or judgment of intensity is an interpretation. Record the concrete event beside the label when disagreement matters. A neutral cell may mean the passage prepares later action, deepens perception, supplies pleasure, or simply does not do the thing this map measures.
+When auditing a full story, novel draft, or major outline, answer **six core design questions** on one page before touching line prose:
+
+1. **Genre (External & Internal):** What external content genre and internal arc organize reader expectation?
+2. **Conventions & obligatory scenes:** Which genre promises and confrontations must appear — and are any missing?
+3. **Point of view:** Whose vantage point and narrative distance govern the work?
+4. **Objects of desire:** What is the protagonist's conscious external *want*, and what is their deeper internal *need*?
+5. **Controlling idea:** What single causal sentence (`Value + Final Charge + Chief Cause`) do the enacted events actually prove?
+6. **Three-act architecture (15 core scenes):** Map the **five essential movements** (Inciting Incident, Progressive Complication & Turning Point, Crisis, Climax, Resolution) across **Act I (~25%)**, **Act II (~50%, split at the Midpoint)**, and **Act III (~25%)**, recording External and Internal charges separately (`+`, `-`, `+/-`, and `?` on Crisis rows where deliberation hangs in balance).
+
+### Micro audit: the 14-column scene-by-scene audit table
+
+When a chapter sequence or manuscript stalls, drags, or feels structurally blurry, catalog every scene across two sets of fields:
+
+- **Narrative mechanics (1–7):** `Scene #` · `Word Count` · `Story Event` (one concise sentence of actual change — if none, mark as shoe leather/stage business) · `Value Shift` · `Polarity Shift (+/-, -/+, +/++, -/--, or N/A)` · `Turning Point` (`Action` or `Revelation` + irreversibility 1–10) · `POV`.
+- **Continuity & presence (8–14):** `Time / Period` · `Duration` · `Location` · `Onstage Characters` · `Onstage Count` · `Offstage Characters` · `Offstage Count` (tracks whether absent antagonists stay alive in pressure and conversation).
+
+**Two audit disciplines:**
+1. **Audit the whole unit before fixing anything.** Repairing Scene 3 before mapping Scene 12 often destroys downstream foundations.
+2. **Record what is actually on the page, not what you intended.** Separate drafting mode from editing mode. Once the audit exposes the concrete structural break (a nonevent, three identical negative turns in a row, a missing crisis dilemma, or bloated word counts), stop auditing and repair the prose.
+
+Use these tools proportionately: a one-page blueprint and scene-by-scene table diagnose macro/micro architecture rigorously, while remembering that structural alignment enables — rather than substitutes for — voice, particularity, and live prose. For small local fixes, a chronology, minimal knowledge map, or [five-step scene analysis](scenes-and-beats.md#five-step-scene-analysis) is faster and enough.
 
 A prototype should make one discriminating question answerable. If the concern is whether a reunion feels earned, draft the reunion with enough prior context to understand the offer and cost. If the concern is whether a late clue can be inferred, present the relevant evidence without explaining the intended solution. A tiny extract cannot reproduce every accumulated effect; report what the test can and cannot establish.
-
-Do not use spreadsheets, beat counts, polarity scores, or model-generated ratings as certification of literary quality. They can reveal a pattern worth investigating. They cannot replace the encounter or prove a universal response.
 
 ## Contrastive and counterfactual tests
 
@@ -140,7 +158,7 @@ Check affected elements: who saw the collection; whether payment exists; why a s
 
 Late inventions can be prepared backward. If the ending needs a skill, prop, promise, or route, establish it earlier through an encounter with its own interest. A plant that exists only to announce its eventual use feels efficient but vacant. A character using a skill in ordinary work can establish both capacity and life beyond the climax.
 
-Finally, read the surviving text without supplying cut material from memory. Replies to deleted lines, pronouns without antecedents, emotional responses to removed disclosures, and setup for abandoned payoffs often survive revision. Bird's account of reconnecting characters after cuts is especially useful here.
+Finally, read the surviving text without supplying cut material from memory. Replies to deleted lines, pronouns without antecedents, emotional responses to removed disclosures, and setup for abandoned payoffs often survive revision—reconnect every affected character beat cleanly after cuts.
 
 ## Feedback
 
@@ -164,7 +182,7 @@ Choose a sequence based on dependency and uncertainty, not a universal outline-f
 4. Make the authorized change, preserving the work's strengths.
 5. Repair affected dependencies and reread the result as an encounter.
 
-For a sprawling causal draft, examine major events before polishing scenes likely to disappear. For a voice-led work, sentence-level invention may discover the structure; it is not necessarily premature polish. McKee's extensive outlining and Coyne's restrained preplanning are different process choices. Use the one that helps this uncertainty while keeping the work revisable.
+For a sprawling causal draft, audit major acts, sequences, and turning points before polishing scenes likely to be cut or merged. Keep step-outlining (fast reversible 1–2 sentence event cards), behavioral treatments (moment-by-moment subtext before dialogue), and live discovery drafting available as distinct process stages — choose the stage that resolves the current uncertainty while keeping major structural choices cheap to revise.
 
 Avoid endlessly producing diagnostic artifacts after a concrete revision becomes possible. A map earns its cost by improving the next decision. Once it has done that, return to the writing.
 
@@ -210,6 +228,6 @@ Stop when the significant live problems have been addressed at the authorized sc
 
 For a critique, return the few highest-impact findings with textual evidence, their likely causes, and concrete repair directions. For a revision, return the revised artifact and a concise account of material changes. Report what was actually checked and what remains untested. Do not call a table's internal consistency a successful audience test.
 
-When moving beyond fiction into memoir, factual narrative, or purpose-driven persuasion, separate artistic effectiveness from factual support and external outcomes. A coherent invented result cannot prove a product, policy, or behavior works in life. Storynomics's measurement discussion concerns a separate task; its illustrative metrics do not make reader engagement equivalent to demonstrated causation. Keep the craft claim within the evidence the work provides.
+When moving beyond fiction into memoir, factual narrative, or purpose-driven persuasion, separate artistic effectiveness from factual support and external outcomes. A coherent invented result cannot prove a product, policy, or behavior works in life; illustrative persuasion metrics do not make reader engagement equivalent to demonstrated causation. Keep the craft claim within the evidence the work provides.
 
-Source basis: the local composition-and-revision synthesis; Coyne, physical PDF pp. 230–231; Bird's Secrets of Story, pp. 428–434; Palahniuk, pp. 49–52; Storynomics, pp. 166–169; and the associated critical analyses. Contrastive tests, dependency procedures, and worked revisions are original applications. See [sources-and-lineage.md](sources-and-lineage.md).
+Source basis: the local composition-and-revision synthesis and associated critical analyses. Contrastive tests, dependency procedures, and worked revisions are original applications. See [sources-and-lineage.md](sources-and-lineage.md).

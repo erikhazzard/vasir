@@ -1,8 +1,9 @@
 # Manifest
 
 ```text
-game_ai_architect_skill/
+game-design-ai/
   SKILL.md
+  LICENSE
   README.md
   MANIFEST.md
   references/

@@ -12,7 +12,7 @@ metadata:
   gc-source: "https://github.com/erikhazzard/vasir-archive/tree/414863bbdcb6a4eb188e689a068b5d456b177207/.agents/skills/code__auditing"
   gc-source-revision: "414863bbdcb6a4eb188e689a068b5d456b177207"
   gc-source-sha256: "9122f68d9116c65fcdc0e65922ea46c57263ae9cd571098c1033b8c9188012cd"
-  gc-adaptations: "Portable name and metadata; full accretion contract bundled as an embedded reference; current lead composition replaces stale source routing; optional domain-specialist lookup and destination report custody; authored evals excluded from runtime."
+  gc-adaptations: "Portable name and metadata; full accretion contract bundled as an embedded reference; current lead composition replaces stale source routing; optional domain-specialist lookup and destination report custody; authored evals excluded from runtime; independent producer/consumer input checks and explicit P0/P1 reachability admission."
 ---
 
 # Auditing Code for Simplicity, Performance, and Correctness
@@ -55,6 +55,8 @@ Begin with the user or engineering outcome, real entrypoints and consumers, supp
 Trace the normal path and materially distinct failure, recovery, concurrency, migration, or lifecycle paths. Identify authoritative state, derived representations, mutation points, I/O, trust boundaries, and existing mitigations. Inspect current proof and its blind spots.
 
 **Model the state machines the boundary touches.** When it writes or branches on state that outlives one call—status fields, flag clusters, lifecycles, retries, queues, persisted records—build the state × event table from the write sites and find the invalid states and transitions the code can actually reach, including through retries and concurrency. Follow the [state-machine pass](references/state-machine-pass.md). When the boundary holds no such state, say so in one line.
+
+**Prefer independent inputs over self-authored fixtures.** When a fixture may share the implementation’s assumption, use an independent producer input or consumer and follow it to the first observation that decides the claim.
 
 **The diff is an entry point, not a fence.** Follow an implicated mechanism to its owner, consumers, generators, configuration, and proof—even across modules—when that can change the diagnosis or enable removal of the chain. State why the added slice is relevant. Broader read-only investigation is encouraged when it resolves that question; unrelated repository cleanup is not. Respect explicit exclusions and separately identify any excluded dependency that prevents a conclusion.
 
@@ -135,6 +137,8 @@ A design finding is material when inspected evidence shows an avoidable independ
 | **P2** | Substantiated defect with limited impact, material mitigation, low exposure, or insufficient change attribution to block this release. It can still require design rework. |
 | **Advisory** | Worthwhile context, an accepted tradeoff, or explicitly requested hypothetical/future hardening. Not a home for a demonstrated material design defect merely because it is non-blocking for release. |
 | **Needs validation** | A material conclusion depends on an unverified premise. State the discriminator and how its results would change the recommendation. |
+
+For a P0/P1, show how a supported operation, reachable trust boundary, or supported stored state can trigger the demonstrated impact. Decisive code evidence or a faithful constructed input suffices. Account for published APIs and dynamic consumers. If reach remains uncertain, name the smallest check that resolves it. Route a demonstrated unsupported extension to the owner when adopting it would change the contract.
 
 Three or more genuinely independent rare conditions normally cap a defect at P2 unless the evidenced consequence is catastrophic. Do not multiply correlated events or call ordinary retries rare. Existing mitigations reduce risk even when imperfect; state residual risk. Pre-existing debt does not block a changeset unless worsened, newly exposed, or necessary to its supported outcome. It can still justify causal design rework within the inspected boundary.
 

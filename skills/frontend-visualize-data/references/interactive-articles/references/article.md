@@ -61,13 +61,13 @@ No article may depend on:
 - Browser extensions.
 - Build tools.
 
-Use system font stacks. If D3, KaTeX, TopoJSON, d3-sankey, or another library is necessary, inline it or load it from a local bundled file. Do not replace a D3-worthy figure with weaker code only to avoid vendoring D3; bundle D3 instead.
+Use deliberate system font stacks or bundle licensed local `.woff2` font files under `./assets/`. When the concept genuinely benefits from subtle surface textures, bespoke editorial spot art, or character/object sprites (and `OPENAI_API_KEY` is available at build time), generate local images with `gpt-image-2.6-sunburst` into `./assets/` and load them via relative paths — while keeping all diagrams, axes, hitboxes, waveforms, and data marks sharp in D3/SVG/Canvas. If D3, KaTeX, TopoJSON, d3-sankey, or another library is necessary, inline it or load it from a local bundled file. Do not replace a D3-worthy figure with weaker code only to avoid vendoring D3; bundle D3 instead.
 
-Self-contained means the reader can download the file or zip, disconnect from the internet, and read the article.
+Self-contained means the reader can download the file or folder, disconnect from the internet, and read the entire article with every asset intact.
 
 ## HTML Scaffold
 
-Start from this scaffold. Adapt colors and visual language to the concept, but keep the article structure, readable typography, responsive behavior, D3 state coordination, and accessibility patterns.
+Use this structural layout scaffold — **never copy its example color tokens verbatim across unrelated topics.** Derive ground, surface, ink, accent, and typography voice from the subject's own material world (for instance: dark graphite oscilloscope/frame-debugger for real-time netcode or DSP; warm engraved parchment for historical/cartographic subjects; crisp editorial paper for mathematical or economic essays). Put a focused **first-viewport visual hook** directly after the header so the reader sees a living specimen inside `1440×900` before scrolling.
 
 ```html
 <!DOCTYPE html>
@@ -80,27 +80,27 @@ Start from this scaffold. Adapt colors and visual language to the concept, but k
 <script src="./lib/d3.v7.min.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: light; }
 body { margin: 0; }
 
 :root {
   --article-width: 740px;
-  --wide-width: 980px;
-  --body-font: "Source Serif 4", "Iowan Old Style", "Charter", Georgia, serif;
-  --heading-font: "Source Sans 3", "Avenir Next", "Segoe UI", Arial, sans-serif;
-  --mono-font: "Source Code Pro", "SFMono-Regular", Consolas, monospace;
+  --wide-width: 1020px;
+  /* Choose typography and palette tokens native to this subject — never copy a fixed default theme. */
+  --body-font: /* subject-appropriate reading face + system fallback */;
+  --heading-font: /* display/UI face + system fallback */;
+  --mono-font: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
   --body-size: 1.125rem;
   --line-height: 1.6;
-  --text: #1a1a2e;
-  --text-2: #4d4d66;
-  --muted: #73738a;
-  --bg: #fbfaf7;
-  --fig-bg: #ffffff;
-  --border: #dedbd2;
-  --accent: #8a4f2a;
-  --accent-2: #2f6f73;
-  --soft: #f1eee7;
-  --danger: #8f2d2d;
+  --bg: /* subject ground (light archival paper, studio neutral, or dark precision telemetry) */;
+  --fig-bg: /* subtle surface shift from --bg */;
+  --text: /* primary ink, >= 7:1 on --bg */;
+  --text-2: /* secondary ink, >= 4.5:1 on --bg */;
+  --muted: /* axis/meta ink */;
+  --border: /* hairline rule tinted toward --bg */;
+  --accent: /* protagonist / primary mechanism ink */;
+  --accent-2: /* contrasting mechanism / comparison ink */;
+  --soft: /* control fill tinted toward --bg */;
+  --danger: /* breakdown / anomaly / reversal ink */;
 }
 
 body {
@@ -378,10 +378,10 @@ Typography:
 
 Color:
 
-- Start with the scaffold palette, then adapt it to the concept.
+- Derive the palette from the subject's own material world (editorial paper, archival plate, or dark precision telemetry) — never reuse one fixed cream-blog palette for every topic.
 - Color must have semantic purpose.
 - Never use color as the only channel for meaning.
-- Avoid default AI palettes unless the concept specifically supports them.
+- Avoid generic purple/indigo SaaS gradients or untinted grey.
 - Use the same variable colors across prose, equations, and figures.
 
 Containers:
@@ -390,14 +390,14 @@ Containers:
 - Do not box every section or paragraph.
 - Avoid generic callout boxes. Use `.margin-note` or `.model-note` for necessary secondary context.
 
-Dark mode may be added when appropriate, but light mode is the stable default. If added, verify all chart colors, text, axes, focus outlines, and tooltip backgrounds in both modes.
+Choose light or dark ground deliberately based on the subject (for example, dark telemetry/oscilloscope for real-time graphics or netcode; bright archival/editorial paper for mathematics or history) and verify contrast (`>=4.5:1`), axes, focus outlines, and tooltips across the chosen ground.
 
 ## Article Anatomy
 
 Every article should contain:
 
-1. **Title and deck:** what the reader will understand or predict.
-2. **Concrete opening:** a small example, not a broad thesis.
+1. **Title, deck, and first-viewport visual hook:** what the reader will understand, paired immediately with a focused, zero-clutter live miniature demonstration or opening interactive figure visible inside `1440×900` (not 300 words of prose before the first visual).
+2. **Concrete opening:** ground the mechanism in one tangible case.
 3. **Progressive sections:** each section advances one mental-model step.
 4. **Figures with captions:** captions direct attention.
 5. **Assessment moment:** prediction, self-explanation, or reveal.

@@ -6,7 +6,7 @@ Contents: [the useful distinction](#the-useful-distinction) · [derive an idea](
 
 ## The useful distinction
 
-A controlling idea compresses a dramatic story's governing value movement and principal cause. McKee's useful formulation is **value + final charge + chief cause**. It answers: what finally happens to something that matters, and why does that happen here?
+A controlling idea compresses a dramatic story's governing value movement and principal cause into one exact relation: **value + final charge + chief cause**. It answers: what finally happens to something that matters, and why does that happen here?
 
 Keep these working instruments distinct:
 
@@ -106,7 +106,7 @@ These are functions to find in the design, not mandatory scenes in this order. A
 
 Allow local values to carry the central value. A story about freedom can turn trust, safety, status, and loyalty in different scenes. Show how the changed relationship or lost resource alters the larger pursuit. Requiring every exchange to visibly move “freedom” produces abstract, repetitive scenes.
 
-Avoid a simple moral scoreboard. One scene need not prove the idea and the next disprove it on a regular alternating schedule. A success can strengthen one interpretation while weakening another. An apparent defeat can expose the possibility on which the final action depends.
+Across sequences and chapters, alternate thematic pressure between the controlling idea and its counter-idea so the argument escalates toward the crisis—avoid turning that dialectic into a mechanical moral scoreboard where every individual line must flip polarity on a metronome. A success can strengthen one interpretation while exposing a cost; an apparent defeat can plant the condition on which the final action depends.
 
 Theme becomes dramatic when the audience has reason to desire incompatible things. Let them want the witness protected and the truth exposed; the lovers reunited and a promise honored; the child safe and the parent's control broken. The crisis concentrates the competition already experienced.
 
@@ -132,7 +132,7 @@ A positive ending secures the governing value. A negative ending destroys, forfe
 
 For a double outcome, write two independent factual statements before seeking a single elegant sentence. What is preserved? What is lost? How does the same causal sequence produce both? If either answer is merely “it is complicated,” the ambiguity is doing the work that events should do.
 
-Bird's useful qualification is that a thematic dilemma may be decisively resolved, tipped toward one answer, or left unsettled. A clear action and its clear costs can coexist with uncertainty about their ultimate ranking. Open evaluation is different from an unfinished climactic action.
+A thematic dilemma may be decisively resolved, tipped toward one answer, or left unsettled in evaluation even after a decisive action lands. A clear action and its clear costs can coexist with honest uncertainty about their ultimate ranking; open evaluation is different from an unfinished climactic action.
 
 For the established LOTR interpretation, preserve this formulation exactly when quoting or documenting it. An explanation may unpack its meaning without reciting it:
 
