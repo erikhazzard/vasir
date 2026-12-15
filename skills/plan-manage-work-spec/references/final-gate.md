@@ -6,7 +6,7 @@ The orchestrator owns the final state transition after triaging this recommendat
 
 ## Independent review and warranted scope
 
-Review independently using the same existing repo folder (root `AGENTS.md` §§6–7). Receive only:
+Review independently using the same existing repo folder (root `AGENTS.md` `Work Specs & Proof` / `Model Pins & Helpers`). Receive only:
 
 - exact approved lane boundary and current diff/artifact;
 - canonical work-spec path;
@@ -34,7 +34,7 @@ This skill owns at most one report for the requested judgment. Apply $code-audit
 
 ### 1. Approved scope and custody
 
-Verify the current user instruction or durable decision record under root `AGENTS.md` §1. Changed files serve the unlock and remain inside the user/consumer promise, existing external contracts, externally owned authority, safety/data-integrity, irreversible-operation, and explicit product-decision boundaries. A newly discovered in-boundary file is not scope creep.
+Verify the current user instruction or durable decision record under root `AGENTS.md` (`How We Work` / `Work Specs & Proof`). Changed files serve the unlock and remain inside the user/consumer promise, existing external contracts, externally owned authority, safety/data-integrity, irreversible-operation, and explicit product-decision boundaries. A newly discovered in-boundary file is not scope creep.
 
 ### 2. Product forest and semantic coherence
 
@@ -57,7 +57,7 @@ When no eval plan exists, inspect the direct value path and the cheapest credibl
 
 ### 5. Subjective acceptance
 
-Every required subjective gate is Accepted, Waived with authority, or Retired. Accepted records the verdict, affected criterion, and reviewed experience/artifact identity once under root `AGENTS.md` §1. Waiting Human or Rejected blocks. Automation never substitutes.
+Every required subjective gate is Accepted, Waived with authority, or Retired. Accepted records the verdict, affected criterion, and reviewed experience/artifact identity once under root `AGENTS.md` (`Work Specs & Proof`). Waiting Human or Rejected blocks. Automation never substitutes.
 
 ### 6. Terminal “so what”
 

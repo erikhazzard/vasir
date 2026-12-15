@@ -47,7 +47,7 @@ The skill should stay out for:
 
 **Prompt A:** “I just wrote this work spec. Start a fresh agent and audit the product journey.”
 
-**Expected call:** Root `AGENTS.md` §§6–7 delegate exactly once. The reviewer receives the request, current spec, exact boundary, and directly relevant evidence—not the author's reasoning or conclusions. The fresh reviewer loads this skill, runs directly, and does not delegate again.
+**Expected call:** Root `AGENTS.md` (`Work Specs & Proof` / `Model Pins & Helpers`) delegates exactly once. The reviewer receives the request, current spec, exact boundary, and directly relevant evidence—not the author's reasoning or conclusions. The fresh reviewer loads this skill, runs directly, and does not delegate again.
 
 **Prompt B:** “Question both the product journey and whether its queue architecture is forced.”
 

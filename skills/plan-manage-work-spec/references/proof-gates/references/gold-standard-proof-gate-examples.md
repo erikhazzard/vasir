@@ -63,7 +63,7 @@ data_payload: "World seed, runId, observer account, 100 bot identities, movement
 fresh_artifact: "tmp/<datetime>__mmorpg-netcode-100-concurrent-observer/{summary.json,server.log,bots.ndjson,playwright-trace.zip,observer-video.webm,observer-screenshot.png,ws-frames.ndjson}"
 harness_status: "missing"
 ci_policy: "Non-default local eval"
-stop_condition: "Invoke [the proof-harness procedure](../../proof-harness/proof-harness.md) before product code. Harness failures follow root `AGENTS.md` §5; halt only at a concrete root `AGENTS.md` §3 boundary."
+stop_condition: "Invoke [the proof-harness procedure](../../proof-harness/proof-harness.md) before product code. Harness failures follow root `AGENTS.md` (`Work Specs & Proof`); halt only at a concrete root `AGENTS.md` (`How We Work`) boundary."
 required_before_product_code: "yes — this milestone’s definition of done is the 100-concurrent live netcode value path."
 source_refs:
   - "User requirement: 100 concurrent netcode proof with bots, reconnect churn, Playwright observer, and websocket/devtools evidence."
@@ -230,7 +230,7 @@ data_payload: "user request transcript, attendee availability fixtures, approval
 fresh_artifact: "tmp/<datetime>__agent-calendar-approval-boundary/{summary.json,transcript.md,tool-trace.json,audit-log.ndjson,calendar-state.json}"
 harness_status: "missing"
 ci_policy: "Default CI now"
-stop_condition: "Invoke [the proof-harness procedure](../../proof-harness/proof-harness.md) before product code if the harness does not exist. Harness failures follow root `AGENTS.md` §5; halt only at a concrete root `AGENTS.md` §3 boundary."
+stop_condition: "Invoke [the proof-harness procedure](../../proof-harness/proof-harness.md) before product code if the harness does not exist. Harness failures follow root `AGENTS.md` (`Work Specs & Proof`); halt only at a concrete root `AGENTS.md` (`How We Work`) boundary."
 required_before_product_code: "yes — the milestone is a safety-critical agent/tool workflow."
 source_refs:
   - "WIP C-### tool authority/approval/audit contracts when available"

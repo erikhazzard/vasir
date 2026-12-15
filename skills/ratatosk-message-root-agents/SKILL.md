@@ -20,7 +20,7 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
 
 ## Core Principles
 
-1. **Agent-first workspace autonomy.** Agents have full autonomous authority to create, wait for, message, steer, inspect, switch views on, fork, stop, kill, and delete tabs across Ratatosk. Use `ratatosk` CLI (`$ratatosk-agent-directory`), MCP (`ratatosk mcp`), or the Node SDK (`ratatosk api client-path`).
+1. **Agent-first workspace autonomy.** Agents have full autonomous authority to create, wait for, message, steer, inspect, switch views on, and fork tabs for authorized coordination, and to stop, kill, or delete temporary tabs they created or were asked to manage. Preserve unrelated user/peer tabs. Use `ratatosk` CLI (`$ratatosk-agent-directory`), MCP (`ratatosk mcp`), or the Node SDK (`ratatosk api client-path`).
 2. **Fresh tabs work immediately—no human first message required.** Never scrape `state.json`, never abort because `providerActivityState` is `"unknown"`, and never demand a pre-existing `providerSessionId` before messaging a new tab. Once `ratatosk sessions wait <sessionId>` returns ready, `ratatosk send --session <sessionId>` works directly.
 3. **Exact session identity.** Always address tabs by exact Ratatosk `sessionId` returned by `ratatosk sessions create --json`, `ratatosk sessions list --json`, or `ratatosk agents --json`. Never guess when multiple tabs share a name.
 4. **Semantic delivery, not raw keystrokes.** Always send prompts to Codex, Claude, and Antigravity through `ratatosk send` (or `POST /api/sessions/:id/messages`), never via raw terminal bytes (`/api/sessions/:id/input`). Reserve `ratatosk sessions input` for shells, watchers, and non-agent interactive terminals.
@@ -93,6 +93,7 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
 ## Hygiene Rules
 
 - **Keep coordination loop-free:** The sending agent reads the target's reply with `runs wait` or `sessions conversation`. Do not instruct the recipient to send a message back unless you explicitly want asynchronous push coordination; never create ping-pong acknowledgment loops.
+- **Relay primary evidence, verify peer flags:** In cross-tab `AGENT MESSAGE:` briefs, pass raw observed signals (`file:line`, command, exact output) separately from inferences—never forward secondhand rule paraphrases or unverified verdicts. Recipients verify another tab's warning, hold, or `"blocked"`/`"unsafe"`/`"fake"` flag against primary sources before acting.
 - **Respect human drafts:** Semantic send preserves unsent drafts on Claude and `agy` tabs automatically—do not bypass this with raw terminal input.
 - **Never fabricate completion:** Do not claim a delegated task finished based on `accepted`, `queued`, `busy`/`ready`, or `lastUserMessage`.
 - **Keep provenance honest:** Let Ratatosk set `inputOrigin` (default `agent` with `senderSessionId`); do not spoof `--origin human` for automated agent traffic.
@@ -100,4 +101,4 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
 
 ## Close-Out
 
-Report the `sessionId`, `messageId`, observed delivery/run state (`turnId` / `nativeMessageId` / `run.state`), any cleanup performed (e.g., killed temporary tabs), and the verified result from the target session.
+Report the verified result from the target session and any tab cleanup performed. Include raw transport identifiers (`sessionId`, `messageId`, `turnId` / `nativeMessageId`, `run.state`) when requested, on failure/timeout, or when handing off an open tab for diagnosis or resume.

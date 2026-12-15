@@ -16,7 +16,7 @@ Answer from what you already know in context, propose changes only, and continue
 
 1. **Actual process (3–6 lines):** What loop you are *actually* running right now (lanes, handoffs, fast vs. slow gates, real waits)—not the idealized plan or `AGENTS.md`.
 2. **Up to 3 improvements for right now**, ranked by time or rework saved (or **"No new process improvements right now"** on a quiet or repeated scheduled check—never invent changes to fill a list):
-   - **Ground every proposal in observed friction from this run** (slow-loop bug seams, idle lanes, duplicate serial gates, repeated tool/setup friction, or quota/capacity stalls). Cut generic advice.
+   - **Ground every proposal in observed friction from this run** (slow-loop bug seams, idle lanes, duplicate serial gates, repeated tool/setup friction, quota/capacity stalls, or emerging bureaucracy—stale rules, unasked approval hops, or wrapper paperwork to delete). Cut generic advice.
    - **Never weaken verification for speed.** Prefer shifting real checks earlier, overlapping idle work, or removing duplicate serial passes. Never drop or mock out real proof.
    - **Only propose what pays back in the remaining work**, and state the concrete change, expected speedup, and any accepted tradeoff.
 

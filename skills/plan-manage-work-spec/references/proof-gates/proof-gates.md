@@ -8,7 +8,7 @@ It designs proof contracts. It never executes proof, claims green, invents a har
 
 ## Ownership and warrant
 
-Root `AGENTS.md` §5 owns proportional proof. This skill decides whether proof coordination genuinely needs a durable eval plan. An eval plan is warranted when one or more of these are materially true:
+Root `AGENTS.md` (`Work Specs & Proof`) owns proportional proof. This skill decides whether proof coordination genuinely needs a durable eval plan. An eval plan is warranted when one or more of these are materially true:
 
 - several gates must remain coherent across rungs;
 - multiple actors, environments, or same-run observers must be coordinated;
@@ -27,7 +27,7 @@ Creating a gate does not automatically justify a new harness, durable test, raw 
 
 This file is the only eval-plan schema truth. Shipped references may calibrate specificity only when explicitly labeled non-authoritative; they may not say “use this template” or define another state/ID/section model.
 
-Legacy adoption follows root `AGENTS.md` §4:
+Legacy adoption follows root `AGENTS.md` (`Work Specs & Proof`):
 
 - reading writes nothing;
 - state-only touch repairs only the affected gate and receipt;
@@ -43,14 +43,14 @@ Legacy adoption follows root `AGENTS.md` §4:
 3. **Smallest coherent stack.** Prefer one terminal value-path gate over several mechanism checks. A gate earns existence only if it kills a plausible lie that existing evidence cannot.
 4. **Potency follows consequence.** Defect: faithful watched-red. Refactor: existing guard or characterization where behavior is unknown. Critical invariant: realistic mutation, adversarial/property proof, or equivalent falsifier unless equivalent protection already exists. Routine behavior: a credible terminal oracle may be enough. Never manufacture an absence-red.
 5. **Same-run compound proof.** When the value requires truths concurrently, use one coordinator/run ID and pass only if every required observer passes in the same window. Disconnected greens cannot prove a compound journey.
-6. **Subjective truth stays human.** Feel, taste, trust, readability, motion, fun, and dev ergonomics use a Subjective gate only when an eval plan already needs to coordinate that decision. Acceptance records the verdict, affected criterion, and reviewed artifact identity once under root `AGENTS.md` §1. A lone feel decision can remain directly in the work spec. Automation may prove artifact health; it never accepts.
+6. **Subjective truth stays human.** Feel, taste, trust, readability, motion, fun, and dev ergonomics use a Subjective gate only when an eval plan already needs to coordinate that decision. Acceptance records the verdict, affected criterion, and reviewed artifact identity once under root `AGENTS.md` (`Work Specs & Proof`). A lone feel decision can remain directly in the work spec. Automation may prove artifact health; it never accepts.
 7. **State is basis-bound.** A green receipt names the guarded claim/contracts, exact current basis, action/command, environment, result, owner, date, and claim boundary. If the claim or basis changes materially, state returns Open. A realistic harness defect moves it to Defective and invalidates prior green until repair/rerun.
-8. **Waivers are authority acts.** Waived records a role-neutral authorization basis, reason, exact scope/claim, residual risk, and expiry/revisit condition once under root `AGENTS.md` §1. It does not make behavior green.
+8. **Waivers are authority acts.** Waived records a role-neutral authorization basis, reason, exact scope/claim, residual risk, and expiry/revisit condition once under root `AGENTS.md` (`Work Specs & Proof`). It does not make behavior green.
 9. **IDs are namespaced and append-only.** Use <SLUG>__GLOBAL-G1, <SLUG>__M2__G1, and <SLUG>__M2__S1. Retire with replacement pointer.
 10. **No invented machinery.** Discovery is read-only. Commands, routes, fixtures, thresholds, paths, and environments come from repo truth or are labeled missing/assumed. A missing harness is a boundary, not an invitation to improvise.
 11. **Proof medium follows the failure.** Browser, packet, persistence, benchmark, replay, or human media exists only when the material failure requires that fidelity. User visibility alone selects none.
 12. **No automatic hostile or nearby gate.** Move a hostile/adjacent axis only when a plausible material failure warrants it.
-13. **Stop precisely.** Allowed stops: missing approval/environment/credential; Waiting Human; changed unlock/contract/authority/rollback/product boundary; or a material claim that cannot be credibly observed. Harness recovery follows root `AGENTS.md` §5. New files inside an approved boundary are not stops.
+13. **Stop precisely.** Allowed stops: missing approval/environment/credential; Waiting Human; changed unlock/contract/authority/rollback/product boundary; or a material claim that cannot be credibly observed. Harness recovery follows root `AGENTS.md` (`Work Specs & Proof`). New files inside an approved boundary are not stops.
 
 ## Gate states and transitions
 
@@ -64,7 +64,7 @@ Subjective gate:
 
 Waiting Human → Accepted or Rejected; a named authority may Waive or Retire it with a receipt. If the question, scope, or reviewed artifact changes materially, prior Accepted is no longer current and a new Waiting Human receipt is required.
 
-Harness Ready means a new/intentionally changed value is absent and the instrument correctly detects that absence; it is not product potency. Red Captured is only a faithful escaped-defect reproduction. Objectively Green requires current authority-environment evidence and the declared potency. Defective is a first-class non-green state. These are gate lifecycle states, not unqualified task or product outcomes: under root `AGENTS.md` §9, Harness Ready and Red Captured carry a `RED` product claim, Blocked/Defective/Open carry `UNVERIFIED`, and only Objectively Green can carry `GREEN` for the gate's exact scoped claim.
+Harness Ready means a new/intentionally changed value is absent and the instrument correctly detects that absence; it is not product potency. Red Captured is only a faithful escaped-defect reproduction. Objectively Green requires current authority-environment evidence and the declared potency. Defective is a first-class non-green state. These are gate lifecycle states, not unqualified task or product outcomes: under root `AGENTS.md` (`Engineering Doctrine`), Harness Ready and Red Captured carry a `RED` product claim, Blocked/Defective/Open carry `UNVERIFIED`, and only Objectively Green can carry `GREEN` for the gate's exact scoped claim.
 
 ## Measurement and compound probes
 

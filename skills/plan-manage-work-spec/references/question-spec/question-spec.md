@@ -1,6 +1,6 @@
 # Question the Spec
 
-This is an independent, read-only product challenge under root `AGENTS.md` §§6–7. Freshness, bounded reviewer inputs, and exactly-once delegation follow root; this skill never creates its own review hop. It asks whether the team is about to build the right thing, not whether the document has enough sections.
+This is an independent, read-only product challenge under root `AGENTS.md` (`Work Specs & Proof` / `Model Pins & Helpers`). Freshness, bounded reviewer inputs, and exactly-once delegation follow root; this skill never creates its own review hop. It asks whether the team is about to build the right thing, not whether the document has enough sections.
 
 Do not edit the spec, invent a review stack, or delay a coherent lane to manufacture alternatives. Accepted changes route through [the work-spec procedure](../work-spec/work-spec.md).
 
@@ -30,7 +30,7 @@ Inspect only dimensions capable of changing the product:
 - **Experience quality:** The obviousness assumptions and design/UX bar are concrete enough to prevent a technically present but visibly wrong result.
 - **Learning latitude:** Files, symbols, sequencing, internal design, technical schema details that preserve the external promise, and equivalent rung decomposition remain adaptive.
 - **Material correctness:** Examine only failure, authority, security, persistence, performance, cost, or reversibility risks that could materially change the chosen product or make the active slice unsafe.
-- **Failure-contract truth:** Against root `AGENTS.md` §9, challenge any spec that turns containment, an empty response, hidden capability, blocked proof, or a successful no-op into delivered value. Material failures name the affected subject/scope, surviving value, honest non-success outcome, and recovery; a rung remains open when its promised terminal outcome did not occur.
+- **Failure-contract truth:** Against root `AGENTS.md` (`Engineering Doctrine`), challenge any spec that turns containment, an empty response, hidden capability, blocked proof, or a successful no-op into delivered value. Material failures name the affected subject/scope, surviving value, honest non-success outcome, and recovery; a rung remains open when its promised terminal outcome did not occur.
 - **Proof restraint:** The proposed evidence observes the real slice and does not become a parallel product.
 
 A non-equivalent substitute for a required outcome is a blocker. A formatting preference, missing optional section, or alternative that does not change value is not a finding.
