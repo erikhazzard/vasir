@@ -124,7 +124,7 @@ On rung advance, refresh or prune any existing implementation map instead of acc
 
 ## Workflow
 
-1. Read the current user request and any existing work spec. If a repository exists, inspect the smallest repo/runtime path that can confirm or change the product map; if the workspace is empty/greenfield, proceed directly without stalling.
+1. Read the current user request, any existing work spec, and any repo-configured team decision log (for example, `hive decisions list --json` when present). If a repository exists, inspect the smallest repo/runtime path that can confirm or change the product map; if the workspace is empty/greenfield, proceed directly without stalling.
 2. Re-derive `vFinal`, the North Star, non-goals, required intake (with recommended defaults for any genuine product forks), observable contracts, domain-proportional full-`vFinal` architecture (§5.B), and the vertical-slice ladder.
 3. Repair any missing required outcome, proxy substitution, horizontal milestone, oversized `M1`, concurrency/indeterminate-outcome flaw, overclaimed heuristic, internal contradiction, or stale product assumption.
 4. Keep §4 Current Truth tight and decision-relevant. Split bulky code-level touchpoints into `references/implementation-map.md` only when mapping an existing codebase earns it, and create `references/provenance.md` only when genuine retired history exists.

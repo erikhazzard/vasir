@@ -110,7 +110,7 @@ For deterministic simulation or replay surfaces, the project's own determinism r
 
 ## Repo Reality Check (before any design claim)
 
-Inspect the minimum relevant set: symbols/callers/generated sources · tests at the boundary · config/flags/build scripts · existing logs/metrics/traces/alerts · migration and rollback patterns · dependency files when C8 · docs/decision logs · recent *adjacent* precedent (never extrapolate from unrelated legacy code). Then state: problem check · risk boundary · existing path, contract, tests, observability, rollout · precedent with file paths · `Unknowns` · `Tentatives`.
+Inspect the minimum relevant set: symbols/callers/generated sources · tests at the boundary · config/flags/build scripts · existing logs/metrics/traces/alerts · migration and rollback patterns · dependency files when C8 · docs/decision logs (including any repo-configured team decisions command, e.g. `hive decisions list --json`) · recent *adjacent* precedent (never extrapolate from unrelated legacy code). Then state: problem check · risk boundary · existing path, contract, tests, observability, rollout · precedent with file paths · `Unknowns` · `Tentatives`.
 
 **Safe-design comparison.** First lock down the required behavior and evidenced invariants at the named risk boundary. Prefer the safe design that introduces fewer new commitments across contracts, authority, persisted state, topology, rollout/skew, dependencies, and operations; do not expand a failure boundary (turning an optional failure into a whole-request crash) or weaken a security boundary (turning an auth failure into a silent allow) without explicit repo evidence. Line count and configurability are not proxies.
 

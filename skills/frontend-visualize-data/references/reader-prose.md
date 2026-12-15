@@ -1,3 +1,7 @@
+# Reader-Perspective & Anti-Performance Prose
+
+**Contents:** Thirteen Sentence & Structure Mandates (1–13) · Anti-Performance Patterns · Additional Banned AI Shapes · Slop Repair Scaffold · Dead Compliance Check · Unified Pre-Delivery Editing Pass
+
 Each mandate says where readers look for something and which habit it breaks. Whatever changes, keep every fact, step, number and caveat. Leave no bracket or blank for the reader to fill when the missing detail is yours to supply: write the line so it reads right without it (a letter needs no "Dear [name]", and "the next board meeting" needs no date). A value the reader must supply, such as their own API key in a command, stays a placeholder.
 
 1. Connect the facts in sentences. Readers expect each sentence to say how it attaches to the last; otherwise they must build the reasoning themselves.
@@ -146,10 +150,56 @@ Each mandate says where readers look for something and which habit it breaks. Wh
 
     After: Friction is why a hockey puck slides 50 meters on ice but stops within 2 on asphalt.
 
-Final check:
+## Anti-Performance Craft
 
-1. Form: each list, table, step and heading does its mandate-2 job, ordered stages are numbered, a standalone piece keeps its title, and no bullet, label or bold carries reasoning (1, 2, 12).
-2. Paragraphs: each holds one point, and first and last sentences, read in order, trace one argument from the opening's claim to an ending the reader can use (3, 4, 5, 6).
-3. Sentence ends: by eye, not ear, each sentence closes on news, never a locator, tag, slogan, announcement or comma-chained tail, and no three or denial appears by reflex (7, 8).
-4. Subjects and clauses: most sentences open on a doer held under one name, no three in a row open alike, and opposed facts end on their verdict (9, 10).
-5. Content: every fact, step, number, caveat and practical detail is present with no bracket or blank left for the reader to fill, each term the reader lacks is glossed where it lands, and each abstract claim has a case that shows it (11, 13, preamble).
+Beyond sentence-level structure above, explanatory prose should sound like a sharp colleague at a whiteboard rather than a keynote deck. The governing rule: **remove the performance, keep the explanation.**
+
+### Performative Patterns to Cut
+
+- **Flatten staged two-sentence reveals.** Mandate 8 splits multi-claim chains into clean sentences; this rule cuts the opposite failure, a staged setup followed by a punchy fragment written only to *"land"* a point. State the mechanism directly in one plain sentence unless the break does real causal work.
+  - Before: *"The problem is not styling. It is that the page has no idea what it is showing."*
+  - After: *"Styling cannot fix a page that has no model of what it is showing."*
+- **Cut takeaway maxims.** Delete sentences that restate a concrete mechanism as a quotable design slogan (*"Build for the shape, let the specifics be data"*). State the concrete fact and let the reader keep the lesson.
+- **Headings describe, state a finding, or ask; they never tease.** Use a clear finding headline, a descriptive gerund (*"Annotating the actions"*), or the reader's literal question (*"What should show in quick view?"*). Never put opaque metaphors (*"The Lens"*, *"The Projector"*) in `<h1>` or `<title>`; if a series uses chapter metaphors at all, confine them to a kicker line and never let one drift to mean a different tool later.
+  - Before: *"Every review has the same shape"* → After: *"Making review structure explicit"*
+  - Before: *"Marking fields: quick view versus detail"* → After: *"What should show in quick view?"*
+- **Avoid em dashes for drama.** Prefer commas, periods, or cleaner clause order.
+- **Ground in the real artifact and cut the lead-in.** Start directly at the concrete page, data table, equation, or failing example instead of warming up with abstract framing.
+- **Calibrate absolutes without timid hedging.** Replace universal keynote overclaims (*"This fundamentally changes..."*, *"the only way"*, *"never"*) with accurate scope, while keeping caveats in one placed clause (Mandate 9) rather than scattering filler hedges (*"probably"*, *"tends to"*, *"might"*).
+- **Asides must earn their length.** Cut illustrative detours whenever the plain mechanism teaches faster.
+
+### Additional Banned AI Sentence Shapes
+
+Ban the structural machinery, not only buzzwords:
+
+- **False elevation:** *"More than just X..."* / *"Beyond being a tool..."* (show what it does instead of claiming it transcends its category).
+- **Dramatic reveal punctuation:** *"The real issue: Y."* / *"The result? Z."* / *"One thing is clear: Y."* (use punctuation for syntax, never as a drumroll).
+- **Aphoristic mirror sentences:** *"X is the artifact; Y is the product."* / *"X is the surface; Y is the substrate."* (grammatical symmetry is not insight).
+- **Grand openers & meta signposting:** *"In today's fast-paced..."*, *"In the realm of..."*, *"In this article we'll explore..."*, *"Let's dive in."* (start inside the subject).
+
+### Slop Repair Scaffold
+
+When a line smells like AI prose, do not swap adjectives. Rebuild the underlying claim:
+
+> Under [condition], [actor] does [behavior] because [mechanism]. The pattern breaks when [boundary].
+
+- Before: *"The visualization unlocks deeper understanding."*
+- Repair direction: Ask what the reader actually manipulates, what changes in their prediction, and where the figure breaks.
+- After: *"Dragging the step size past the basin boundary makes the update path alternate across the valley, showing why larger steps diverge once slope curvature outruns the learning rate."*
+
+### Dead Compliance Check
+
+Prose can obey every rule above and still feel lifeless: technically accurate paragraphs that never surprise, examples that prove claims too neatly, or memo-style rhythm where no thought discovers anything. Repair dead compliance with pressure rather than ornament: add an accurate concrete detail, a real countercase, a breaking boundary, or a specific uncertainty.
+
+- Before (dead compliance): *"Caching reduces latency because repeated lookups return stored results from memory instead of querying disk."*
+- After (real pressure): *"Caching cuts median lookup time from 14 ms to 0.3 ms, but a cold restart after deployment sends every caller to disk at once unless requests coalesce behind one in-flight fetch."*
+
+## Unified Pre-Delivery Editing & Final Check
+
+Walk each section once before delivering:
+
+1. **Form & headings:** Every list, table, ordered stage, and heading earns its job; no teaser headings or drifting title metaphors; no bold/italics carrying emphasis in running prose (Mandates 2, 12).
+2. **Flow & opening:** Start on the concrete artifact (cut warm-up lead-ins); each paragraph makes one point, joins smoothly at its edges, and closes on what the body earned without a recap block (Mandates 1, 3–6).
+3. **Claims & sentence ends:** Close sentences on news, flatten staged two-sentence reveals, delete takeaway maxims, and cut slogans, reflex triads, false elevation, dramatic colons, aphoristic mirrors, and meta signposting (Mandates 7–8).
+4. **Subjects, scope & clauses:** Keep the real doer in the subject under one name, trim keynote absolutes without scattering weak hedges, place caveats cleanly, and cut slow asides (Mandates 9–10).
+5. **Concreteness, pressure & proofreading:** Gloss unfamiliar terms where they land, back every abstract claim with a real case or breaking boundary (no dead compliance), preserve every fact/number/caveat with zero stray brackets, and proofread for comma splices, dropped words, and accidental em-dash chains (Mandates 11, 13).

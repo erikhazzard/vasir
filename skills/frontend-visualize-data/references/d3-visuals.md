@@ -1,9 +1,6 @@
----
-name: visuals
-description: D3 v7 visualization patterns, interaction recipes, rendering choices, accessibility, and validation for fully offline explanations
----
+# D3 Visuals, Interaction & Browser QA
 
-# Visuals
+**Contents:** Visual Design Contract · Rendering Technology (SVG/Canvas/WebGL/WebGPU) · D3 Setup Patterns · Interaction Jobs & Controls · Prediction and Reveal · Hover, Focus, and Tooltips · Brushing & Selection · Scroll-Driven Narrative · Drag · Motion · Charts and Encodings · Scales and Axes · Color · Annotation · Typography in SVG · Data and Models · Iteration Passes · Phones and Touch · Performance · Accessibility · Browser QA
 
 Visuals are claims made visible. A chart, simulation, animation, or diagram should not exist unless it changes what the reader can notice, test, predict, compare, or explain.
 
@@ -37,8 +34,22 @@ Choose the technology that fits each figure. Start with D3 + SVG and switch only
 | D3 hybrid | Canvas data layer, SVG axes/labels, HTML controls/tooltips | Often best for complex figures |
 | HTML + CSS + D3 state | Tables, text-heavy layouts, icon arrays, controls | A well-styled table can be a visualization |
 | WebGL | Massive data or GPU effects that Canvas cannot handle | Use rarely; high setup and accessibility cost |
+| WebGPU | Only when the article is specifically about GPU computation | Always ship a labeled CPU fallback (`"running on CPU"`) |
 
 SVG is comfortable below roughly 2,000 changing elements. Canvas can handle roughly 100,000 simple marks. WebGL is for cases beyond Canvas. These are judgment ranges, not hard laws.
+
+**Canvas / WebGL / KaTeX CSS-variable pitfall:** Canvas silently ignores CSS variables (`ctx.strokeStyle = "var(--accent)"` renders black). Read computed values via `getComputedStyle`, re-read on `prefers-color-scheme` changes, and key any module-level cached pixel buffers (e.g., pre-rendered heatmaps) by color scheme. For KaTeX equations, never hardcode `\color{#hex}` literals that vanish in dark mode — bind semantic variable classes/properties with dark-mode overrides after render.
+
+```js
+const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+let theme = { text: cssVar("--text"), accent: cssVar("--accent") };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  theme = { text: cssVar("--text"), accent: cssVar("--accent") };
+  draw();
+});
+```
+
+**WebGPU caveats:** Always test both GPU and CPU-fallback paths: headless Chromium exposes `navigator.gpu` with no adapter by default, so standard screenshots only exercise the fallback unless launched with `--enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan`. Avoid requesting `requiredLimits` above phone maximums (which pushes capable phones onto CPU fallback), capture buffer sizes before `await` during readbacks, wire `device.onuncapturederror`, and never swallow exceptions inside the frame loop (a swallowed GPU error looks like a frozen figure).
 
 Use additional local libraries when they are the right fit: d3-sankey for Sankey diagrams, topojson-client for geographic data, KaTeX for math. Bundle every dependency locally.
 
@@ -50,13 +61,13 @@ Use a margin convention for charts with axes.
 
 ```js
 const margin = { top: 24, right: 24, bottom: 36, left: 44 };
-const width = Math.max(320, outerWidth);
+// Use real measured container width (not a 320px floor that shrinks below 13px on 360px phones).
+const width = Math.max(240, outerWidth);
 const height = 320;
 const innerWidth = width - margin.left - margin.right;
 const innerHeight = height - margin.top - margin.bottom;
 
 const svg = d3.select("#fig-1-svg")
-  .attr("viewBox", [0, 0, width, height])
   .attr("width", width)
   .attr("height", height);
 
@@ -67,7 +78,7 @@ const g = svg.selectAll("g.plot")
   .attr("transform", `translate(${margin.left},${margin.top})`);
 ```
 
-For text-heavy charts, redraw at the new container width instead of only scaling with `viewBox`, because tiny text stops teaching.
+Redraw at the measured pixel width via `ResizeObserver` (`figure(id, draw)` in [Article scaffold](article-scaffold.md)) instead of scaling a fixed `viewBox` down to narrow columns, because shrunk text stops teaching.
 
 ### Keyed Joins
 
@@ -104,7 +115,7 @@ function scatter(selection, props) {
     const x = d3.scaleLinear().domain(d3.extent(data, xValue)).range([40, width - 20]);
     const y = d3.scaleLinear().domain(d3.extent(data, yValue)).range([height - 32, 16]);
 
-    svg.attr("viewBox", [0, 0, width, height]);
+    svg.attr("width", width).attr("height", height);
     svg.selectAll("circle")
       .data(data, d => d.id)
       .join("circle")
@@ -163,6 +174,12 @@ slider.addEventListener("input", () => {
 ```
 
 Use `input`, not `change`, for live range-slider feedback. `change` fires only on release; `input` fires continuously during drag.
+
+Pitfalls:
+
+- **Offering nonexistent combinations:** If 5 configurations are precomputed, expose 5 buttons rather than two dropdowns with 9 combinations.
+- **Binding listeners inside a redraw function:** Calling `addEventListener` inside `draw()` stacks duplicate handlers after every resize. Bind once outside `draw()`, or assign `slider.oninput = ...`.
+- **Unbounded slider products:** Cap combinations of sliders whose product could generate tens of thousands of SVG nodes at extreme values.
 
 ## Prediction and Reveal
 
@@ -228,7 +245,7 @@ svg.append("rect")
   .on("pointerleave", () => dispatch.call("hover", null, null));
 ```
 
-Tooltips should not contain essential information unavailable elsewhere. Mirror essential hover information in captions, labels, focusable elements, or a textual summary.
+Tooltips should not contain essential information unavailable elsewhere. Touch screens have no hover: if the argument depends on a value, display it in an HTML readout below the figure with reserved height (starting on a default selection, movable via hover, tap, and arrow keys), and keep tooltips strictly for optional detail.
 
 ## Brushing and Selection
 
@@ -300,6 +317,11 @@ Rules:
 
 Use `d3.drag` on SVG elements. Drag must be discoverable and constrained to meaningful bounds.
 
+Two design moves turn drag from a generic knob into an insight:
+
+- **Drag an output, not an input:** Whenever feasible, let the reader drag the computed outcome itself (e.g., dragging where a step lands on a curve and solving/inverting for the step size, or dragging a path checkpoint to back-solve the starting angle) so they directly manipulate the phenomenon the prose discusses.
+- **Let the states be the meaning:** Snap sliders and draggable handles to detents at the exact values discussed in prose (regime thresholds, table entries) and restrict drop targets to valid states so interaction cannot reach nonsense.
+
 ```js
 const drag = d3.drag()
   .on("start", function () { d3.select(this).classed("is-dragging", true); })
@@ -333,6 +355,7 @@ handle
 Pitfalls:
 
 - Forgetting `cursor: grab` and `cursor: grabbing` cues.
+- Attaching `d3.drag` or `d3.zoom` to an entire SVG: on a phone it swallows every swipe so readers cannot scroll past the figure. Bind drag to the handle only, with `touch-action: none` on the handle and a `≥32px` hit target.
 - Allowing drag to move outside meaningful bounds.
 - Letting hover/value feedback stop during drag.
 - Providing no keyboard path.
@@ -720,11 +743,11 @@ Bad uses:
 
 D3 options:
 
-- Sequential: `d3.interpolateBlues` for single-hue, `d3.interpolateViridis` for perceptual multi-hue.
+- Sequential: a theme-aware ramp clamped away from the background so low-end marks stay visible (`t => d3.interpolateRgb(cssVar("--fig-bg"), cssVar("--accent"))(0.15 + 0.85 * t)`, or stroked cells) or `d3.interpolateViridis` (perceptual multi-hue). Avoid `d3.interpolateBlues`, `d3.interpolateGreys`, and other ramps that start near white: their low end vanishes on light surfaces and glares or inverts on dark schemes.
 - Diverging: `d3.scaleDiverging()` with a meaningful midpoint.
-- Categorical: `d3.schemeTableau10` up to about 10 categories.
+- Categorical: `d3.schemeTableau10` up to about 10 categories (skipping pale pastels that lose contrast against light or dark surfaces).
 
-Pair color with position, labels, stroke pattern, shape, or opacity. Text contrast should meet WCAG 4.5:1 when practical.
+Pair color with position, labels, stroke pattern, shape, or opacity. Text contrast should meet WCAG 4.5:1 in every supported color scheme.
 
 ## Annotation
 
@@ -753,7 +776,7 @@ Force-based label placement can avoid overlap. Pre-compute it with `simulation.s
 
 ## Typography in SVG
 
-Use `var(--heading-font)` for SVG text. Body font is for article prose, not chart labels.
+Use `var(--heading-font)` for SVG text. Body font is for article prose, not chart labels. Keep every readable label at **≥13px as rendered** (including at 360px mobile width — redraw at measured width rather than scaling down a fixed `viewBox`).
 
 D3/SVG text patterns:
 
@@ -762,7 +785,10 @@ D3/SVG text patterns:
 - `<tspan>` for multi-line labels.
 - `<foreignObject>` for HTML content such as equations or styled text, with fallback if browser support matters.
 
-Pitfall: `getComputedTextLength()` returns 0 if text is not yet in the DOM. Append first, then measure.
+Pitfalls:
+
+- `getComputedTextLength()` returns 0 if text is not yet in the DOM. Append first, then measure.
+- **CSS rules override SVG presentation attributes:** if page CSS sets `svg text { font-size: 11px }`, `.attr("font-size", 14)` does nothing. Set SVG font sizes with `.style("font-size", ...)` or a dedicated class.
 
 ## Data and Models
 
@@ -793,8 +819,8 @@ Synthetic data is allowed when explaining a concept rather than reporting a data
 Rules:
 
 - Mark it as synthetic or illustrative.
-- Use a seeded generator.
-- Choose values that make the phenomenon visible.
+- Use a seeded PRNG (`d3.randomLcg(seed)` or `mulberry32`, never `Math.random`) so captions and screenshots describe the exact draw the reader sees.
+- Choose inputs that make the phenomenon clearly visible — **designing the input is where synthetic licence ends** (see [Interactive articles](interactive-articles.md) `### Honest Figures` for computation honesty).
 - Avoid implying empirical evidence from invented data.
 
 Seeded generator:
@@ -836,7 +862,11 @@ const data = [
 ];
 ```
 
-For larger local datasets, package them with the zip and load through local file mechanisms only when browser restrictions allow it. Inline transformed summaries when possible.
+For larger local datasets, package them with the folder/zip and load locally only when browser restrictions allow it. Inline transformed summaries when possible. When loading local JSON/CSV files:
+
+- Keep initial byte weight proportionate to first paint, and split files so an early figure never blocks on a large dataset needed only by a later figure.
+- Defer assets the current input or preference cannot use: load hover detail on first hover, and skip animation frames under `prefers-reduced-motion` or `navigator.connection?.saveData`.
+- Show an explicit loading message with byte size (*"Loading 53,000 points (2.4 MB)…"*) and wrap loads with `loadJSON` (see [Article scaffold](article-scaffold.md)) so a missing file or `file://` restriction prints a plain inline message inside the figure instead of a blank box.
 
 ## Iteration Passes
 
@@ -855,17 +885,30 @@ Generating a visualization in one pass often produces something that works but d
 
 When an article has multiple figures, iterate across them: consistent color encoding, consistent scales where comparison matters, linked interactions that do not loop, and a visual progression that matches the narrative arc.
 
+## Phones and Touch
+
+Verify every figure at `360–390px` wide with touch interaction in mind:
+
+- **≥13px rendered text floor everywhere.** Never scale a fixed desktop `viewBox` (e.g., `0 0 680 400`) down to a phone column, which crushes labels to 5–6px. Measure container width with `ResizeObserver` and redraw at real pixel dimensions, changing layout at narrow widths (fewer ticks, stacked panels, moved labels) instead of shrinking text.
+- **Keep live value readouts and standard categorical swatch legends in HTML outside the drawing.** They wrap cleanly, stay ≥13px, and reserve fixed height so values do not cause layout jump. For bespoke *"How to read one mark"* specimen keys ([Bespoke visual forms](bespoke-visual-forms.md) §3) or SVG-primitive diagram keys ([System diagrams](system-diagrams.md) §4), draw a compact unscaled SVG key beside or above the figure so its labels also stay ≥13px on mobile.
+- **One finger scrolls the page.** Never trap vertical page scrolling inside a figure:
+  - Put `touch-action: none` on draggable handles only (with a `≥32px` hit target), never on the outer figure.
+  - For pan/zoom (`d3.zoom` or map canvases), set `touch-action: pan-y`, use a `.filter()` that rejects single-finger touches and plain wheel events (two fingers pan/pinch, `ctrl`/`cmd` + wheel zooms), and provide explicit `+` / `-` / `Reset` buttons beneath the figure.
+  - Make tap match click (and mirror meaningful hover states).
+- **Legible opening view at narrow width.** Do not open a dense map or tile grid zoomed out to illegible 2px specks on a phone — zoom the default view so marks are legible (~14px+) and let readers zoom out.
+- **Zero horizontal page scroll.** Wide tables, equations, or diagrams scroll inside their own container, never widening the page.
+
 ## Performance
 
 Budgets:
 
 - Aim for 60fps when animating.
-- Keep frame work below about 16ms.
+- Keep frame work below about 16ms. On slower phones, give physics/iterative simulations a **frame time budget (~12ms per frame)** rather than a fixed substep count so frames do not spiral into stutter.
 - SVG is comfortable below roughly 2,000 changing elements.
 - Canvas is appropriate for dense or rapidly changing marks.
 - Pre-compute expensive layouts when possible.
 - Coalesce rapid events with `requestAnimationFrame`.
-- Stop simulations outside the viewport.
+- **Off-screen figures do nothing:** start `requestAnimationFrame` loops when a figure enters the viewport and pause them when it scrolls out or the tab hides (`IntersectionObserver` + `document.visibilitychange`). A page with six simulations should animate at most one at a time.
 
 Dirty rendering pattern:
 
@@ -910,16 +953,20 @@ Every figure needs:
 - Reduced-motion behavior.
 - Text summary or data/model fallback for complex graphics.
 
-SVG pattern:
+SVG / Canvas pattern:
 
 ```html
 <figure class="figure" aria-labelledby="fig-title" aria-describedby="fig-caption fig-desc">
   <div class="figure-title" id="fig-title">Short figure title</div>
   <div class="visually-hidden" id="fig-desc">Plain-language description of what the figure shows and how interaction changes it.</div>
-  <svg role="img" aria-labelledby="fig-title fig-caption"></svg>
+  <svg role="img" aria-label="Dynamic summary updated when state changes"></svg>
+  <!-- For Canvas figures, put role="img" and a live aria-label on <canvas> as well. -->
+  <p class="figure-hint">Drag the threshold handle. Left/right arrow keys also move it.</p>
   <figcaption class="figure-caption" id="fig-caption">Caption tells the reader what to notice.</figcaption>
 </figure>
 ```
+
+Keep each `<svg>` or `<canvas>` `aria-label` updated whenever interaction changes the displayed state, and add a short visible interaction hint when a figure supports non-obvious drag or keyboard controls.
 
 Controls:
 
@@ -931,23 +978,15 @@ Controls:
 
 Motion:
 
-- Respect `prefers-reduced-motion`.
-- Use manual stepping or still states for essential animated mechanisms.
+- Respect `prefers-reduced-motion` **in JavaScript, not only CSS** — CSS transition rules do not stop `requestAnimationFrame` loops. Under reduced motion, run the simulation forward off-screen to an illustrative still, draw once, offer an explicit Play/Step button, and make state transitions instant.
 - Do not leave users with a blank or misleading figure when motion is disabled.
 
-## Final Visual Review
+## Browser QA
 
-Before delivery, inspect each figure with these questions:
+Single canonical rendered-pixel verification pass for every web visualization, diagram, and interactive article. Whenever headless Chrome, Chromium, or Playwright is available, verify and run at least one refinement pass (otherwise state explicitly what was statically checked vs. not browser-verified):
 
-```text
-Claim: What does this figure assert?
-Default: What does it teach before interaction?
-Action: What reader action matters?
-Insight: What should change in the reader's mind?
-Misconception: What wrong model does it expose or prevent?
-Truth: What source, equation, or sanity check grounds it?
-D3: Which D3 pattern is doing the work, and is it implemented cleanly?
-Static gate: Would a static figure be enough?
-Accessibility: What is the non-mouse, non-color, reduced-motion path?
-Specificity: Which visual choices belong to this concept and no other?
-```
+1. **Viewports & schemes:** Inspect at desktop (`1440×900` / `~1100px`) and mobile (`360–390px`, e.g., `390×844`), and in dark mode (`prefers-color-scheme: dark`) whenever the page supports a dark scheme.
+2. **Runtime cleanliness:** Zero uncaught console or page errors, zero broken `<img>` tags, and zero external network requests.
+3. **Layout & readability floor:** Zero horizontal page overflow (`scrollWidth <= innerWidth`), zero overlapping or clipped SVG `<text>` bounding boxes, and **≥13px rendered text** across axis ticks, legends, hints, and labels (with `≥11–12px` bounded exception only for compact mobile diagram link tags).
+4. **Interaction & touch:** Verify every control/scene transition, hover/tap/focus readout, keyboard alternative, and one-finger mobile page scrolling over tall figures.
+5. **Running simulations over time:** For continuous or looping animations, inspect again after **~2s, ~10s, and ~30s** (frame 1 hides frozen loops, diverging physics, or dirty resets), and verify `prefers-reduced-motion` pauses JS loops on a meaningful still with a Play button.

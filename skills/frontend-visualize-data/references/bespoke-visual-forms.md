@@ -116,13 +116,9 @@ Pick one cohesive visual world matched to the topic (and invent variations rathe
 
 ## 6. Visual Composition & Browser QA
 
-Do not declare a visualization done from code inspection alone. Whenever headless Chrome, Chromium, or Playwright is available:
+Do not declare a visualization done from code inspection alone. Run the shared pixel, mobile `≥13px`, touch, dark-scheme, and running-simulation checks in [D3 visuals](d3-visuals.md) (`## Browser QA`), plus these bespoke-composition checks:
 
-1. **Render and inspect at both `1440×900` (desktop) and `390×844` (mobile).**
-2. **Verify above-the-fold framing:** Confirm the hero visual or opening interactive mechanism is clearly visible and legible inside the first `900px` of desktop height (not pushed off-screen by headers or KPI cards).
-3. **Run programmatic SVG/DOM collision checks:**
-   - Zero uncaught console or page errors (and zero broken `<img>` tags).
-   - Zero horizontal overflow (`scrollWidth <= innerWidth`) on both desktop and mobile.
-   - Zero overlapping SVG text labels (check bounding boxes of all visible `<text>` nodes inside each SVG and relax collisions with `d3.forceCollide`, staggered leader lines, or priority filtering).
-   - Zero clipped labels extending outside an SVG's `viewBox`.
-4. **Test every interactive transition / control state** (act/scene switches, outlier toggles, sliders, hover/focus readouts) and run **at least one refinement pass** to tighten spacing, contrast, label placement, and typography before delivering.
+1. **Above-the-fold framing:** Inside `1440×900` desktop height, confirm both the finding-first thesis and the hero visual or opening interactive mechanism are legible without scrolling past KPI cards or prose walls.
+2. **5-second specimen key check:** Verify the enlarged exemplar mark and all hairline leader lines are crisp, unclipped, and collision-free before hovering any tooltip.
+3. **Keyed-morph transitions & label collision pass:** Exercise every scene/act toggle and verify smooth object constancy (instant under `prefers-reduced-motion`), zero overlapping SVG `<text>` bounding boxes (`d3.forceCollide`, staggered leaders, or priority filtering), and zero clipped labels.
+4. **Surface discipline:** Reserve paper/parchment/linen textures for historical or editorial plates; keep technical node-link diagrams on a plain inner canvas (see [System diagrams](system-diagrams.md) §3).

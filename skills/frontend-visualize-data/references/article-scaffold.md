@@ -1,9 +1,6 @@
----
-name: article
-description: Fully offline D3-ready HTML scaffold, CSS foundation, article layout patterns, state coordination, responsive rendering, and delivery QA for explanations
----
+# Article Scaffold
 
-# Article Structure
+**Contents:** Tech Stack · Output Location · Fully Offline Rules · HTML Scaffold · CSS Foundation · Article Anatomy · Figure Captions · Assessment Moments · Margin and Model Notes · Wide Figures · Equations and Pseudocode · Prose-to-Figure Cross-References · State Coordination · Responsive Rendering · Viewport-Aware Simulation · Article Series
 
 Articles are self-contained, fully offline explanations. The HTML file should open from disk without a network connection and still render the article, D3 figures, controls, data, styles, and scripts.
 
@@ -20,34 +17,35 @@ Never load D3, KaTeX, TopoJSON, fonts, data, images, or styles from a CDN or rem
 
 ## Output Location
 
-Default single-file project layout:
+When the workspace expects `index.html` at its root, write there directly; otherwise use a clean project directory:
 
 ```text
-tmp/explaining__creating-interactive-articles/project-name/
+project-name/
   index.html          # standalone article, all CSS/JS/data inline by default
 ```
 
 D3-heavy or library-heavy project layout:
 
 ```text
-tmp/explaining__creating-interactive-articles/project-name/
+project-name/
   index.html
-  lib/d3.v7.min.js    # local only, package with the zip
+  lib/d3.v7.min.js    # local bundled copy (never a CDN URL); package with the folder/zip
   data/source.csv     # optional local data, no remote fetches
 ```
 
 For a series:
 
 ```text
-tmp/explaining__creating-interactive-articles/project-name/
+project-name/
   index.html          # series index, itself an article
   01-first-concept.html
   02-second-concept.html
+  thumbs/             # static data-derived miniature per chapter (80-120px)
   lib/d3.v7.min.js    # shared local library if not inlined
   data/               # optional local shared datasets
 ```
 
-Prefer a single HTML file. Use separate local files only when size or maintainability makes one file unreasonable. If separate files are used, deliver the full directory as a zip.
+Prefer a single HTML file. Use separate local files only when size or maintainability makes one file unreasonable. If the environment has no local `d3.v7.min.js` to inline or copy, wire `<script src="./lib/d3.v7.min.js"></script>` and explicitly tell the user to place D3 v7 there before opening offline.
 
 ## Fully Offline Rules
 
@@ -91,6 +89,7 @@ body { margin: 0; }
   --mono-font: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
   --body-size: 1.125rem;
   --line-height: 1.6;
+  --fig-text: 13px;
   --bg: /* subject ground (light archival paper, studio neutral, or dark precision telemetry) */;
   --fig-bg: /* subtle surface shift from --bg */;
   --text: /* primary ink, >= 7:1 on --bg */;
@@ -146,8 +145,11 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   background: var(--fig-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
-  overflow: hidden;
 }
+.figure-scroll { overflow-x: auto; }
+.readout { font-family: var(--heading-font); font-size: 0.85rem; color: var(--text-2); min-height: 1.6em; margin-top: 0.5rem; }
+.figure-msg { font-family: var(--heading-font); font-size: 0.85rem; color: var(--text-2); padding: 1rem 0; }
+pre, .eq-block { overflow-x: auto; }
 
 .figure-wide {
   width: min(var(--wide-width), calc(100vw - 2rem));
@@ -234,7 +236,7 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   max-width: 18rem;
   padding: 0.45rem 0.6rem;
   font-family: var(--heading-font);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.35;
   color: var(--text);
   background: var(--fig-bg);
@@ -246,8 +248,9 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 }
 
 svg { max-width: 100%; height: auto; display: block; }
-svg text { font-family: var(--heading-font); }
-svg .axis text { font-size: 11px; fill: var(--text-2); }
+/* No font-size on svg text: a stylesheet rule overrides .attr("font-size"). */
+svg text { font-family: var(--heading-font); fill: var(--text); }
+svg .axis text { font-size: var(--fig-text); fill: var(--text-2); }
 svg .axis line, svg .axis path { stroke: var(--border); }
 
 .visually-hidden {
@@ -294,26 +297,28 @@ footer {
     <p class="deck">A plain sentence describing what the reader will be able to understand or predict.</p>
   </header>
 
+  <!-- First-viewport visual hook: live miniature demonstration or opening interactive figure visible inside 1440×900 -->
+  <figure class="figure" id="fig-1" aria-labelledby="fig-1-title" aria-describedby="fig-1-caption fig-1-desc">
+    <div class="figure-title" id="fig-1-title">Figure title</div>
+    <div class="controls">
+      <label for="param-slider">Parameter <span class="value-readout" id="param-value">0.50</span></label>
+      <input id="param-slider" type="range" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <div class="visually-hidden" id="fig-1-desc">Accessible description of the visual model and what changes with interaction.</div>
+    <div id="fig-1-stage"></div>
+    <div class="readout" id="fig-1-readout" aria-live="polite">Default selection summary (reserved height prevents layout jump).</div>
+    <figcaption class="figure-caption" id="fig-1-caption">
+      <span class="figure-label">Figure 1.</span> Caption tells the reader what to notice, not just what is drawn.
+    </figcaption>
+  </figure>
+
   <section aria-labelledby="section-1-title">
     <h2 id="section-1-title">Section title</h2>
-    <p>Prose introduces the idea before the figure asks the reader to act.</p>
-
-    <figure class="figure" id="fig-1" aria-labelledby="fig-1-title" aria-describedby="fig-1-caption fig-1-desc">
-      <div class="figure-title" id="fig-1-title">Figure title</div>
-      <div class="controls">
-        <label for="param-slider">Parameter <span class="value-readout" id="param-value">0.50</span></label>
-        <input id="param-slider" type="range" min="0" max="1" step="0.01" value="0.5">
-      </div>
-      <div class="visually-hidden" id="fig-1-desc">Accessible description of the visual model and what changes with interaction.</div>
-      <svg id="fig-1-svg" role="img" aria-labelledby="fig-1-title fig-1-caption"></svg>
-      <figcaption class="figure-caption" id="fig-1-caption">
-        <span class="figure-label">Figure 1.</span> Caption tells the reader what to notice, not just what is drawn.
-      </figcaption>
-    </figure>
+    <p>Prose deepens the mechanism visible above and motivates the next interaction.</p>
   </section>
 
   <footer>
-    <p>Sources, data provenance, simplifications, and credits. Built as a fully offline article.</p>
+    <p>Sources, data provenance, simplifications, and credits.</p>
   </footer>
 </main>
 
@@ -325,16 +330,20 @@ footer {
     throw new Error("D3 v7 must be bundled locally or inlined. Do not load D3 from a CDN.");
   }
 
+  // Centralize tunable defaults and shared model constants so multiple figures cannot drift apart.
+  const DEFAULTS = { param: 0.5 };
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
   const state = {
-    param: 0.5,
+    param: DEFAULTS.param,
     selected: new Set(),
     hovered: null,
-    reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches
+    reducedMotion: reducedMotion.matches
   };
 
   const dispatch = d3.dispatch("update", "select", "hover", "step");
-
-  function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
 
   function createStore(initial) {
     let current = { ...initial };
@@ -353,10 +362,50 @@ footer {
     };
   }
 
-  const store = createStore(state);
+  // Calls draw(el, width) at measured pixel width, and again on width or color-scheme change.
+  function figure(id, draw) {
+    const el = document.getElementById(id);
+    let last = 0;
+    const run = () => { const w = Math.round(el.clientWidth); if (w > 0) { last = w; draw(el, w); } };
+    new ResizeObserver(() => { if (Math.round(el.clientWidth) !== last) run(); }).observe(el);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", run);
+    run();
+  }
 
-  // Visualization modules go in IIFEs. Use D3 for scales, axes, joins, transitions, and interaction.
-  // Keep state changes explicit and avoid feedback loops by passing a source string.
+  // Runs frame(dt) only while el is on screen and the tab is visible; under reduced motion, stays paused until start().
+  function visibleLoop(el, frame) {
+    let raf = 0, onScreen = false, wanted = !reducedMotion.matches, prev = 0;
+    const tick = t => { frame(Math.min(50, t - prev)); prev = t; raf = requestAnimationFrame(tick); };
+    const sync = () => {
+      const go = wanted && onScreen && !document.hidden;
+      if (go && !raf) { prev = performance.now(); raf = requestAnimationFrame(tick); }
+      if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return { start() { wanted = true; sync(); }, stop() { wanted = false; sync(); } };
+  }
+
+  // Reports missing or file://-blocked local JSON inside the figure rather than leaving a blank box.
+  async function loadJSON(url, el, label) {
+    const msg = d3.select(el).append("p").attr("class", "figure-msg").text(`Loading ${label}…`);
+    try {
+      if (location.protocol === "file:") throw new Error("file");
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      msg.remove();
+      return data;
+    } catch {
+      msg.text(location.protocol === "file:"
+        ? `This figure loads ${label}, which browsers block from file://. Serve this folder over HTTP to view it.`
+        : `Couldn't load ${label}.`);
+      return null;
+    }
+  }
+
+  const store = createStore(state);
+  // Visualization modules go in IIFEs. Pass a source string on store.set to prevent feedback loops.
 })();
 </script>
 </body>
@@ -371,10 +420,9 @@ Use CSS custom properties throughout. Reference them from D3-generated SVG via `
 
 Typography:
 
-- Body: serif stack for long reading.
-- Heading/UI/SVG text: sans stack.
-- Monospace: equations, values, short pseudocode.
-- No external font loading.
+- Match body and display/UI fonts to the subject's register (see [Bespoke visual forms](bespoke-visual-forms.md) §5), with monospace for equations, numeric readouts, and short pseudocode.
+- Keep every readable chart label at `var(--fig-text)` (`13px`) or larger; never set `font-size` on bare `svg text` in CSS.
+- No external font loading at runtime (use intentional system stacks or locally bundled `.woff2` files).
 
 Color:
 
@@ -471,24 +519,7 @@ Bad uses:
 
 ## Wide Figures
 
-Use `.figure-wide` only when width improves comprehension: dense timelines, large matrices, linked views, or side-by-side representations. Do not use wide figures for generic drama.
-
-## Scroll-Driven Layout
-
-Use scroll-driven narrative only when sequence matters. The figure should change because the reader has advanced to a new conceptual step, not because scroll effects look polished.
-
-```css
-.scroll-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: 2rem; align-items: start; }
-.scroll-figure { position: sticky; top: 1.5rem; }
-.step { min-height: 60vh; padding: 2rem 0; }
-@media (max-width: 760px) {
-  .scroll-container { display: block; }
-  .scroll-figure { position: static; }
-  .step { min-height: auto; padding: 1.25rem 0; }
-}
-```
-
-Implementation rule: `goToStep(i)` must be idempotent. Scrolling backward should produce the correct state from any current state.
+Use `.figure-wide` only when width improves comprehension: dense timelines, large matrices, linked views, or side-by-side representations. Do not use wide figures for generic drama. For scroll-driven layouts and idempotent `goToStep(i)` patterns, see [D3 visuals](d3-visuals.md) (`## Scroll-Driven Narrative`).
 
 ## Equations and Pseudocode
 
@@ -500,39 +531,50 @@ When pairing an equation with pseudocode:
 - Keep pseudocode minimal.
 - Color-code variables consistently across prose, equation, and figure.
 - Reserve fixed height for dynamic values to avoid layout jitter.
-- Use a light code background when color-coded variables need to remain readable.
+- Use a subtle surface-matched code background with `>=4.5:1` contrast so color-coded variables stay readable on the chosen ground.
 
-## Hover Cross-References
+## Prose-to-Figure Cross-References
 
-When a term or variable in prose maps to a visual element, allow hover/focus highlighting in both directions.
+When a term or variable in prose maps to a visual element, support a **two-tier hover + pin model** with optional dotted part targeting (`figure-id` for the whole figure, `figure-id.part` for one element inside it; keep `.` out of figure IDs):
 
-Use `data-ref` attributes:
+- **Hover or focus:** softly highlights the target figure or part without scrolling (reader is skimming).
+- **Click or tap:** pins the target with a strong highlight and smoothly scrolls the figure into view; clicking the same term again or pressing `Escape` clears the pin. This also makes cross-references usable on touch screens.
 
 ```html
-<span data-ref="gradient" tabindex="0">gradient</span>
+<button type="button" class="term-ref" data-ref="flow-diagram.update">update step</button>
 ```
 
-The corresponding figure element uses the same `data-ref`. Hover, focus, and pointer interactions should dispatch the same highlight event.
-
 ```js
-const dispatch = d3.dispatch("hover");
+let pinnedRef = null;
+const parseRef = ref => {
+  if (!ref) return { fig: null, part: null };
+  const dot = ref.indexOf(".");
+  return dot < 0 ? { fig: ref, part: null } : { fig: ref.slice(0, dot), part: ref.slice(dot + 1) };
+};
+
+function applyRef(ref, pinned = false) {
+  const { fig, part } = parseRef(ref);
+  d3.selectAll("[data-fig-id]").classed("is-highlighted", function () { return this.dataset.figId === fig; })
+    .classed("is-pinned", function () { return pinned && this.dataset.figId === fig; });
+  d3.selectAll("[data-part-id]").classed("is-part-active", function () {
+    return part && this.dataset.partId === part && this.closest(`[data-fig-id="${fig}"]`);
+  });
+}
 
 d3.selectAll("[data-ref]")
-  .on("pointerenter focus", function () { dispatch.call("hover", this, this.dataset.ref); })
-  .on("pointerleave blur", function () { dispatch.call("hover", this, null); });
-
-dispatch.on("hover.refs", ref => {
-  d3.selectAll("[data-ref]").classed("is-highlighted", function () {
-    return ref && this.dataset.ref === ref;
+  .on("pointerenter focus", function () { if (!pinnedRef) applyRef(this.dataset.ref, false); })
+  .on("pointerleave blur", function () { if (!pinnedRef) applyRef(null, false); })
+  .on("click", function () {
+    pinnedRef = pinnedRef === this.dataset.ref ? null : this.dataset.ref;
+    applyRef(pinnedRef, Boolean(pinnedRef));
+    if (pinnedRef) document.querySelector(`[data-fig-id="${parseRef(pinnedRef).fig}"]`)?.scrollIntoView({ behavior: state.reducedMotion ? "auto" : "smooth", block: "nearest" });
   });
-});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && pinnedRef) { pinnedRef = null; applyRef(null, false); } });
 ```
 
 ## State Coordination
 
-Use no framework. D3 plus a shared state object is enough for most articles.
-
-For simple linked views, use `d3.dispatch`:
+Use no framework. D3 plus a shared state object is enough for most articles. For simple linked views, use `d3.dispatch`; for deeper multi-figure state, use the `createStore` helper in the HTML scaffold above, passing a `source` string to prevent update feedback loops.
 
 ```js
 const dispatch = d3.dispatch("select", "hover", "filter");
@@ -546,94 +588,27 @@ dispatch.on("select.chartA", keys => {
 
 // Chart B emits.
 brushGroup.on("brush end", event => {
-  if (!event.selection) {
-    dispatch.call("select", null, []);
-    return;
-  }
+  if (!event.selection) { dispatch.call("select", null, []); return; }
   const keys = data.filter(d => inBrush(d, event.selection)).map(d => d.id);
   dispatch.call("select", null, keys);
 });
 ```
 
-For deeper state, use a tiny store:
-
-```js
-function createStore(initial) {
-  let state = { ...initial };
-  const bus = new EventTarget();
-  return {
-    get: () => state,
-    set(update, source = "unknown") {
-      state = { ...state, ...update };
-      bus.dispatchEvent(new CustomEvent("change", { detail: { state, source } }));
-    },
-    subscribe(fn) {
-      const handler = e => fn(e.detail.state, e.detail.source);
-      bus.addEventListener("change", handler);
-      return () => bus.removeEventListener("change", handler);
-    }
-  };
-}
-```
-
-Avoid feedback loops by passing a `source` string and skipping updates that originated from the current chart.
-
 ## Responsive Rendering
 
-Observe the figure container, not the window. Redraw charts with readable text at the new width. Do not rely only on `viewBox` for text-heavy charts, because it shrinks text.
-
-```js
-const container = document.getElementById("fig-1");
-const ro = new ResizeObserver(([entry]) => {
-  const width = Math.floor(entry.contentRect.width);
-  if (width > 0) render(width);
-});
-ro.observe(container);
-```
-
-Prevent ResizeObserver loops by observing a wrapper with CSS-determined width and by clearing/redrawing inside a fixed drawing area.
-
-Touch: use pointer events (`pointerenter`, `pointermove`, `pointerleave`, `pointerdown`) rather than mouse-only events.
+Use the scaffold's `figure(id, draw)` helper (observing the container with `ResizeObserver`, redrawing only when pixel width changes or `prefers-color-scheme` toggles). Do not rely on scaling a fixed desktop `viewBox` for text-heavy charts; redraw at measured pixel width and switch layouts at narrow widths (`<520px`). Use pointer events (`pointerenter`, `pointermove`, `pointerleave`, `pointerdown`) rather than mouse-only events.
 
 ## Viewport-Aware Simulation
 
-Long-running simulations should run only while visible.
-
-```js
-let running = false;
-const observer = new IntersectionObserver(entries => {
-  running = entries.some(e => e.isIntersecting);
-  if (running) tick();
-}, { threshold: 0.2 });
-observer.observe(document.getElementById("fig-1"));
-```
-
-Respect reduced motion. If `prefers-reduced-motion` is true, use stepped updates, still frames, or manual controls instead of continuous animation.
+Always run continuous animations through the scaffold's `visibleLoop(el, frame)` helper so simulations run only while visible in the viewport and tab, clamp frame `dt`, cancel cleanly on exit/hide, and stay paused under `prefers-reduced-motion` (advance off-screen to an illustrative still, draw once, and offer a Play button calling `loop.start()`).
 
 ## Article Series
 
-Use a series only when one article would overload the reader. Each article must stand alone.
+Use a series only when one article would overload the reader. Each chapter must stand alone while building on shared conventions:
 
-Index page requirements:
+- **Index page:** Opens with framing prose and a compact visual hook, followed by restrained chapter links with one-sentence learning outcomes and **static data-derived thumbnails** (`80–120px`, miniature of each chapter's real hero figure — never a decorative stand-in or per-card animation loop; skip loading thumbnail data where hidden on mobile).
+- **Quiet top header `<nav>` above every chapter's `<h1>`:** Series title (link to `index.html`), `Part N of M`, and previous/next arrows (omitting dead ends), paired with footer prev/next + source credits.
+- **One shared stylesheet and helper block across all chapters:** Keep CSS tokens, scaffold helpers, and variable-to-color mappings byte-identical across chapter files so color semantics never drift between parts.
+- **Keep early-chapter promises:** If Chapter 1 promises a comparison or metric later, a named later chapter computes it — give the capstone a real computed comparison on shared data rather than only a hand-rated summary table (and label any judgment matrix explicitly as judgment).
 
-- Introductory prose that frames the series.
-- Small concept-specific visual element, such as a sparkline, matrix silhouette, timeline, force-layout thumbnail, or simplified figure.
-- Article links with one-sentence learning outcomes.
-- No generic card grid unless the cards are the navigation object. Keep cards restrained.
-
-Individual article footers should include back/next links and sources.
-
-## Delivery QA
-
-Before delivery, verify or disclose:
-
-```text
-Offline: no remote scripts/styles/fonts/images/data
-D3: inlined or local bundled file, no CDN
-Runtime: opens without console errors
-Responsive: desktop and ~400px width checked
-Accessibility: captions, labels, keyboard controls, non-color encodings
-Motion: reduced-motion path exists
-Learning: at least one prediction/self-explanation/reveal moment
-Truth: sources, assumptions, simplifications, and limitations stated
-```
+For pre-delivery visual, touch, dark-scheme, and simulation verification, run the checklist in [D3 visuals](d3-visuals.md) (`## Browser QA`).

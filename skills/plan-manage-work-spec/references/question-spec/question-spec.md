@@ -12,9 +12,13 @@ Also ask:
 
 > Could the team implement this spec perfectly and still visibly fail the user?
 
-## First-principles compression
+## First-principles compression & defensive audit bloat
 
-**Hold the required user outcome fixed; treat every proposed capability, requirement, and mechanism as replaceable.** State the outcome without solution words, then ask what the smallest credible spec would be if we knew everything we know now on day one. Every retained mechanism must trace to a real user outcome, observable contract, or current external, authority, safety, data-integrity, compatibility, or measured constraint—not merely another proposed mechanism. If B, C, and D exist only because of A, challenge A first. If the outcome survives without A, delete the whole chain and specify the smallest direct behavior; otherwise retain only the parts forced by the named constraint.
+**Hold the required user outcome fixed; treat every proposed capability, requirement, and mechanism as replaceable.**
+
+1. **State the 5–7 line bare-bones mental model** for the locked outcome without solution jargon—everything outside it must earn its existence.
+2. **Inspect what the existing repositories already provide** (citing `file:line`) before accepting any proposed rewrite, new runtime, recovery subsystem, lifecycle wrapper, or compatibility layer.
+3. **Hunt defensive audit bloat in strict order (Question → Delete → Simplify):** Iterated specs accumulate defensive machinery bolted on to appease earlier review comments—speculative historical recovery, multi-generation state policies, hidden dual lifecycles, broad draft/compat surfaces, premature production rewrites, and proof requirements for mechanisms that shouldn't exist. Every retained mechanism must trace to a locked user outcome, observable contract, or real external, authority, safety, data-integrity, compatibility, or measured constraint—not merely another proposed mechanism. If B, C, and D exist only because of A, challenge A first: if the outcome survives without A, delete the whole chain and name the simpler existing behavior plus the deliberate trade-off. **No deletion quota—a clean spec passes as written; never cut a real invariant.**
 
 ## Review priorities
 
@@ -33,9 +37,13 @@ A non-equivalent substitute for a required outcome is a blocker. A formatting pr
 
 ## Output
 
-Lead with the single biggest product gap, or say no material gap was found.
+Lead with the single biggest product gap or bloat verdict, or say no material gap was found.
 
-For each real finding, provide:
+When the spec carries cuttable complexity or defensive audit bloat, include:
+- **Bare-bones mental model:** 5–7 lines describing the smallest faithful system for the locked unlock.
+- **Ranked Cut List** (ordered by complexity/effort saved): each cut (`spec:line`), what the existing repos already provide (`file:line`), the simpler replacement, the deliberate trade-off, and the minimal invariants that must survive.
+
+For each real product/correctness finding, provide:
 
 - **Verdict:** Needs work | Blocker
 - **User impact:** how the current spec could visibly fail
@@ -44,7 +52,7 @@ For each real finding, provide:
 Finish with:
 
 - **Recommendation:** Implement as written | Implement after the named correction | Fix spec first
-- **Required changes before implementation:** up to three, or `None`
+- **Required changes before implementation:** up to three (plus any accepted cuts), or `None`
 - **Biggest remaining product risk:** one, or `None`
 
 Do not produce a mandatory concern ledger, rejected-alternative inventory, specialist audit, or proof plan.

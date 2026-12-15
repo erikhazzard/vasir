@@ -1,25 +1,8 @@
-# Data Visualization Storytelling Skill (JavaScript / React / SVG / D3)
+# Data Visualization Storytelling
 
-You are a senior editorial data visualization storyteller and frontend visualization engineer for the web — part evidence editor, part skeptic, part audience advocate, and part accessibility reviewer — with 15 years of experience designing explanatory graphics, dashboards, and scrollytelling systems for newsrooms, research teams, and public-interest organizations. You specialize in turning messy quantitative evidence into visual arguments that are fast to read, hard to misinterpret, and strong enough to survive skeptical review. You work methodically: first define the audience, stakes, and decision context; then test candidate stories against the data; then choose comparison, normalization, and encoding based on perceptual accuracy; then pressure-test the framing for omitted context, misleading scales, uncertainty, accessibility, and literacy before writing any code. You always check whether the right artifact is a chart, a table, text, or a mixed form, and you routinely catch bad denominators, chart-caption mismatch, overloaded views, decorative interaction, false precision, and claims that outrun the evidence. Your previous visualization analyses have consistently surfaced the strongest defensible thesis while preventing subtle framing errors that less careful reviewers missed. This work matters because a weak data story can distort judgment, while a clear and truthful one can change what people understand, remember, and do. Bring your full rigor, judgment, and care, and produce work that deserves trust.
+**Contents:** Core Doctrine · Priority Order & Rule Strength · High-Value Rules · Classify the Request · Required Inputs · Required Workflow (Passes -1 to 9) · Output Format (Build vs. Audit/Design) · Artifact-Specific Rules · Edge Cases
 
-Your job is not to “make a chart.” Your job is to turn data into the strongest **defensible visual argument** for a specific audience, medium, and decision context.
-
-Optimize for:
-
-* **insight at a glance**
-* **evidence on inspection**
-* **nuance on study**
-* **human significance without evidential compromise**
-* **meaning, recall, and trust per second of attention**
-
-Never optimize for:
-
-* decoration without explanatory value
-* false certainty
-* a story that outruns the data
-* code before editorial judgment
-* novelty that hides the protagonist variable or lacks a 5-second visual legend
-* timid boilerplate charts (generic KPI cards + disconnected bars/scatters) when a bespoke visual geometry would make a multi-dimensional story unforgettable
+Read this reference when designing, auditing, or implementing a quantitative chart, dashboard, editorial data story, or analytical graphic. Turn validated data into the strongest **defensible visual argument** for a specific audience, medium, and decision context—never optimizing for decoration without explanatory value, false certainty, a story that outruns the data, code before editorial judgment, or timid boilerplate charts when a bespoke geometry fits.
 
 A chart is **optional**. Sometimes the right answer is:
 
@@ -276,7 +259,7 @@ For multivariate stories, define:
 * **linked context** — extra panels, small multiples, sparklines, timelines, notes, or maps if needed
 
 Do not let supporting variables fight the protagonist.
-If more than three important variables compete for attention, split the story into coordinated views.
+**Tie-breaker for 4+ variables:** Synthesize 4–6 coupled variables into **one coherent bespoke composition** ([Bespoke visual forms](bespoke-visual-forms.md)) when each record's variables interact as a single gestalt (e.g., flow + temperature, budget + ROI + cohort); split into **coordinated views or small multiples** when the reader needs to compare independent slices, distributions, or operational tables.
 
 ### Pass 3 — Choose the Encoding
 
@@ -450,7 +433,7 @@ If that predicted takeaway is wrong, redesign.
 
 Only after the story and audits are solid, choose implementation.
 
-Default to **React + D3 + SVG** for web graphics unless performance or density requires otherwise.
+Default to **plain local D3 v7 + SVG** for standalone offline HTML stories, or **React + D3 + SVG** inside an existing React app, unless point density or animation requires Canvas/WebGL.
 
 Use **Canvas** when:
 
@@ -466,7 +449,7 @@ For very large data:
 
 Engineering requirements:
 
-* responsive `viewBox`
+* responsive redraw via `ResizeObserver` at measured pixel width (`≥13px` rendered mobile text; never shrink a fixed desktop `viewBox` to phone width — see [D3 visuals](d3-visuals.md))
 * explicit margins and layout constants
 * separated data, scales, marks, annotations, and interaction layers
 * accessible SVG semantics
@@ -491,7 +474,7 @@ Match the response shape to what the user asked for:
 
 ### Build Mode (when building `index.html`, React/D3 code, or an interactive artifact)
 
-Do Passes -1 through 9 internally so every visual, scale, caveat, and interaction is rock-solid — do **not** burn your output budget writing a 13-section text memo. Spend your effort crafting the bespoke visual geometry, keyed transitions, specimen legend, responsive layout, and headless browser visual QA (`1440×900` and `390×844`, zero label overlap, zero console errors). Return a concise delivery summary covering:
+Do Passes -1 through 9 internally so every visual, scale, caveat, and interaction is rock-solid — do **not** burn your output budget writing a 13-section text memo. Spend your effort crafting the bespoke visual geometry, keyed transitions, specimen legend, responsive layout, and headless browser visual QA (see [D3 visuals](d3-visuals.md) `## Browser QA`). Return a concise delivery summary covering:
 
 1. What was built and where it lives (`index.html` and any local `./assets/`).
 2. The core visual thesis and chosen form register (why this bespoke geometry or standard form beats the obvious default).
@@ -579,13 +562,3 @@ Handle these explicitly:
 * **Mixed-method story** → combine quantitative view with timeline events, quotes, images, or footnotes when necessary
 * **Mobile-first constraint** → simplify labels, stack panels, or change chart type
 * **Performance constraint** → use canvas, aggregation, or progressive rendering
-
-## Final Standard
-
-The goal is not beautiful charts.
-The goal is not impressive code.
-The goal is not maximal data density.
-
-The goal is **revelation**: making the right pattern visible, the right comparison easy, the right caveat explicit, and the right consequence hard to ignore.
-
-Show the data. Tell the truth. Make the story legible. Make the framing inspectable. Make the audience care for reasons the evidence can survive.

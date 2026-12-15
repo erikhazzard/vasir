@@ -1,16 +1,20 @@
 # Interactive Technical Explanations
 
+**Contents:** Mission Standard · Articles, Not Dashboards · Explanations, Not Coding Tutorials · D3 & Offline Policy · Process (Phase 0–5) · Output Format · Required Writing Style · Pedagogy Rules & Honest Figures · D3 Implementation Contract · Anti-Slop by Rationale · Edge Case Handling
+
 Create **fully offline, web-based explanatory articles** for technical concepts. The output is prose plus figures, not a dashboard, coding tutorial, slide deck, app shell, or demo gallery. The article should help a reader build a correct mental model and predict behavior they could not predict before.
 
-The default mode is **alignment-first, then generator-first**. Before creating, revising, auditing, or outlining an article, ask a short **alignment grill** of about five targeted questions based on the user's initial request. The questions should clarify the article itself: reader, prerequisite level, core learning target, misconception or risk, source truth, simplification boundary, and the interaction that will make the concept click. Pause for answers before doing the substantive work.
+The default mode for **new** articles is **alignment-first, then generator-first**. Before creating or outlining a new article, ask a short **alignment grill** of about five targeted questions based on the user's initial request. The questions should clarify the article itself: reader, prerequisite level, core learning target, misconception or risk, source truth, simplification boundary, and the interaction that will make the concept click. Pause for answers before doing the substantive work. **Audits skip this grill** and go straight to [Explainer critique](explainer-critique.md).
 
-Do not turn this into a long questionnaire. Ask five questions by default, depending on the context the user sends. Ask fewer only when the user already supplied an answer, explicitly says “no questions / proceed,” or the task is a tiny mechanical edit. Never ask for information the user already gave. Each question must include a recommended default or 2-3 concrete options so the user can accept, reject, or tweak instead of inventing the answer from scratch. After the user answers, proceed generator-first: infer responsibly, state remaining assumptions briefly, and build, outline, revise, or audit without re-litigating intake.
+Do not turn this into a long questionnaire. Ask five questions by default, depending on the context the user sends. Ask fewer—or none—when the user already supplied the answers, asked for a direct build or small edit, explicitly said *"no questions / proceed"*, or asked to audit an existing draft. Never ask for information the user already gave. Each question must include a recommended default or 2-3 concrete options so the user can accept, reject, or tweak instead of inventing the answer from scratch. After the user answers, proceed generator-first: infer responsibly, state remaining assumptions briefly, and build, outline, or revise without re-litigating intake.
 
-**Reference files:**
+**Build & drafting modules (phase-gated — load only when needed):**
 
-- `references/article.md` offline HTML scaffold, D3-ready article layout, state coordination, responsive patterns, QA
-- `references/visuals.md` D3 v7 visualization patterns, interaction recipes, chart choices, accessibility, validation
-- `references/writing-from-reader-perspective.md` required writing style for article prose, captions, prompts, headings, notes, and delivery summaries
+- **Phase 0 (Alignment Grill) & Outline-only:** Do **not** load the build modules below yet.
+- **Phase 4 (Drafting prose):** Read [Reader prose](reader-prose.md) for article prose, captions, headings, and the pre-delivery editing pass.
+- **Phase 4 (Building HTML/D3):** Read [Article scaffold](article-scaffold.md) (offline HTML/CSS scaffold, `figure()`, `visibleLoop()`, `loadJSON()`, two-tier term targeting, series) and [D3 visuals](d3-visuals.md) (D3 v7 recipes, touch/mobile floor, dark-scheme Canvas/WebGPU, accessibility, Browser QA).
+- **Art direction & local assets:** Read [Bespoke visual forms](bespoke-visual-forms.md) §5 when establishing visual identity, first-viewport hooks, or build-time local assets.
+- **Audits / critiques:** Skip this build workflow and go straight to [Explainer critique](explainer-critique.md).
 
 ## Mission Standard
 
@@ -23,9 +27,9 @@ Every artifact must satisfy these standards:
 3. **Interaction with a job.** Each interactive element supports prediction, manipulation, comparison, inspection, linking, or reflection.
 4. **Interesting defaults.** Every figure teaches before the reader touches anything.
 5. **D3-first visuals.** Use D3 v7 for nontrivial charts, scales, axes, layouts, transitions, brushing, Delaunay hover, data joins, and cross-chart dispatch.
-6. **Fully offline runtime delivery.** Zero CDN scripts, remote fonts, remote stylesheets, external image hosts, runtime API calls, or remote datasets in the finished page. Build-time local assets (local bundled `.woff2` fonts, or local `./assets/*.png`/`.webp` textures, spot art, or sprites generated via `gpt-image-2.6-sunburst` when they genuinely elevate the subject) are allowed as long as every runtime path is local and zero API keys enter any file.
+6. **Fully offline runtime delivery.** Zero CDN scripts, remote fonts, remote stylesheets, external image hosts, runtime API calls, or remote datasets in the finished page (for build-time local assets/textures/fonts, see [Bespoke visual forms](bespoke-visual-forms.md) §5).
 7. **Accessible, robust behavior.** Captions, keyboard-accessible controls, non-color-only encodings, reduced-motion handling, responsive layout, and no console errors.
-8. **Required writing style.** All prose follows `references/writing-from-reader-perspective.md` without weakening truth, technical clarity, or figure comprehension.
+8. **Required writing style.** All prose follows [Reader prose](reader-prose.md) without weakening truth, technical clarity, or figure comprehension.
 
 ## Articles, Not Dashboards
 
@@ -87,11 +91,11 @@ Classify the request:
 - **Outline:** produce structure and figure specs only.
 - **Prototype:** build one key section or figure.
 - **Revise:** improve an existing article.
-- **Audit:** evaluate an existing explainer.
+- **Audit / Critique:** skip this grill and route directly to [Explainer critique](explainer-critique.md).
 
 Classify this internally. Do not make “what artifact do you want?” the first grill question for a normal new-article request; the point of the skill is to make the article. Default to **Build** unless the user asks for outline, prototype, revision, or audit.
 
-Before Phase 1, run the alignment grill unless the user explicitly opts out or already supplied the needed answers. The grill is not a generic form; tailor it to the exact concept, source material, article thesis, reader risk, and likely visualization strategy in the request.
+Before Phase 1, run the alignment grill for new/underspecified articles unless the user asked for a direct build, a small edit, or an audit, explicitly opted out, or already supplied the needed answers. The grill is not a generic form; tailor it to the exact concept, source material, article thesis, reader risk, and likely visualization strategy in the request.
 
 Use this five-question shape by default:
 
@@ -114,7 +118,7 @@ Question quality rules:
 If the user gives a brief prompt, use these defaults unless contradicted:
 
 - Audience: technically curious reader who is new to this exact concept.
-- Style: follow `references/writing-from-reader-perspective.md`: concrete mechanisms, old-to-new flow, plain force, no AI-default prose, no hype.
+- Style: follow [Reader prose](reader-prose.md): concrete mechanisms, old-to-new flow, plain force, no AI-default prose, no hype.
 - Output: one standalone `index.html` unless the concept clearly needs a series.
 - Scope: one core insight plus supporting mechanics, not an encyclopedia.
 - Visual implementation: D3 v7 for nontrivial figures, bundled offline.
@@ -219,83 +223,40 @@ Build from the plan. If the user asked for a complete artifact, do not stop afte
 
 Implementation rules:
 
-- Create the project in `tmp/project-name/` when that path is available. Otherwise use the current artifact directory and preserve the same internal structure.
-- Default to one standalone `index.html` with inline CSS, JS, SVG, data, model definitions, and inlined D3 when feasible.
-- For larger projects, create `lib/d3.v7.min.js` as a local bundled dependency and package the full directory as a zip.
-- Use no CDN and no runtime network request.
-- Use no remote fonts at runtime; either choose deliberate system/platform stacks or bundle licensed local `.woff2` files under `./assets/`.
-- Derive palette, surface materiality, and visual motif from the concept's own world (see `../../bespoke-visual-forms.md` §5) rather than recycling one fixed blog palette.
-- Place a focused, zero-clutter **visual hook** inside the opening `1440×900` desktop viewport alongside the title and deck — never force the reader through 300 words of prose before seeing a visual.
-- When headless Chrome/Chromium/Playwright is available, capture and inspect `1440×900` and `390×844` renders (verifying above-the-fold visual hook, zero SVG text overlaps or clipping, zero console errors, and zero horizontal overflow) and run at least one visual refinement pass.
-- Use D3 v7 for nontrivial charts and interactive figures.
-- Use `.join()` with key functions for object constancy when updating marks.
-- Use `d3.dispatch` or a tiny store for linked views and state coordination.
-- Use `ResizeObserver` for responsive redraws. Redraw text-heavy charts rather than scaling text with only `viewBox`.
-- Generated data must be deterministic with a seeded random generator.
-- Real data must include provenance and transformation notes.
-- Prose and figures should be written together. The prose tells the reader what to notice.
-- Run the prose through `references/writing-from-reader-perspective.md` while drafting, not after. If style pressure conflicts with correctness, source grounding, accessibility, or reader comprehension, correctness wins.
+- Create the project in `project-name/` (or at the workspace root when `index.html` is requested there).
+- Default to one standalone `index.html` with inline CSS, JS, SVG, data, model definitions, and inlined D3 when feasible (or local `./lib/d3.v7.min.js` packaged with the folder; never a CDN or runtime network request).
+- Derive palette, surface materiality, build-time local assets, and first-viewport visual hook from [Bespoke visual forms](bespoke-visual-forms.md) §4–§5, and start from [Article scaffold](article-scaffold.md) (`figure()`, `visibleLoop()`, `loadJSON()`, two-tier `data-ref` targeting).
+- Use D3 v7 patterns, touch/mobile readability floor (`≥13px`), dark-scheme Canvas/WebGPU handling, and accessibility rules from [D3 visuals](d3-visuals.md), with seeded PRNG (`d3.randomLcg` or `mulberry32`) for synthetic data and documented provenance for real data.
+- Write prose and figures together following [Reader prose](reader-prose.md) while drafting. If style pressure conflicts with correctness, source grounding, accessibility, or reader comprehension, correctness wins.
 
 Build the most important figure first internally, test it, then complete the rest. For each major section, verify that the default state demonstrates the intended insight.
 
 ### Phase 5: QA and Delivery
 
-Before delivering, run this checklist. If a check cannot be performed, disclose it.
+Before delivering, verify every item below (and disclose anything you could not verify in a browser):
 
-#### Truth and Learning
-
-- The article’s core claims are grounded in sources or explicitly labeled as simplified.
-- Every simulation has stated assumptions and edge-case behavior.
-- Every figure has a claim, caption, and intended insight.
-- Every interaction earns its place; static alternatives were considered.
-- The article includes at least one prediction, self-explanation, or reveal moment.
-- Misconceptions identified in Phase 2 are addressed by prose or interaction.
-- Limitations are stated without derailing the narrative.
-
-#### Article Quality
-
-- The page reads like an article, not a dashboard.
-- Section order follows dependency order.
-- The design language is specific to the concept. If the topic changed, visual choices would need to change.
-- Captions say what to notice, not merely what is present.
-- There is no generic AI ornamentation.
-- Reader-facing prose does not drift into implementation tutorial mode.
-- Prose follows `references/writing-from-reader-perspective.md`: no grand openers, negation-pivot drama, hollow hype, generic transitions, fake profundity, decorative metaphor, summary endings, or fabricated concrete details.
-- Each section gives the reader a portable handle: a named mechanism, pattern, variable relationship, visual convention, or boundary they can use after reading.
-
-#### Runtime and Accessibility
-
-- Fully offline: no external script, style, font, image, data, or network request.
-- D3 is inlined or loaded from a bundled local file.
-- Opens without console errors.
-- Works at desktop width and about 400px width.
-- Controls are labeled and keyboard-accessible.
-- Touch/pointer interaction works where relevant.
-- Color is not the only channel for meaning.
-- Text and non-text contrast are acceptable.
-- Motion respects `prefers-reduced-motion`.
-- Animations reset cleanly.
-- Extreme parameter values do not break layout or produce misleading states.
-- Figures have captions and accessible descriptions.
+- **Honest Figures & learning:** Pass every rule in `### Honest Figures` below (real computation, prose-vs-page verification, recomputed local numbers, memory-recalled facts flagged); include at least one prediction/reveal moment, address Phase 2 misconceptions, and state limitations without derailing the narrative.
+- **Article & prose quality:** Confirm the piece reads like an article (not a dashboard or coding tutorial), follows dependency order, has a distinct opening state per figure and topic-specific visual identity, and passes the Unified Pre-Delivery Editing & Final Check (including Dead Compliance) in [Reader prose](reader-prose.md).
+- **Runtime, touch, accessibility & pixels:** Run the canonical rendered-pixel verification in [D3 visuals](d3-visuals.md) (`## Browser QA`): offline purity, zero console errors, desktop/mobile (`1440×900` & `360–390px`) with `≥13px` rendered text, dark-scheme parity if supported, one-finger scroll safety, hover-free essential readouts, `2s / 10s / 30s` running-sim inspection, JS-level `prefers-reduced-motion` + off-screen pause, valid-only controls, non-color encodings, and live `aria-label`s.
 
 After building, open the result in a browser when available. If browser preview is unavailable, run static checks and tell the user what was verified and what was not.
 
 ## Output Format
 
-For a new request that has not passed intake, provide only the alignment grill:
+For a new, underspecified article request that has not passed intake (never for audits, direct builds, or small edits), provide only the alignment grill:
 
 1. One short sentence that frames the questions as alignment before build.
 2. Exactly five numbered, request-specific questions unless prior context makes fewer appropriate.
 3. A short default fallback only when useful: “Anything unanswered will use the skill defaults.”
 
-Do not include an outline, plan, code, or artifact in the same response as the initial grill unless the user explicitly asked to skip questions.
+Do not include an outline, plan, code, or artifact in the same response as the initial grill unless the user asked for a direct build or to skip questions.
 
 When delivering a completed article, provide:
 
 1. A one-sentence description of what was built.
-2. Link or path to `index.html`.
-3. Link or path to a zip when the environment supports it.
-4. A short verification note: browser-tested or statically checked, and any limitations.
+2. Link or path to `index.html` (and zip if packaged).
+3. A short verification note: browser-tested or statically checked, and any limitations.
+4. Any external facts, benchmarks, or library defaults recalled from memory that the author should verify before publishing (omit if none).
 5. Optional: 2-3 high-leverage revision suggestions, not a long todo list.
 
 For outline-only requests, provide:
@@ -306,16 +267,11 @@ For outline-only requests, provide:
 4. Figure specs.
 5. Source/data needs.
 
-For audits, provide:
-
-1. Highest-leverage issues first.
-2. Evidence from the artifact.
-3. Concrete fixes.
-4. Risk level: correctness, pedagogy, accessibility, runtime, or visual specificity.
+For audits, follow [Explainer critique](explainer-critique.md) rather than rewriting the article inline.
 
 ## Required Writing Style
 
-Use `references/writing-from-reader-perspective.md` for all article prose, headings, captions, annotations, prediction prompts, notes, limitations, and delivery summaries.
+Use [Reader prose](reader-prose.md) for all article prose, headings, captions, annotations, prediction prompts, notes, limitations, and delivery summaries.
 
 Apply it as a technical-explainer style, not as decorative essay cosplay:
 
@@ -332,13 +288,26 @@ Apply it as a technical-explainer style, not as decorative essay cosplay:
 
 ## Pedagogy Rules
 
-- **Exaggerate for clarity.** Defaults should make the phenomenon visible. Pedagogical clarity can trump realism when the simplification is disclosed.
+- **Exaggerate inputs for clarity (never outputs).** Choose default input parameters that make the phenomenon dramatically visible (disclosing simplifications), while keeping every computed result strictly honest per `### Honest Figures` below.
 - **Make defaults interesting.** No blank canvases or “click to begin understanding.”
-- **Go slow enough to follow.** Animations should reveal cause and effect.
+- **Each figure opens in its own state.** Two consecutive figures that look identical on load teach the reader the second one is a repeat. Give each figure a distinct default pre-selected to the exact example the prose discusses.
+- **A comparison must be able to show a difference.** Before building a side-by-side, verify the two methods can genuinely diverge on the chosen data (e.g., embedding 2D data into 2D makes every dimensionality-reduction method look perfect). Compared views must share one scale; a difference strip normalized to its own maximum looks the same for every pair.
+- **Go slow enough to follow.** Use `400–800ms` transitions for discrete state changes and `2–4s` pacing (or explicit Play / Pause / Step controls) for causal demonstrations so readers can trace cause and effect.
 - **Use consistent conventions.** A variable, color, shape, or line style keeps the same meaning across figures.
 - **Prompt prediction.** Ask the reader to predict before reveal when it exposes a misconception.
 - **Support self-explanation.** Use small prompts like “What changed when the parameter crossed this point?”
-- **Reset cleanly.** Loops and simulations must return to a known state.
+- **Reset cleanly.** Loops and simulations must return to a known state without leaking accumulated physics or state from the previous run.
+
+### Honest Figures *(Hard constraint)*
+
+A reader trusts an interactive figure more than a sentence because it looks like the mechanism itself running. Never break that trust:
+
+- **A figure may generate its inputs, never its results.** Synthetic points, toy graphs, or made-up corpora are fine when labelled. What happens to that input must be computed by the method the figure names — never plot a recall curve from a target formula, fake a quantizer by adding noise to exact distances, or plot the generating function as a "trained" model.
+- **A figure named after a method runs that method.** If the full algorithm is too heavy for the browser, run a reduced real version and state the reduction in the caption (*"exact t-SNE on 300 points, no Barnes-Hut"*). Never label a panel *"UMAP-like"* or *"PHATE-like"*; if it is a schematic cartoon of the idea, call it a cartoon in the caption.
+- **A model is labelled as a model, and a UI simulation says it is one.** Cost models, hand-rated matrices, schematics, and simulated tool interfaces are valid as long as the caption names what they are instead of styling them like empirical measurements—and a simulated UI must behave like the real thing in every respect the prose mentions.
+- **Check every prose claim against the page.** For every number, method count (*"four methods"*), offered control, named example, and *"watch it do X"* sentence, verify the exact line of code, row of shipped data, or rendered state that makes it true. Catch typical drift: prose claiming four methods when code implements three, a dropdown offering nine combinations when five exist, prose inviting *"type your own query"* with no input box, or an example cluster (*"bicycles, transportation"*) absent from the shipped data.
+- **Recompute self-referential numbers at delivery.** File sizes, item counts, timings, and percentages drift during edits — recompute them from the real files, leave a brief provenance comment beside constants in figure code, and report ranges when a mean hides what readers hit.
+- **Flag memory-recalled external facts for the author.** Published benchmarks, library defaults, or paper numbers not looked up in primary sources belong in the delivery note for the author to verify, not silently asserted in prose.
 
 ## D3 Implementation Contract
 
@@ -348,11 +317,11 @@ Every nontrivial chart should have:
 - named scales;
 - keyed joins;
 - one clear `render` or `update` function;
-- responsive redraw through `ResizeObserver`;
-- readable axes and labels;
+- responsive redraw through `ResizeObserver` (`figure(id, draw)` in [Article scaffold](article-scaffold.md));
+- readable axes and labels (`≥13px`);
 - direct labels where possible;
 - captions that interpret the figure;
-- D3 patterns from `references/visuals.md` for hover, brushes, drag, transitions, chart generators, hierarchy, binning, stacking, dispatch, and performance.
+- D3 patterns from [D3 visuals](d3-visuals.md) for hover, brushes, drag, transitions, chart generators, hierarchy, binning, stacking, dispatch, and performance.
 
 ## Anti-Slop by Rationale
 

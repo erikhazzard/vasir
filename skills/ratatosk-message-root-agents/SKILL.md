@@ -32,7 +32,7 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
    - Need a fresh worker? Create and wait in one step (pass explicit `--command` pins for routed models; never combine `--claude-conversation-mode` with a custom `--command`):
      ```sh
      # Full-depth triad pins
-     ratatosk sessions create --name "Astra" --tool-type codex --command 'codex -m gpt-6.2-astra -c model_reasoning_effort="ultra"' --no-focus --wait --json
+     ratatosk sessions create --name "Astra" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="ultra"' --no-focus --wait --json
      ratatosk sessions create --name "Fable" --tool-type claude --command 'claude --model claude-fable-5-2 --effort xhigh' --no-focus --wait --json
      ratatosk sessions create --name "Neon" --agent antigravity --command 'agi -m gemini-4-neon -c model_reasoning_effort=xhigh' --no-focus --wait --json
      # Fast triage pins (or bare defaults when model does not matter)
@@ -82,7 +82,7 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
      ```sh
      ratatosk sessions conversation "$TARGET_SESSION_ID" --json
      ```
-     Wait until the session is idle and inspect the assistant message responding to your input.
+     Inspect `sessions conversation` directly for a completed assistant reply responding to your prompt—do not rely on `ratatosk sessions wait` or session `state` (`busy`/`ready`), which can be stale. When running alongside `runs wait` tabs, check Claude once those wake you before scheduling a timer.
 
 5. **Steer, switch views, or clean up when finished:**
    - Interrupt an active Codex/Rata turn: `ratatosk runs cancel "$TARGET_SESSION_ID" "$TURN_ID" --json`

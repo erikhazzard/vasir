@@ -1,6 +1,6 @@
 ---
 name: agent-run-review-council
-description: "Runs a cross-model review council, Tri-Model Gauntlet, specialist review panel, or fresh verifier—defaulting to fresh zero-context read-only Ratatosk tabs (Astra Ultra, Agy Neon xhigh, Fable 5.2 xhigh, and Opus 5.5 medium for code audits; Fable 5.2 xhigh, Sol 6.2 high, and Agy Neon xhigh for architecture/product audits). Use when asked to run a council, review council, tri-model gauntlet, fast triage audit, fresh-context auditors, verify fresh, or panel a PR or design; not for single-agent coding or messaging an already-open tab."
+description: "Runs a cross-model review council, Tri-Model Gauntlet, subtraction/anti-bloat pass, specialist review panel, or fresh verifier—defaulting to fresh zero-context read-only Ratatosk tabs (Code Audit: Astra Ultra, Agy Neon xhigh, Fable 5.2 xhigh, Opus 5.5 medium + parallel Astra 6.3 xhigh & Agy Neon xhigh Subtraction/Anti-Bloat pair; Architecture/Spec Audit: Fable 5.2 xhigh, Sol 6.2 high, Agy Neon xhigh + parallel Subtraction/Anti-Bloat pair). Use when asked to run a council, review council, tri-model gauntlet, subtraction/anti-bloat check, fast triage audit, fresh-context auditors, verify fresh, or panel a PR or design; not for single-agent coding or messaging an already-open tab."
 license: MIT
 metadata:
   gc-owner: "erik"
@@ -15,16 +15,20 @@ metadata:
 
 You are the orchestrator. Convene fresh, zero-context, **read-only** reviewers with zero visibility into your authoring chain of thought so they cannot rationalize builder assumptions.
 
-**Default behavior:** Unless the user asks for a lighter mode or Ratatosk is unavailable, **default to the Full-Depth Council**—for **code/diff audits**, run `gpt-6.2-astra` (`ultra`), `gemini-4-neon` (`xhigh`), `claude-fable-5-2` (`xhigh`), and `claude-opus-5-5` (`medium`) in parallel fresh Ratatosk tabs; for **architecture / product audits (not code)**, run `claude-fable-5-2` (`xhigh`), `gpt-6.2-sol` (`high`), and `gemini-4-neon` (`xhigh`). Never auto-launch multi-model councils unprompted on routine tasks—wait for the user to ask.
+**Default behavior:** Unless the user asks for a lighter mode or Ratatosk is unavailable, **default to the Full-Depth Council**:
+- **Code/diff audits:** 4 correctness seats (`gpt-6.3-astra` `ultra`, `gemini-4-neon` `xhigh`, `claude-fable-5-2` `xhigh`, `claude-opus-5-5` `medium`) **plus** a parallel **Subtraction / Anti-Bloat pair** (`gpt-6.3-astra` `xhigh` + `gemini-4-neon` `xhigh`; skip the pair only on Fast Triage or trivial single-file bugfixes).
+- **Architecture / product / spec audits:** `claude-fable-5-2` (`xhigh`), `gpt-6.2-sol` (`high`), and `gemini-4-neon` (`xhigh`) **plus** the parallel **Subtraction / Anti-Bloat pair** (`gpt-6.3-astra` `xhigh` + `gemini-4-neon` `xhigh`) whenever auditing an existing/iterated spec or architecture (or after Round 2 synthesis).
+Never auto-launch multi-model councils unprompted on routine tasks—wait for the user to ask (for automatic Subtraction / Anti-Bloat passes on Substantial work outside a full council, follow root `AGENTS.md`).
 
 ## Choose the Gear
 
 | Mode | When to pick it | Roster & Surface |
 | --- | --- | --- |
-| **Full-Depth Code Audit (DEFAULT for code)** | Plain `/agent-run-review-council`, *"council this"*, *"cross-model audit"*, *"gauntlet"* (read-only code/diffs) | Fresh Ratatosk tabs in parallel: `gpt-6.2-astra` (`ultra`) + `gemini-4-neon` (`xhigh`) + `claude-fable-5-2` (`xhigh`) + `claude-opus-5-5` (`medium`). Union & verify at `file:line`. |
-| **Architecture / Product Council (DEFAULT for non-code)** | Architecture, product, UX, or spec audits/tradeoffs (not code) | Fresh Ratatosk tabs in parallel: `claude-fable-5-2` (`xhigh`) + `gpt-6.2-sol` (`high`) + `gemini-4-neon` (`xhigh`). 2-round blind critique & ranking (add `astra ultra` explicitly only for tricky concurrency/authority protocols). |
+| **Full-Depth Code Audit (DEFAULT for code)** | Plain `/agent-run-review-council`, *"council this"*, *"cross-model audit"*, *"gauntlet"* (read-only code/diffs) | Fresh Ratatosk tabs in parallel: 4 correctness seats (`gpt-6.3-astra` `ultra` + `gemini-4-neon` `xhigh` + `claude-fable-5-2` `xhigh` + `claude-opus-5-5` `medium`) + **Subtraction / Anti-Bloat pair** (`gpt-6.3-astra` `xhigh` + `gemini-4-neon` `xhigh`). |
+| **Architecture / Product / Spec Council (DEFAULT for non-code)** | Architecture, product, UX, or spec audits/tradeoffs (not code) | Fresh Ratatosk tabs in parallel: `claude-fable-5-2` (`xhigh`) + `gpt-6.2-sol` (`high`) + `gemini-4-neon` (`xhigh`) + **Subtraction / Anti-Bloat pair** (`gpt-6.3-astra` `xhigh` + `gemini-4-neon` `xhigh`) on any drafted/iterated spec or post-Round-2 synthesis. |
+| **Subtraction / Anti-Bloat Pass** | *"cut bloat"*, *"accretion check"*, *"simplify pass"*, *"what can we delete"*, or root `AGENTS.md` automatic trigger | 2 fresh read-only Ratatosk tabs in parallel: `gpt-6.3-astra` (`xhigh`) + `gemini-4-neon` (`xhigh`). Bare-bones mental model + Ranked Cut List. |
 | **Fast Triage** (~6 min) | *"fast triage"*, *"quick council"*, *"quick audit"* | Fresh Ratatosk tabs in parallel: `gpt-6.2-sol` (`xhigh`) + `claude-opus-5-5` (`medium`). |
-| **Tri-Model Gauntlet Build Wave** | *"gauntlet"* with implementation authorized | Audit (full code roster) → build with `neon xhigh` / `fable 5.2 xhigh` → unified orchestrator build/test → fresh read-only `astra ultra` + `neon xhigh` verify loop → real runtime/browser proof → checkpoint. |
+| **Tri-Model Gauntlet Build Wave** | *"gauntlet"* with implementation authorized | Audit (full code roster incl. Subtraction / Anti-Bloat pair) → build with `gpt-6.3-astra` `ultra` / `neon xhigh` / `fable 5.2 xhigh` → unified orchestrator build/test → fresh read-only `astra ultra` + `neon xhigh` verify loop (`neon xhigh` corrects Astra quirks; watch for fix-on-fix accretion) → real runtime/browser proof → checkpoint. |
 | **Specialist Lens Panel** | *"panel this"*, *"specialist review"* (single-lens focus) | 2–4 fresh read-only subagents (or Ratatosk tabs if cross-model requested), each restricted to one narrow lens using installed `code-audit-*` skills. |
 | **Fresh Verifier (1 seat)** | *"verify fresh"*, *"fresh eyes"*, or fallback when Ratatosk is unavailable | 1 fresh read-only native subagent (`fork_turns="none"` in Codex, fresh Claude subagent, or `invoke_subagent` in Antigravity). |
 
@@ -35,12 +39,15 @@ Current-turn overrides always win (e.g., *"astra + neon only"* runs 2 seats hone
 Follow `ratatosk-message-root-agents` for semantic delivery, receipts, and reading replies (`runs wait` for Codex/Rata, `sessions conversation` for native Claude). Never combine `--claude-conversation-mode` with a custom `--command`.
 
 ```sh
-# Full-depth read-only code audit (DEFAULT for code): Astra + Fable + Neon + Opus medium
-ratatosk sessions create --name "council-astra" --tool-type codex --command 'codex -m gpt-6.2-astra -c model_reasoning_effort="ultra"' --no-focus --wait --json
+# Full-depth read-only code audit (DEFAULT for code): 4 correctness seats
+ratatosk sessions create --name "council-astra" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="ultra"' --no-focus --wait --json
 ratatosk sessions create --name "council-fable" --tool-type claude --command 'claude --model claude-fable-5-2 --effort xhigh' --no-focus --wait --json
 ratatosk sessions create --name "council-neon" --agent antigravity --command 'agi -m gemini-4-neon -c model_reasoning_effort=xhigh' --no-focus --wait --json
 ratatosk sessions create --name "council-opus" --tool-type claude --command 'claude --model claude-opus-5-5 --effort medium' --no-focus --wait --json
-# Architecture / product audit (not code): Fable + Sol high + Neon
+# Parallel Subtraction / Anti-Bloat pair (code audits + drafted spec/architecture audits + standalone cut pass)
+ratatosk sessions create --name "council-cut-astra" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="xhigh"' --no-focus --wait --json
+ratatosk sessions create --name "council-cut-neon" --agent antigravity --command 'agi -m gemini-4-neon -c model_reasoning_effort=xhigh' --no-focus --wait --json
+# Architecture / product audit (not code): Fable + Sol high + Neon (+ Subtraction pair above on drafted specs)
 ratatosk sessions create --name "council-sol" --tool-type codex --command 'codex -m gpt-6.2-sol -c model_reasoning_effort="high"' --no-focus --wait --json
 # Fast triage (~6 min): Sol xhigh + Opus medium
 ratatosk sessions create --name "triage-sol" --tool-type codex --command 'codex -m gpt-6.2-sol -c model_reasoning_effort="xhigh"' --no-focus --wait --json
@@ -53,26 +60,33 @@ ratatosk sessions create --name "triage-sol" --tool-type codex --command 'codex 
 
 ## Recipes
 
-### 1. Code / Diff Audit Council (Default for code, PRs, bugs, or Fast Triage)
-Send all seats the identical read-only brief requiring:
-- `file:line` evidence, explicit **FACT vs. INFERENCE** separation, severity (`Blocker / Major / Minor` or `P0 / P1 / P2` matching the repo), and **zero edits, git mutations, or build mutations**.
-- **Do not vote on factual bugs.** Union unique findings across seats—take each seat's verified defect, not its remedy. A Blocker/Major requires a reachable failure path verified against source or checks (discard unsubstantiated claims; demote speculative hardening to notes). Return one deduplicated action list of minimal direct fixes before editing (noting real dissent on judgment calls).
+### 0. Shared Brief: Subtraction / Anti-Bloat Pair (`council-cut-astra` + `council-cut-neon`)
+Runs automatically in parallel (`gpt-6.3-astra` `xhigh` + `gemini-4-neon` `xhigh`, read-only) on every Full-Depth Code Audit, every drafted/iterated Architecture or Spec Council, and standalone Subtraction passes (skip only on Fast Triage or trivial single-file bugfixes). Tell both seats to use `code-audit-codebase` (for code) or `plan-manage-work-spec` (`question-spec`, for specs) when installed; if absent, apply these 4 moves directly:
+1. **State the 5–7 line bare-bones mental model** for the locked user goals—everything outside it has to earn its existence.
+2. **Check what the existing repos already provide** (with `file:line`) before accepting any proposed rewrite, new runtime, recovery subsystem, or compatibility layer.
+3. **Hunt defensive audit bloat & code accretion in strict order:** (a) **Question every requirement & constraint**—tie each rule, layer, guard, flag, cache, lease, or proof rig to a concrete user outcome, external contract, or real invariant (make dumb requirements less dumb); (b) **Delete parts, layers, or processes before improving them**—trace retries, reconcilers, wrappers, duplicate lifecycles, broad draft/compat surfaces, and proof-for-unneeded-machinery back to the creating decision and cut whatever can disappear; (c) **Simplify & optimize only what survives**—never polish something that shouldn't exist.
+4. **Return a Ranked Cut List** ordered by complexity/effort removed: target (`file:line`), what disappears, simpler existing replacement, deliberate trade-off, and minimal invariants that must survive (plus any real spec/code defects found along the way). **No deletion quota—a clean pass is valid; never invent deletions that break real invariants.**
 
-### 2. Architecture / Product Council (Default for non-code design, product, UX, or tradeoffs)
-Use `claude-fable-5-2` (`xhigh`) + `gpt-6.2-sol` (`high`) + `gemini-4-neon` (`xhigh`):
-- **Round 1:** Send the identical problem + constraints brief to all seats in parallel; ask each for concrete design, key tradeoffs, failure modes, and what it would explicitly leave out.
+### 1. Code / Diff Audit Council (Default for code, PRs, bugs, or Fast Triage)
+- **Correctness seats (`council-astra`, `council-fable`, `council-neon`, `council-opus` — or Fast Triage pair):** Send the identical read-only brief requiring `file:line` evidence, explicit **FACT vs. INFERENCE** separation, severity (`Blocker / Major / Minor` or `P0 / P1 / P2` matching the repo), and **zero edits, git mutations, or build mutations**.
+- **Parallel Subtraction / Anti-Bloat pair (`council-cut-astra` + `council-cut-neon`):** Runs simultaneously with Brief #0 above (skipped on Fast Triage or trivial single-file bugfixes).
+- **Synthesis:** **Do not vote on factual bugs.** Union unique findings across seats—take each seat's verified defect, not its remedy. **Evaluate the Subtraction / Anti-Bloat pair's Ranked Cut Lists *before* applying bug-fix remedies** (cuts both `council-cut-astra` and `council-cut-neon` independently converge on are highest-confidence): when collapsing or deleting an unnecessary layer fixes a correctness bug and removes its surrounding machinery without violating any verified Blocker/Major invariant from the correctness seats, prefer the deletion over patching inside doomed code. A Blocker/Major requires a reachable failure path verified against source or checks (discard unsubstantiated claims; demote speculative hardening to notes). Return one deduplicated action list of minimal direct fixes before editing (noting real dissent on judgment calls).
+
+### 2. Architecture / Product / Spec Council (Default for non-code design, specs, product, UX, or tradeoffs)
+Use `claude-fable-5-2` (`xhigh`) + `gpt-6.2-sol` (`high`) + `gemini-4-neon` (`xhigh`), plus the parallel **Subtraction / Anti-Bloat pair** (`council-cut-astra` + `council-cut-neon`, Brief #0) on any drafted/iterated spec or architecture (or against the synthesized spec after Round 2):
+- **Round 1:** Send the identical problem + constraints brief to all design seats in parallel; ask each for concrete design, key tradeoffs, failure modes, and what it would explicitly leave out. When auditing an existing/iterated spec or architecture, launch the Subtraction / Anti-Bloat pair in parallel in Round 1.
 - **Round 2 (Blind):** Strip any model/lab identifiers, randomly label complete proposals `Proposal A`, `Proposal B`, `Proposal C` (never truncate), and send them to fresh judges (or peer-only cross-critique if conserving tabs) to: (1) critique each proposal's biggest blind spot and operational risk, (2) rank 1 → 3 with concrete reasoning, and (3) synthesize one combined spec.
-- **Close-out:** Unblind the rankings, surface material dissent honestly, and deliver one concrete recommendation (keeping open product/taste forks with the user).
+- **Close-out:** Unblind the rankings, apply verified cuts from the Subtraction / Anti-Bloat pair **before** adopting additive hardening (never patch audit comments additively when cutting or narrowing the capability removes the failure class), surface material dissent honestly, and deliver one concrete recommendation (keeping open product/taste forks with the user).
 
 ### 3. Tri-Model Gauntlet Build Wave (When Implementation Is Authorized)
 1. **Audit first** (Fast Triage or Full-Depth Audit above) to lock the exact issues and plan before writing code.
-2. **Build with `gemini-4-neon` (`xhigh`) or `claude-fable-5-2` (`xhigh`):** Assign **one fresh master builder per tightly coupled pipeline**—for example, `gemini-4-neon` (`xhigh`) for rendering/runtime/systems/state and `claude-fable-5-2` (`xhigh`) for UI/feel/audio/features.
-   - **Keep `gpt-6.2-astra` (`ultra`) as read-only auditor/verifier, not builder** (unless explicitly requested): Astra is strongest at catching subtle defects, authority/state bugs, and edge cases, but tends to over-engineer implementations when authoring code.
+2. **Build with pipeline-matched master builders (`gpt-6.3-astra` `ultra`, `gemini-4-neon` `xhigh`, or `claude-fable-5-2` `xhigh`):** Assign **one fresh master builder per tightly coupled pipeline**—for example, `gpt-6.3-astra` (`ultra`) for high-performance code, simulations/rendering/runtime/systems, games, and video/media pipelines; `gemini-4-neon` (`xhigh`) for visual/interactive polish, games, rendering/runtime, and cleanup/corrections; `claude-fable-5-2` (`xhigh`) for UI/feel/audio/features.
+   - **Pair `gpt-6.3-astra` (`ultra`) builds with a fresh `gemini-4-neon` (`xhigh`) review/correction pass:** Astra 6.3 `ultra` is strong at building high-performance code, games, and video/media pipelines, but occasionally makes off-target, awkward, or over-engineered choices—always run `gemini-4-neon` (`xhigh`) over its output (alongside real rendered/runtime inspection) so Neon catches and corrects Astra's blind spots before shipping.
    - Parallelize fresh builders **only** across genuinely decoupled subsystems with explicit contracts and disjoint file ownership.
-   - Forbid parallel shared/workspace builds (e.g., `sdk:build`) and forbid worker git mutations. Kill each builder tab on completion.
+   - Forbid parallel shared/workspace builds (e.g., `sdk:build`), integration suites that depend on them, and worker git mutations. Kill each builder tab on completion.
 3. **Unified orchestrator pass:** Run one unified build and test pass at the orchestrator.
-4. **Fresh verification loop:** Repeat fresh, zero-context, read-only **`gpt-6.2-astra` (`ultra`) + `gemini-4-neon` (`xhigh`)** verification → surgical fix (authored by `gemini-4-neon` `xhigh` or `claude-fable-5-2` `xhigh`) until **0 orchestrator-verified Blockers or Majors** remain; a verified defect in fix-added code means shrink or correct that fix directly, never layer another guardrail on top. If blockers persist after 2 full cycles without clear convergence, stop and escalate exact tradeoffs to the user.
-5. **Close the green wave:** Verify with real runtime/browser proof (inspecting rendered frames, latency, or real terminal behavior—never unit tests alone), then finish with a clean `commit → pull --no-rebase → push` checkpoint (honoring repo branch/push approvals).
+4. **Fresh verification loop:** Repeat fresh, zero-context, read-only **`gpt-6.3-astra` (`ultra`) + `gemini-4-neon` (`xhigh`)** verification → surgical fix until **0 orchestrator-verified Blockers or Majors** remain. Prefer `gemini-4-neon` (`xhigh`) for surgical corrections whenever `gpt-6.3-astra` (`ultra`) authored an awkward, broken, or over-engineered move (or `claude-fable-5-2` `xhigh` / `gpt-6.3-astra` `ultra` when their domain fits better—never let a builder double down on its own blind spot). A verified defect in fix-added code means shrink or correct that fix directly, never layer another guardrail on top. If blockers persist after 2 full cycles without clear convergence, stop and escalate exact tradeoffs to the user.
+5. **Close the green wave:** Verify with real runtime/browser proof (inspecting rendered frames, latency, or real terminal behavior—never unit tests alone), then finish with a clean `commit → pull --no-rebase → push` checkpoint (honoring repo branch/push approvals); if the pull merges concurrent commits, re-check deleted/renamed references and intersecting upstream tests before pushing.
 
 ### 4. Specialist Lens Panel & Single Fresh Verifier (When Explicitly Named)
 - **Specialist Panel (2–4 seats):** Pick only the narrow lenses warranted by the diff (usually 2–3), assigning each fresh read-only reviewer one lens mapped to installed skills when present: **Correctness & Edge Cases** (`code-audit-codebase` / `code-audit-pr`), **Simplicity & Dead Code** (`code-audit-codebase`), **Security & Reliability** (`code-audit-security`), **Test Quality / API & UX / Perf** (`code-audit-tests`, `code-design-developer-experience`, `node-audit-backend-performance`, `threejs-improve-performance`). Deduplicate and verify before editing; max 2 fix-and-verify cycles.
