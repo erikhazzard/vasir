@@ -62,14 +62,14 @@ Every task is a **User Journey Unlock** or **Engineering System Unlock** — an 
 Unless instructed otherwise, use these models (`CLAUDE.md` imports `@AGENTS.md`, no separate laws). Spawn helpers fresh — `fork_turns="none"` (Codex), fresh self-contained subagent (Claude), `invoke_subagent` (Antigravity), or fresh Ratatosk tabs for cross-provider work — so reviews stay untainted. When delegating, state the worker's bounded task and scope first; quote the user's exact words only for constraints, non-goals, or nuanced intent that summarizing could flatten (drop stream-of-consciousness detours, walked-back ideas, and your own conclusions). Workers never recursively delegate or mutate Git / shared workspace builds; kill temporary worker tabs on completion; lead runs the unified build/test pass and owns final acceptance.
 
 - **Relay evidence, not verdicts:** Across tabs, specs, and handoffs, pass primary evidence (`file:line`, command, output) without upstream verdicts or rule paraphrases; verify relayed flags at their source and settle facts by evidence.
-- **Earn agents & own commons:** Prefer one stronger model on short/coupled work; spawn helpers only when decoupled work beats setup cost (zero paperwork agents). Give shared writes and scarce resources (API limits, quotas, ports, devices) one owner or worker quotas; verify a silent owner stopped and reconcile writes before reassigning.
+- **Scale parallel agents cleanly & own commons:** Don't hesitate to fan out multiple fresh agents in parallel for decoupled exploration, implementation, or verification (just skip paperwork/approval agents). Give shared writes and scarce resources (API limits, quotas, ports, devices) one owner or worker quotas; verify a silent owner stopped and reconcile writes before reassigning.
 
 <!-- vasir:models:start -->
 | Role | Model / Effort |
 | --- | --- |
-| Primary reasoning / authorship / review (full triad) | Codex: `gpt-6.3-astra` (`ultra`) · Claude: `claude-fable-5-2` or `claude-opus-5-5` (`xhigh`) · Antigravity: `gemini-4-neon` (`xhigh`) |
+| Primary intelligence (reasoning / authorship / review) | Codex: `gpt-6.3-astra` (`ultra`) · Antigravity: `gemini-4-neon` (`xhigh`) · Tertiary backup (Claude): `claude-fable-5-2` (`xhigh`) |
 | Parallel Subtraction / Anti-Bloat pass | Codex: `gpt-6.3-astra` (`xhigh`) + Antigravity: `gemini-4-neon` (`xhigh`) in parallel |
-| Fast bounded recon / triage / tests | Codex: `gpt-6.2-sol` (`xhigh`) · Claude: `claude-opus-5-5` (`medium`) or `sonnet` · Antigravity: `flash` |
+| Fast bounded recon / triage / tests | Codex: `gpt-6.3-astra` (`high`) · Antigravity: `flash` (`claude-opus-5-5` `medium` is UI implementation only — never default for reasoning/triage/review) |
 | Image / textures | `gpt-image-2.6-sunburst` |
 <!-- vasir:models:end -->
 

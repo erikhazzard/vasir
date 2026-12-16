@@ -31,13 +31,12 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
 1. **Spawn or discover the target tab:**
    - Need a fresh worker? Create and wait in one step (pass explicit `--command` pins for routed models; never combine `--claude-conversation-mode` with a custom `--command`):
      ```sh
-     # Full-depth triad pins
+     # Primary intelligence pins (Astra 6.3 Ultra + Neon xhigh; Fable 5.2 xhigh as occasional tertiary backup)
      ratatosk sessions create --name "Astra" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="ultra"' --no-focus --wait --json
-     ratatosk sessions create --name "Fable" --tool-type claude --command 'claude --model claude-fable-5-2 --effort xhigh' --no-focus --wait --json
      ratatosk sessions create --name "Neon" --agent antigravity --command 'agi -m gemini-4-neon -c model_reasoning_effort=xhigh' --no-focus --wait --json
-     # Fast triage pins (or bare defaults when model does not matter)
-     ratatosk sessions create --name "Sol" --tool-type codex --command 'codex -m gpt-6.2-sol -c model_reasoning_effort="xhigh"' --no-focus --wait --json
-     ratatosk sessions create --name "Opus" --tool-type claude --command 'claude --model claude-opus-5-5 --effort medium' --no-focus --wait --json
+     ratatosk sessions create --name "Fable" --tool-type claude --command 'claude --model claude-fable-5-2 --effort xhigh' --no-focus --wait --json
+     # Fast bounded recon / triage (do not use claude-opus-5-5 medium for reasoning/triage — UI implementation only)
+     ratatosk sessions create --name "Astra-Fast" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="high"' --no-focus --wait --json
      ```
    - Targeting an existing tab? Discover exact `sessionId` via:
      ```sh
