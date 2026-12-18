@@ -39,7 +39,7 @@ Left to its defaults, a model converges on statistical-mean UI slop, RLHF flambo
 
 **Images and art**
 
-- Never draw art in SVG. Use `gpt-image-2.6-sunburst` for any image the work needs: illustrations, characters, scenes, textures. SVG is for icons and simple marks. Look for an OpenAI key in the environment before deciding you cannot. If you truly cannot, say so, and make the screen whole without the art: never ship an empty box with a label in it.
+- Never draw pictorial art in SVG, HTML/CSS, or Canvas — never "fall back" to hand-coding vector or CSS/Canvas illustrations, characters, portraits, items, badges, emblems, props, scenes, sprites, hero art, or textures. **Always** default to image generation using `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` (built-in `image_gen` moving the saved file from `$CODEX_HOME/generated_images/` into the workspace, repo image CLI, or `OPENAI_API_KEY` — all pre-authorized). SVG is strictly for tiny monochrome UI icons (`≤24px` and `≤8` primitives, or an existing icon library like Lucide/Phosphor), exact brand wordmarks, and data charts/axes; never lawyer an illustrated badge, mascot, or prop as an "icon." If image generation truly fails, report the error plainly and make the screen whole without fake SVG/CSS/Canvas art or empty placeholder boxes.
 
 **Color and aesthetic direction**
 
@@ -76,6 +76,7 @@ Left to its defaults, a model converges on statistical-mean UI slop, RLHF flambo
 - Never write performative startup/marketing slop: ban hype verbs (*Elevate, Supercharge, Unleash, Streamline, Empower, Unlock, Transform*), empty contrasts (*"It's not just a dashboard — it's your command center"*), multi-slogan login walls (`"YOUR LANGUAGE SPACE — Thoughtful practice. Your pace. Your progress."`), and hollow greetings (`"Welcome back, Alex! Ready to unleash today's potential?"`). Use literal, plain-spoken functional nouns and verbs (`"Assign bugs, track progress, and ship updates"`, `"Open Tasks"`).
 - Never label a button `"Submit"`, `"OK"` or `"Confirm"`, never pair a button with a helper sentence that merely repeats it (`[Add a reference]` *"Add a reference to something whose value you know..."* → `[Add a known value]` with no sentence), and never label a disabled button with an instruction (`[Select items to import]` → label the action `[Import selected]` and let visible state explain why it is disabled).
 - Never ship only the default state. Hover, pressed, focus-visible, disabled, loading, empty and error are each designed, and no two look alike.
+- Never render raw native HTML `<select>` pickers when the project has a UI SDK / design-system Select component (e.g., Radix `Select`, `gcUi.select`). OS-native menus break tokens, typography, touch consistency, and embedded/XR surfaces; always use the UI SDK Select instead.
 
 Where the project's own design system does one of these on purpose, the project wins: name the rule it overrides and carry on. The procedures below hold the full tables these numbers come from.
 

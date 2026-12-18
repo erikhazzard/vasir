@@ -59,7 +59,7 @@ No article may depend on:
 - Browser extensions.
 - Build tools.
 
-Use deliberate system font stacks or bundle licensed local `.woff2` font files under `./assets/`. When the concept genuinely benefits from subtle surface textures, bespoke editorial spot art, or character/object sprites (and `OPENAI_API_KEY` is available at build time), generate local images with `gpt-image-2.6-sunburst` into `./assets/` and load them via relative paths — while keeping all diagrams, axes, hitboxes, waveforms, and data marks sharp in D3/SVG/Canvas. If D3, KaTeX, TopoJSON, d3-sankey, or another library is necessary, inline it or load it from a local bundled file. Do not replace a D3-worthy figure with weaker code only to avoid vendoring D3; bundle D3 instead.
+Use deliberate system font stacks or bundle licensed local `.woff2` font files under `./assets/`. Whenever the piece needs pictorial visuals — subtle surface textures, bespoke editorial spot art, emblems, or character/object sprites — **always** default to real image generation with `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` saved into `./assets/` and loaded via relative paths (never fall back to hand-coded SVG, HTML/CSS, or Canvas art), while keeping all data diagrams, axes, hitboxes, waveforms, and data marks sharp in D3/SVG/Canvas. If D3, KaTeX, TopoJSON, d3-sankey, or another library is necessary, inline it or load it from a local bundled file. Do not replace a D3-worthy figure with weaker code only to avoid vendoring D3; bundle D3 instead.
 
 Self-contained means the reader can download the file or folder, disconnect from the internet, and read the entire article with every asset intact.
 

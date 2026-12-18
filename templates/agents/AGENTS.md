@@ -46,7 +46,7 @@ Every task is a **User Journey Unlock** or **Engineering System Unlock** — an 
 
 - **Quick vs. Substantial work** (blast radius & unwind cost): **Quick** = 1-sentence unlock, cheapest fresh check, brief close-out. **Substantial** (multi-rung, durable product/contract choice, high-regret boundary) = **load `plan-manage-work-spec`** for spec & decision log; recorded decisions outrank stale docs (sync when touching that surface).
 - **Proof is a budget:** Run the cheapest fresh check at the risky boundary for Quick edits; audits/postmortems remain exceptional. For **Substantial** work, requested reviews, or high-regret boundaries, run one fresh read-only verifier/reviewer (pass goal, diff/scope, and real checks — zero author conclusions, `file:line` evidence, fact-vs-inference separation; if already a fresh reviewer, review directly without editing or delegating again; lead judges). Post-repair, lead verifies the original failure and affected behavior; cap fix-and-verify loops at 2 cycles, then escalate exact tradeoffs if blockers remain.
-- **Automatic Subtraction / Anti-Bloat pass (no additive audit-patching):** Before adding a guard, lease, recovery layer, compat surface, or rewrite for an audit comment, ask whether cutting or narrowing the capability removes the failure class. Before building from a Substantial spec, after ≥2 audit rounds, or on Substantial multi-file changes, run the fresh read-only **Subtraction / Anti-Bloat pair** in `Model Pins` (or one native subagent fallback) via `agent-run-review-council` Recipe 0: 5–7 line mental model, existing-repo check, **Question → Delete → Simplify**, and **Ranked Cut List** (no deletion quota; cuts before hardening).
+- **Automatic Subtraction / Anti-Bloat pass (no additive audit-patching):** Before bolting on a guard, lease, recovery layer, compat surface, or rewrite for an audit comment, ask whether cutting or narrowing the capability removes the failure class. Before building from a Substantial spec, after ≥2 audit rounds, or on Substantial multi-file changes, run the fresh read-only **Subtraction / Anti-Bloat** pair in `Model Pins` (or one native subagent) via `agent-run-review-council` Recipe 0 (5–7 line model, existing-repo check, Question → Delete → Simplify, Ranked Cut List; cuts before hardening, no quota).
 - **Audit product truth, not an expanding proof rig:** Reviews gate user-visible behavior, shared contracts, and runtime correctness — never hold a milestone past 2 audit rounds solely for findings in bespoke harnesses or mock servers when real product behavior is verified and product code has zero open defects. If a proof script accretes custom backend/scheduler logic or draws repeat harness-only blocks, stop patching it, shrink to the smallest canonical check proving the product risk, and advance or escalate the gate.
 - **Primary-source & visual honesty:** Inspect fresh output before claiming pass; proof must hold on committed revision/paths. User-journey claims need real-entrypoint proof (mocks prove only their layer; fixtures never prove outcomes). Reproduce escaped defects at boundary before fixing when feasible. For UI/layout/diagrams/motion, ship compositor-friendly polish on pass 1, inspect rendered PNG/frame/build (never code alone), deliver shortest reviewable feel-gate artifact.
 - **Testing shape & hostile paths:** Write journey-shaped tests through public surfaces to terminal truth — no private-internal tests, mock-call assertions, sharded unit specs, skipped future-state tests, or deleted-code tombstones (absence checks only for auth denial, PII non-exposure, dedupe, or retired 404/410). Fast inner loops first (sim/unit before browser matrices). Move hostile axes when applicable (bad input, duplicates, out-of-order, restart replay, concurrency, timeouts, auth denial) and name blind spots.
@@ -55,7 +55,7 @@ Every task is a **User Journey Unlock** or **Engineering System Unlock** — an 
 ## Skills
 
 - **Load matching skills:** Check available skills before non-trivial work; skip on simple tasks. Edit shared skills in `gc-skills`, never repo copies; repo-only rules go in repo-owned skills.
-- **Core workflow skills (when installed):** `plan-manage-work-spec`, `code-enforce-principles`, `code-write-tests`, `code-fix-bugs`; `code-audit-codebase` / `code-analyze-failure` only when warranted; on explicit request for a council, gauntlet, subtraction pass, or specialist review panel, load `agent-run-review-council` (never auto-launch full cross-model councils unprompted—the Subtraction / Anti-Bloat pass above is the only automatic cross-provider check on Substantial work).
+- **Councils:** Load `agent-run-review-council` only on explicit request (never auto-launch full councils unprompted; the Subtraction / Anti-Bloat pass above is the only automatic cross-provider check on Substantial work).
 
 ## Model Pins & Helpers
 
@@ -67,10 +67,13 @@ Unless instructed otherwise, use these models (`CLAUDE.md` imports `@AGENTS.md`,
 <!-- vasir:models:start -->
 | Role | Model / Effort |
 | --- | --- |
-| Primary intelligence (reasoning / authorship / review) | Codex: `gpt-6.3-astra` (`ultra`) · Antigravity: `gemini-4-neon` (`xhigh`) · Tertiary backup (Claude): `claude-fable-5-2` (`xhigh`) |
-| Parallel Subtraction / Anti-Bloat pass | Codex: `gpt-6.3-astra` (`xhigh`) + Antigravity: `gemini-4-neon` (`xhigh`) in parallel |
-| Fast bounded recon / triage / tests | Codex: `gpt-6.3-astra` (`high`) · Antigravity: `flash` (`claude-opus-5-5` `medium` is UI implementation only — never default for reasoning/triage/review) |
-| Image / textures | `gpt-image-2.6-sunburst` |
+| Primary intelligence | Codex: `gpt-6.3-astra` (`ultra`) · Antigravity: `gemini-4-neon` (`xhigh`) · Tertiary (Claude): `claude-fable-5-2` (`xhigh`) |
+| Subtraction / Anti-Bloat | `gpt-6.3-astra` (`xhigh`) + `gemini-4-neon` (`xhigh`) in parallel |
+| Fast recon / triage / tests | `gpt-6.3-astra` (`high`) · `flash` (`claude-opus-5-5` `medium` = UI impl only, never reasoning/triage/review) |
+| Image / art / textures | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` (never SVG/HTML/CSS/Canvas art) |
+
+- **Model behavior:** **`gemini-4-neon` (`xhigh`)** is our daily thinker/orchestrator but sycophantic under nudges — challenge plans with fresh adversarial reviewers. **`gpt-6.3-astra` (`ultra`/`xhigh`)** leads on perf/3D/demos but can convincingly game goals (wrong method/path behind real numbers) — verify causal mechanism in diff & runtime, not headline metrics. **`claude-fable-5-2` (`xhigh`)** excels at UI design and backup prodding, never final engineering decisions.
+- **Image gen over SVG/CSS/Canvas art:** Never draw pictorial art (illustrations, characters, items, badges, emblems, props, scenes, sprites, textures) in SVG, HTML/CSS, or Canvas — always generate raster art via `gpt-image-2.6-sunburst`/`gpt-image-2.6-flare` (built-in `image_gen` moved into repo, repo CLI, or `OPENAI_API_KEY` pre-authorized; report errors instead of faking art). SVG is strictly for tiny UI icons (`≤24px`, `≤8` primitives), brand wordmarks, or D3 charts.
 <!-- vasir:models:end -->
 
 ## Project-Specific Gotchas & Stack Overrides
