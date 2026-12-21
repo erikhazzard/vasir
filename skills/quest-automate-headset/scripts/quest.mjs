@@ -46,6 +46,9 @@ const SAFE_VIEW_URL_PATTERN = /^https:\/\/[A-Za-z0-9.\-:\[\]]+\/[A-Za-z0-9._~/-]
 const SAFE_PREP_FOCUS_KINDS = new Set(['browser', 'vrshell', 'guardian']);
 const SAFE_VR_FOCUS_KINDS = new Set(['browser', 'immersive-vr', 'vrshell', 'guardian']);
 const KEEP_AWAKE_LABEL = 'com.gc.quest-keep-awake';
+const LEGACY_MACOS_KEEP_AWAKE_LABELS = Object.freeze(['com.idavoll.quest-dev-awake']);
+export const KEEP_AWAKE_WINDOWS_TASK_NAME = 'GC\\QuestKeepAwake';
+const KEEP_AWAKE_DEFAULT_INTERVAL_SEC = 60;
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 
 const MODEL_ALIASES = Object.freeze({
@@ -519,8 +522,42 @@ async function resolveAbsoluteExecutable(executable) {
   return executable;
 }
 
+export function resolveWindowsQuestToolCandidates(toolName, env = process.env) {
+  const exe = toolName.endsWith('.exe') ? toolName : `${toolName}.exe`;
+  const localAppData = env?.LOCALAPPDATA || '';
+  const programFiles = env?.ProgramFiles || env?.PROGRAMFILES || '';
+  const programFilesX86 = env?.['ProgramFiles(x86)'] || '';
+  const androidHome = env?.ANDROID_HOME || env?.ANDROID_SDK_ROOT || '';
+  const raw = [];
+  const add = (...parts) => { if (parts[0]) raw.push(path.win32.join(...parts)); };
+  if (localAppData) {
+    add(localAppData, 'Programs', 'Meta Quest Developer Hub', 'resources', 'bin', exe);
+    add(localAppData, 'Programs', 'Meta VR Developer Hub', 'resources', 'bin', exe);
+  }
+  if (programFiles) {
+    add(programFiles, 'Meta Quest Developer Hub', 'resources', 'bin', exe);
+    add(programFiles, 'Meta VR Developer Hub', 'resources', 'bin', exe);
+  }
+  if (programFilesX86) {
+    add(programFilesX86, 'Meta Quest Developer Hub', 'resources', 'bin', exe);
+    add(programFilesX86, 'Meta VR Developer Hub', 'resources', 'bin', exe);
+  }
+  if (toolName === 'adb') {
+    if (androidHome) add(androidHome, 'platform-tools', exe);
+    if (localAppData) add(localAppData, 'Android', 'Sdk', 'platform-tools', exe);
+  }
+  raw.push(toolName);
+  return [...new Set(raw)];
+}
+
 export async function resolveQuestTools({ adbPath = null, metavrPath = null } = {}) {
-  const adbCandidates = adbPath ? [adbPath] : process.platform === 'darwin' ? [MACOS_META_HUB_ADB, 'adb'] : ['adb'];
+  const adbCandidates = adbPath
+    ? [adbPath]
+    : process.platform === 'darwin'
+      ? [MACOS_META_HUB_ADB, 'adb']
+      : process.platform === 'win32'
+        ? resolveWindowsQuestToolCandidates('adb')
+        : ['adb'];
   let adbExecutable = null;
   let adbVersionOutput = null;
   for (const file of adbCandidates) {
@@ -532,13 +569,19 @@ export async function resolveQuestTools({ adbPath = null, metavrPath = null } = 
       if (err.code !== 'ENOENT') throw err;
     }
   }
-  assert(adbExecutable, 'ADB not found. Install Meta VR Developer Hub or Android platform-tools, or pass --adb-path.');
+  assert(adbExecutable, 'ADB not found. Install Meta Quest/VR Developer Hub or Android platform-tools, or pass --adb-path.');
 
   const adbDir = path.isAbsolute(adbExecutable) ? path.dirname(adbExecutable) : null;
   const metavrEnv = adbDir
     ? { ...process.env, PATH: `${adbDir}${path.delimiter}${process.env.PATH ?? ''}` }
     : { ...process.env };
-  const metavrCandidates = metavrPath ? [metavrPath] : process.platform === 'darwin' ? [MACOS_META_HUB_METAVR, 'metavr'] : ['metavr'];
+  const metavrCandidates = metavrPath
+    ? [metavrPath]
+    : process.platform === 'darwin'
+      ? [MACOS_META_HUB_METAVR, 'metavr']
+      : process.platform === 'win32'
+        ? resolveWindowsQuestToolCandidates('metavr')
+        : ['metavr'];
   let metavrExecutable = null;
   let metavrVersion = null;
   for (const file of metavrCandidates) {
@@ -1442,8 +1485,23 @@ async function cmdPrep(flags, signal = null) {
     const wifi = await device.metavrJson(['device', 'wifi', 'enable'], { timeout: 20_000 });
     actions.push(`enabled wireless ADB (${wifi?.ip ?? 'connected'})`);
   }
+  let keepAwake = null;
+  if (flags['skip-keep-awake'] !== true && (process.platform === 'darwin' || process.platform === 'win32')) {
+    try {
+      const st = await cmdKeepAwake('status', flags);
+      if (st.installed && st.loaded) {
+        keepAwake = st;
+        actions.push(`verified background keep-awake active (${st.platform})`);
+      } else {
+        keepAwake = await cmdKeepAwake('install', { ...flags, interval: flags.interval ?? KEEP_AWAKE_DEFAULT_INTERVAL_SEC });
+        actions.push(`installed automatic background keep-awake (${keepAwake.platform}, ${keepAwake.intervalSeconds}s)`);
+      }
+    } catch (err) {
+      warnings.push(`Could not ensure background keep-awake: ${String(err?.message ?? err)}`);
+    }
+  }
   const finalStatus = await cmdStatus({ ...flags, device: device.serial }, signal);
-  return { status: finalStatus.readiness?.hardwareReady ? 'ready' : 'partial', deviceSerial: device.serial, deviceModel: device.model, actions, warnings, browserFlag: flagResult, certResult, readiness: finalStatus.readiness };
+  return { status: finalStatus.readiness?.hardwareReady ? 'ready' : 'partial', deviceSerial: device.serial, deviceModel: device.model, actions, warnings, browserFlag: flagResult, certResult, keepAwake, readiness: finalStatus.readiness };
 }
 
 async function cmdRestore(flags, signal = null) {
@@ -1860,83 +1918,320 @@ async function cmdPerf(flags, signal = null) {
   return result;
 }
 
-/**
- * Installs/checks/runs/removes a macOS LaunchAgent that keeps ALL attached authorized
- * Quest headsets awake using pure Node (no Python/Xcode CLT dependency, ADB server
- * version-safe, per-device error isolation, dynamic prox_close duration).
- */
-async function cmdKeepAwake(action, flags) {
-  const sub = action || 'status';
-  if (sub === 'tick') {
-    const interval = flags.interval === undefined ? 300 : parseBoundedNumber(flags.interval, 'interval', { min: 30, max: 3600, integer: true });
-    const durationMs = Math.max(600_000, (interval + 120) * 1000);
-    const inv = await listDevices({ adbPath: flags['adb-path'] });
-    const results = [];
-    for (const q of inv.quests.filter(d => d.state === 'device')) {
-      try {
-        await execute(
-          inv.tools.adbExecutable,
-          [...inv.serverArgs, '-s', q.id, 'shell', 'am', 'broadcast', '--user', '0', '-a', 'com.oculus.vrpowermanager.prox_close', '--ei', 'duration', String(durationMs)],
-          { ...DEFAULT_EXEC_OPTIONS, timeout: 15_000 },
-        );
-        results.push({ serial: q.id, model: q.model, ok: true });
-      } catch (err) {
-        results.push({ serial: q.id, model: q.model, ok: false, error: String(err?.message ?? err) });
-      }
-    }
-    return { status: 'ok', durationMs, refreshed: results };
-  }
+function xmlEscape(value) {
+  return String(value).replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;').replace(/"/gu, '&quot;');
+}
 
-  assert(process.platform === 'darwin', 'keep-awake LaunchAgent management is macOS-only (use `keep-awake tick` from cron/Task Scheduler on Linux/Windows).');
-  const plistPath = path.join(os.homedir(), 'Library', 'LaunchAgents', `${KEEP_AWAKE_LABEL}.plist`);
-  if (sub === 'status') {
-    const exists = await fs.access(plistPath).then(() => true, () => false);
-    const loaded = await execute('launchctl', ['list', KEEP_AWAKE_LABEL], DEFAULT_EXEC_OPTIONS).then(() => true, () => false);
-    return { status: 'ok', label: KEEP_AWAKE_LABEL, plistPath, installed: exists, loaded };
-  }
-  if (sub === 'remove') {
-    await execute('launchctl', ['unload', plistPath], DEFAULT_EXEC_OPTIONS).catch(() => {});
-    await fs.rm(plistPath, { force: true });
-    return { status: 'removed', label: KEEP_AWAKE_LABEL, plistPath };
-  }
-  if (sub === 'install') {
-    const tools = await resolveQuestTools({ adbPath: flags['adb-path'] });
-    const absAdb = await resolveAbsoluteExecutable(tools.adbExecutable);
-    assert(path.isAbsolute(absAdb), `Could not resolve absolute path for adb (${absAdb}); pass --adb-path /abs/path/to/adb.`);
-    const interval = flags.interval === undefined ? 300 : parseBoundedNumber(flags.interval, 'interval', { min: 30, max: 3600, integer: true });
-    const esc = s => String(s).replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;');
-    const envBlock = process.env.ANDROID_ADB_SERVER_PORT
-      ? `  <key>EnvironmentVariables</key>\n  <dict>\n    <key>ANDROID_ADB_SERVER_PORT</key><string>${esc(parseAdbServerPort())}</string>\n  </dict>\n`
-      : '';
-    const plist = `<?xml version="1.0" encoding="UTF-8"?>
+function assertSafeSchedulerArg(value, label) {
+  const s = String(value ?? '');
+  assert(s.length > 0 && !/[\r\n\0]/u.test(s), `Unsafe ${label} value for background keep-awake scheduler.`);
+  return s;
+}
+
+export function buildKeepAwakeDeviceCommand(durationMs = 180_000) {
+  const ms = Math.max(180_000, Math.round(Number(durationMs) || 180_000));
+  return [
+    'setprop debug.oculus.guardian_pause 1',
+    'svc power stayon true',
+    `am broadcast --user 0 -a com.oculus.vrpowermanager.prox_close --ei duration ${ms}`,
+  ].join('; ');
+}
+
+export function buildKeepAwakeLaunchAgentPlist({
+  label = KEEP_AWAKE_LABEL,
+  nodeExecutable,
+  scriptPath,
+  adbExecutable,
+  intervalSeconds = KEEP_AWAKE_DEFAULT_INTERVAL_SEC,
+  adbServerPort = null,
+  includeWifi = false,
+}) {
+  const safeNode = assertSafeSchedulerArg(nodeExecutable, 'nodeExecutable');
+  const safeScript = assertSafeSchedulerArg(scriptPath, 'scriptPath');
+  const safeAdb = assertSafeSchedulerArg(adbExecutable, 'adbExecutable');
+  const interval = parseBoundedNumber(intervalSeconds, 'interval', { min: 30, max: 3600, integer: true });
+  const envBlock = adbServerPort
+    ? `  <key>EnvironmentVariables</key>\n  <dict>\n    <key>ANDROID_ADB_SERVER_PORT</key><string>${xmlEscape(adbServerPort)}</string>\n  </dict>\n`
+    : '';
+  const extraArgs = includeWifi ? '\n    <string>--include-wifi</string>' : '';
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>${KEEP_AWAKE_LABEL}</string>
+  <key>Label</key><string>${xmlEscape(label)}</string>
   <key>ProcessType</key><string>Background</string>
 ${envBlock}  <key>ProgramArguments</key>
   <array>
-    <string>${esc(process.execPath)}</string>
-    <string>${esc(SELF_SCRIPT_PATH)}</string>
+    <string>${xmlEscape(safeNode)}</string>
+    <string>${xmlEscape(safeScript)}</string>
     <string>keep-awake</string>
     <string>tick</string>
     <string>--interval</string>
     <string>${interval}</string>
     <string>--adb-path</string>
-    <string>${esc(absAdb)}</string>
+    <string>${xmlEscape(safeAdb)}</string>${extraArgs}
   </array>
   <key>RunAtLoad</key><true/>
   <key>StartInterval</key><integer>${interval}</integer>
 </dict>
 </plist>
 `;
-    await fs.mkdir(path.dirname(plistPath), { recursive: true });
-    await execute('launchctl', ['unload', plistPath], DEFAULT_EXEC_OPTIONS).catch(() => {});
-    await fs.writeFile(plistPath, plist, 'utf8');
-    await execute('launchctl', ['load', plistPath], DEFAULT_EXEC_OPTIONS);
-    return { status: 'installed', label: KEEP_AWAKE_LABEL, plistPath, nodeExecutable: process.execPath, adbExecutable: absAdb, intervalSeconds: interval };
+}
+
+export function buildWindowsKeepAwakeVbs({
+  nodeExecutable,
+  scriptPath,
+  adbExecutable,
+  intervalSeconds = KEEP_AWAKE_DEFAULT_INTERVAL_SEC,
+  adbServerPort = null,
+  includeWifi = false,
+}) {
+  const safeNode = assertSafeSchedulerArg(nodeExecutable, 'nodeExecutable');
+  const safeScript = assertSafeSchedulerArg(scriptPath, 'scriptPath');
+  const safeAdb = assertSafeSchedulerArg(adbExecutable, 'adbExecutable');
+  const interval = parseBoundedNumber(intervalSeconds, 'interval', { min: 30, max: 3600, integer: true });
+  const vbsQuoteArg = s => `""${String(s).replace(/"/gu, '""')}""`;
+  const parts = [
+    vbsQuoteArg(safeNode),
+    vbsQuoteArg(safeScript),
+    'keep-awake',
+    'tick',
+    '--interval',
+    String(interval),
+    '--adb-path',
+    vbsQuoteArg(safeAdb),
+    ...(includeWifi ? ['--include-wifi'] : []),
+  ];
+  const envLine = adbServerPort
+    ? `sh.Environment("PROCESS")("ANDROID_ADB_SERVER_PORT") = "${String(adbServerPort).replace(/"/gu, '""')}"\r\n`
+    : '';
+  return `Option Explicit\r\nDim sh\r\nSet sh = CreateObject("WScript.Shell")\r\n${envLine}sh.Run "${parts.join(' ')}", 0, False\r\n`;
+}
+
+export function buildWindowsKeepAwakeTaskXml({
+  vbsPath,
+  intervalMinutes = 1,
+}) {
+  const safeVbs = assertSafeSchedulerArg(vbsPath, 'vbsPath');
+  const mins = parseBoundedNumber(intervalMinutes, 'intervalMinutes', { min: 1, max: 60, integer: true });
+  return `<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Keeps plugged-in Meta Quest headsets awake with Guardian paused (hidden background tick).</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <Repetition>
+        <Interval>PT${mins}M</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+      <Enabled>true</Enabled>
+    </LogonTrigger>
+    <TimeTrigger>
+      <Repetition>
+        <Interval>PT${mins}M</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+      <StartBoundary>2025-01-01T00:00:00</StartBoundary>
+      <Enabled>true</Enabled>
+    </TimeTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>true</Hidden>
+    <ExecutionTimeLimit>PT45S</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>wscript.exe</Command>
+      <Arguments>//B //Nologo "${xmlEscape(safeVbs)}"</Arguments>
+    </Exec>
+  </Actions>
+</Task>
+`;
+}
+
+function resolveWindowsKeepAwakePaths() {
+  const baseDir = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');
+  const dir = path.join(baseDir, 'gc-quest-keep-awake');
+  return { dir, vbsPath: path.join(dir, 'run-hidden.vbs'), xmlPath: path.join(dir, 'task.xml') };
+}
+
+/**
+ * Installs/checks/runs/removes a hidden cross-platform background scheduler (macOS LaunchAgent
+ * or Windows per-user Scheduled Task via `wscript.exe //B //Nologo`) that keeps ALL USB-plugged
+ * authorized Quest headsets awake (`svc power stayon true` + `prox_close`) with Guardian paused
+ * (`debug.oculus.guardian_pause=1`) automatically across headset reboots and replugs.
+ */
+async function cmdKeepAwake(action, flags) {
+  const sub = action || 'status';
+  const includeWifi = flags['include-wifi'] === true;
+  if (sub === 'tick') {
+    const interval = flags.interval === undefined
+      ? KEEP_AWAKE_DEFAULT_INTERVAL_SEC
+      : parseBoundedNumber(flags.interval, 'interval', { min: 30, max: 3600, integer: true });
+    const durationMs = Math.max(180_000, (interval + 120) * 1000);
+    const inv = await listDevices({ adbPath: flags['adb-path'] });
+    const targets = inv.quests.filter(d => d.state === 'device' && (includeWifi || d.usb));
+    const deviceCmd = buildKeepAwakeDeviceCommand(durationMs);
+    const results = [];
+    for (const q of targets) {
+      try {
+        await execute(
+          inv.tools.adbExecutable,
+          [...inv.serverArgs, '-s', q.id, 'shell', deviceCmd],
+          { ...DEFAULT_EXEC_OPTIONS, timeout: 15_000 },
+        );
+        results.push({ serial: q.id, model: q.model, transport: q.transport, ok: true });
+      } catch (err) {
+        results.push({ serial: q.id, model: q.model, transport: q.transport, ok: false, error: String(err?.message ?? err) });
+      }
+    }
+    return { status: 'ok', intervalSeconds: interval, durationMs, includeWifi, refreshed: results };
   }
-  throw new Error(`Unknown keep-awake action "${sub}". Use: install | status | tick | remove.`);
+
+  if (process.platform === 'darwin') {
+    const launchAgentsDir = path.join(os.homedir(), 'Library', 'LaunchAgents');
+    const plistPath = path.join(launchAgentsDir, `${KEEP_AWAKE_LABEL}.plist`);
+    if (sub === 'status') {
+      const exists = await fs.access(plistPath).then(() => true, () => false);
+      const loaded = await execute('launchctl', ['list', KEEP_AWAKE_LABEL], DEFAULT_EXEC_OPTIONS).then(() => true, () => false);
+      return { status: 'ok', platform: 'macos-launchd', label: KEEP_AWAKE_LABEL, plistPath, installed: exists, loaded };
+    }
+    if (sub === 'remove') {
+      await execute('launchctl', ['unload', plistPath], DEFAULT_EXEC_OPTIONS).catch(() => {});
+      await fs.rm(plistPath, { force: true });
+      return { status: 'removed', platform: 'macos-launchd', label: KEEP_AWAKE_LABEL, plistPath };
+    }
+    if (sub === 'install') {
+      const tools = await resolveQuestTools({ adbPath: flags['adb-path'] });
+      const absAdb = await resolveAbsoluteExecutable(tools.adbExecutable);
+      assert(path.isAbsolute(absAdb), `Could not resolve absolute path for adb (${absAdb}); pass --adb-path /abs/path/to/adb.`);
+      const interval = flags.interval === undefined
+        ? KEEP_AWAKE_DEFAULT_INTERVAL_SEC
+        : parseBoundedNumber(flags.interval, 'interval', { min: 30, max: 3600, integer: true });
+      const plist = buildKeepAwakeLaunchAgentPlist({
+        label: KEEP_AWAKE_LABEL,
+        nodeExecutable: process.execPath,
+        scriptPath: SELF_SCRIPT_PATH,
+        adbExecutable: absAdb,
+        intervalSeconds: interval,
+        adbServerPort: process.env.ANDROID_ADB_SERVER_PORT ? parseAdbServerPort() : null,
+        includeWifi,
+      });
+      await fs.mkdir(launchAgentsDir, { recursive: true });
+      const replacedLegacyLabels = [];
+      for (const legacyLabel of LEGACY_MACOS_KEEP_AWAKE_LABELS) {
+        const legacyPath = path.join(launchAgentsDir, `${legacyLabel}.plist`);
+        const hadLegacy = await fs.access(legacyPath).then(() => true, () => false);
+        if (hadLegacy) {
+          await execute('launchctl', ['unload', legacyPath], DEFAULT_EXEC_OPTIONS).catch(() => {});
+          await fs.rm(legacyPath, { force: true }).catch(() => {});
+          replacedLegacyLabels.push(legacyLabel);
+        }
+      }
+      await execute('launchctl', ['unload', plistPath], DEFAULT_EXEC_OPTIONS).catch(() => {});
+      await fs.writeFile(plistPath, plist, 'utf8');
+      await execute('launchctl', ['load', plistPath], DEFAULT_EXEC_OPTIONS);
+      const initialTick = await cmdKeepAwake('tick', { ...flags, interval, 'adb-path': absAdb }).catch(err => ({ status: 'error', error: String(err?.message ?? err) }));
+      return {
+        status: 'installed',
+        platform: 'macos-launchd',
+        label: KEEP_AWAKE_LABEL,
+        plistPath,
+        nodeExecutable: process.execPath,
+        adbExecutable: absAdb,
+        intervalSeconds: interval,
+        includeWifi,
+        replacedLegacyLabels,
+        initialTick,
+      };
+    }
+    throw new Error(`Unknown keep-awake action "${sub}". Use: install | status | tick | remove.`);
+  }
+
+  if (process.platform === 'win32') {
+    const { dir, vbsPath, xmlPath } = resolveWindowsKeepAwakePaths();
+    if (sub === 'status') {
+      const vbsExists = await fs.access(vbsPath).then(() => true, () => false);
+      const query = await execute('schtasks.exe', ['/Query', '/TN', KEEP_AWAKE_WINDOWS_TASK_NAME, '/FO', 'LIST', '/V'], DEFAULT_EXEC_OPTIONS)
+        .then(r => ({ ok: true, out: r.stdout }))
+        .catch(() => ({ ok: false, out: '' }));
+      const taskState = /^\s*Status:\s*(.+)$/imu.exec(query.out)?.[1]?.trim() ?? null;
+      return {
+        status: 'ok',
+        platform: 'windows-task-scheduler',
+        taskName: KEEP_AWAKE_WINDOWS_TASK_NAME,
+        vbsPath,
+        installed: query.ok && vbsExists,
+        loaded: query.ok && taskState !== 'Disabled',
+        taskState,
+      };
+    }
+    if (sub === 'remove') {
+      await execute('schtasks.exe', ['/Delete', '/TN', KEEP_AWAKE_WINDOWS_TASK_NAME, '/F'], DEFAULT_EXEC_OPTIONS).catch(() => {});
+      await fs.rm(dir, { recursive: true, force: true });
+      return { status: 'removed', platform: 'windows-task-scheduler', taskName: KEEP_AWAKE_WINDOWS_TASK_NAME, vbsPath };
+    }
+    if (sub === 'install') {
+      const tools = await resolveQuestTools({ adbPath: flags['adb-path'] });
+      const absAdb = await resolveAbsoluteExecutable(tools.adbExecutable);
+      assert(path.isAbsolute(absAdb), `Could not resolve absolute path for adb (${absAdb}); pass --adb-path C:\\path\\to\\adb.exe.`);
+      const interval = flags.interval === undefined
+        ? KEEP_AWAKE_DEFAULT_INTERVAL_SEC
+        : parseBoundedNumber(flags.interval, 'interval', { min: 60, max: 3600, integer: true });
+      const intervalMinutes = Math.max(1, Math.round(interval / 60));
+      const vbs = buildWindowsKeepAwakeVbs({
+        nodeExecutable: process.execPath,
+        scriptPath: SELF_SCRIPT_PATH,
+        adbExecutable: absAdb,
+        intervalSeconds: intervalMinutes * 60,
+        adbServerPort: process.env.ANDROID_ADB_SERVER_PORT ? parseAdbServerPort() : null,
+        includeWifi,
+      });
+      const xml = buildWindowsKeepAwakeTaskXml({ vbsPath, intervalMinutes });
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(vbsPath, vbs, 'utf8');
+      const utf16Xml = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(xml, 'utf16le')]);
+      await fs.writeFile(xmlPath, utf16Xml);
+      try {
+        await execute('schtasks.exe', ['/Create', '/TN', KEEP_AWAKE_WINDOWS_TASK_NAME, '/XML', xmlPath, '/F'], { ...DEFAULT_EXEC_OPTIONS, timeout: 15_000 });
+      } finally {
+        await fs.rm(xmlPath, { force: true }).catch(() => {});
+      }
+      await execute('schtasks.exe', ['/Run', '/TN', KEEP_AWAKE_WINDOWS_TASK_NAME], DEFAULT_EXEC_OPTIONS).catch(() => {});
+      const initialTick = await cmdKeepAwake('tick', { ...flags, interval: intervalMinutes * 60, 'adb-path': absAdb })
+        .catch(err => ({ status: 'error', error: String(err?.message ?? err) }));
+      return {
+        status: 'installed',
+        platform: 'windows-task-scheduler',
+        taskName: KEEP_AWAKE_WINDOWS_TASK_NAME,
+        vbsPath,
+        nodeExecutable: process.execPath,
+        adbExecutable: absAdb,
+        intervalSeconds: intervalMinutes * 60,
+        includeWifi,
+        initialTick,
+      };
+    }
+    throw new Error(`Unknown keep-awake action "${sub}". Use: install | status | tick | remove.`);
+  }
+
+  throw new Error('keep-awake scheduler install/status/remove is supported on macOS (launchd) and Windows (Task Scheduler). On Linux, run `keep-awake tick` from cron or a systemd user timer.');
 }
 
 // ---------------------------------------------------------------------------
@@ -1944,7 +2239,8 @@ ${envBlock}  <key>ProgramArguments</key>
 // ---------------------------------------------------------------------------
 
 const BOOLEAN_FLAGS = new Set([
-  'json', 'no-check-browser-flag', 'clean-browser', 'skip-browser-flag', 'configure-testing', 'wifi-adb',
+  'json', 'no-check-browser-flag', 'clean-browser', 'skip-browser-flag', 'skip-keep-awake', 'include-wifi',
+  'configure-testing', 'wifi-adb',
   'keep-browser-flag', 'keep-open', 'close', 'no-accept-prompts', 'no-screenshot', 'screenshot', 'enter-vr', 'exit-vr',
   'ui-dump', 'vrruntime', 'reset-vrruntime', 'memory', 'analyze', 'help', 'h',
 ]);
@@ -1989,7 +2285,7 @@ Commands:
   exec        Evaluate JS, stream console/errors, or trigger Enter/Exit VR on a live Quest Browser tab
   capture     Capture rectilinear metacam screenshot, stereo screencap, MP4 video, or Android UI dump
   perf        Capture native Perfetto traces + analysis, memory snapshots, or VrRuntime clock/foveation locks
-  keep-awake  Manage macOS multi-headset keep-awake LaunchAgent (install | status | tick | remove)
+  keep-awake  Manage macOS LaunchAgent / Windows hidden Task Scheduler keep-awake (install | status | tick | remove)
 
 Common options:
   --device <quest2|quest3|quest3s|questpro|any|SERIAL>   Target headset when multiple are connected
