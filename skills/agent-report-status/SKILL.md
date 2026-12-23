@@ -38,13 +38,15 @@ Use these labels, in this order, each starting its own short one-two liner, so t
 
 **Bottleneck:** the one thing holding the outcome back, how you know, and what you are doing about it.
 
-**Numbers:** (if applcaible)
+**Numbers:** (if applicable)
 
 | Metric | Before | Now | Target |
 | --- | --- | --- | --- |
 | … | … | … | … |
 
 How and when these were measured, in one line.
+
+**Preview:** live URL and/or screenshot path(s) of the work if relevant (share what is already live or captured; never pause work to take new ones). Otherwise leave the line out.
 
 **Next:** 
 * One liner of the next most immediate work

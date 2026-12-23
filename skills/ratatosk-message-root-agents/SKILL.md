@@ -35,7 +35,7 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
      ratatosk sessions create --name "Astra" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="ultra"' --no-focus --wait --json
      ratatosk sessions create --name "Neon" --agent antigravity --command 'agi -m gemini-4-neon -c model_reasoning_effort=xhigh' --no-focus --wait --json
      ratatosk sessions create --name "Fable" --tool-type claude --command 'claude --model claude-fable-5-2 --effort xhigh' --no-focus --wait --json
-     # Fast bounded recon / triage (do not use claude-opus-5-5 medium for reasoning/triage — UI implementation only)
+     # Fast bounded recon / triage (do not use claude-opus-5-6 medium for reasoning/triage — UI implementation only)
      ratatosk sessions create --name "Astra-Fast" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="high"' --no-focus --wait --json
      ```
    - Targeting an existing tab? Discover exact `sessionId` via:
