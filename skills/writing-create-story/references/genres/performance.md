@@ -23,6 +23,10 @@ Treat opportunity, reluctance, training, failed strategy, apparent defeat, and d
 
 Win-but-lose and lose-but-win endings require distinct accounts: professional respect may cost a relationship; an unsuccessful audition may establish self-respect. Preserve both achievement and loss.
 
-## Provisional controlling idea
+## Verified controlling-idea benchmarks
 
-**Self-respect is secured because a pianist finishes her own demanding composition despite knowing that refusing the prescribed piece costs her the audition.** Value: respect; final charge: positive internally, negative competitively; chief cause: committed expression under an accepted cost. Establish the skill and choice beforehand.
+For performance and ambition arcs shaped by irony, McKee (*Story*, Ch. 6) pairs:
+- **Redemption** (*North Dallas Forty*, *Out of Africa*, *Jerry Maguire*): *“The compulsive pursuit of contemporary values—success, fortune, fame, sex, power—will destroy you, but if you see this truth in time and throw away your obsession, you can redeem yourself.”*
+- **Punitive** (*All That Jazz*, *The Rose*, *Wall Street*, *Network*): *“If you cling to your obsession, your ruthless pursuit will achieve your desire, then destroy you.”*
+
+Derive your story's own one-sentence controlling idea (`value + final charge + chief cause`) from its actual performance and cost using [controlling-idea.md](../controlling-idea.md).

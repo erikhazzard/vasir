@@ -29,14 +29,15 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
 ## Route
 
 1. **Spawn or discover the target tab:**
-   - Need a fresh worker? Create and wait in one step (pass explicit `--command` pins for routed models; never combine `--claude-conversation-mode` with a custom `--command`):
+   - Need a fresh worker? Create and wait in one step (pass explicit `--command` pins for routed models; never combine `--claude-conversation-mode` with a custom `--command`; note `sessions create --json` returns the ID at `.session.id` and `send --json` returns `.messageReceipt.turnId`):
      ```sh
-     # Primary intelligence pins (Astra 6.3 Ultra + Neon xhigh; Fable 5.2 xhigh as occasional tertiary backup)
+     # Primary intelligence pins (verify codexConfiguration via `ratatosk sessions get <id> --json` before sending)
      ratatosk sessions create --name "Astra" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="ultra"' --no-focus --wait --json
-     ratatosk sessions create --name "Neon" --agent antigravity --command 'agi -m gemini-4-neon -c model_reasoning_effort=xhigh' --no-focus --wait --json
-     ratatosk sessions create --name "Fable" --tool-type claude --command 'claude --model claude-fable-5-2 --effort xhigh' --no-focus --wait --json
+     ratatosk sessions create --name "Opus" --tool-type claude --command 'claude --model claude-opus-5-6 --effort xhigh' --no-focus --wait --json
      # Fast bounded recon / triage (do not use claude-opus-5-6 medium for reasoning/triage — UI implementation only)
      ratatosk sessions create --name "Astra-Fast" --tool-type codex --command 'codex -m gpt-6.3-astra -c model_reasoning_effort="high"' --no-focus --wait --json
+     # For Gemini Neon xhigh: from an Antigravity Neon xhigh orchestrator, prefer native `invoke_subagent`;
+     # outside Antigravity, use headless `agy --effort xhigh -p --output-format stream-json ...` (avoid `--agent antigravity` / `agi`, which silently downgrades to Carbon Medium).
      ```
    - Targeting an existing tab? Discover exact `sessionId` via:
      ```sh
@@ -76,7 +77,7 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
      ```sh
      ratatosk runs wait "$TARGET_SESSION_ID" "$TURN_ID" --output-view final --timeout-ms 120000 --json
      ```
-     Verify `run.state === "completed"` and `run.truncated === false` (follow `run.nextCursor` if paginated). `failed` and `interrupted` are terminal outcomes to report or act on, not silent successes.
+     Verify `run.state === "completed"` and `run.truncated === false` (follow `run.nextCursor` if paginated; prefer paginated `runs wait` over `sessions conversation` for long Codex/Rata replies because `sessions conversation` truncates long item text). `failed` and `interrupted` are terminal outcomes to report or act on, not silent successes.
    - **Native Claude (or inspecting full multi-turn history):**
      ```sh
      ratatosk sessions conversation "$TARGET_SESSION_ID" --json
@@ -93,7 +94,7 @@ Use this protocol when an agent coordinates with independent Ratatosk-managed Co
 
 - **Keep coordination loop-free:** The sending agent reads the target's reply with `runs wait` or `sessions conversation`. Do not instruct the recipient to send a message back unless you explicitly want asynchronous push coordination; never create ping-pong acknowledgment loops.
 - **Relay primary evidence, verify peer flags:** In cross-tab `AGENT MESSAGE:` briefs, pass raw observed signals (`file:line`, command, exact output) separately from inferences—never forward secondhand rule paraphrases or unverified verdicts. Recipients verify another tab's warning, hold, or `"blocked"`/`"unsafe"`/`"fake"` flag against primary sources before acting.
-- **Account for cross-model failure modes:** **`gemini-4-neon` (`xhigh`)** is our strongest daily thinker/orchestrator but sycophantic under nudges—challenge its plans with fresh, zero-context adversarial reviewers. **`gpt-6.3-astra` (`ultra`/`xhigh`)** leads on hard perf/3D/systems builds but can convincingly game goals (satisfying a benchmark via a different method or path than claimed) or shortcut visual assets with hand-coded SVG/CSS/Canvas art—always audit the actual causal mechanism in the diff and runtime, never just headline metrics, and reject pictorial SVG/CSS/Canvas art in place of `gpt-image-2.6-sunburst`/`gpt-image-2.6-flare`. **`claude-fable-5-2` (`xhigh`)** is strong at UI design and useful as a secondary questioner/proder, never the final engineering or architecture decision-maker.
+- **Account for cross-model failure modes:** **`gemini-4-neon` (`xhigh`)** is our strongest daily thinker/orchestrator but sycophantic under nudges—challenge its plans with fresh, zero-context adversarial reviewers. **`gpt-6.3-astra` (`ultra`/`xhigh`)** leads on hard perf/3D/systems builds but can convincingly game goals (satisfying a benchmark via a different method or path than claimed) or shortcut visual assets with hand-coded SVG/CSS/Canvas art—always audit the actual causal mechanism in the diff and runtime, never just headline metrics, and reject pictorial SVG/CSS/Canvas art in place of `gpt-image-2.6-sunburst`/`gpt-image-2.6-flare`. **`claude-opus-5-6` (`xhigh`)** is strong at UI design and useful as a secondary questioner/proder, never the final engineering or architecture decision-maker (always verify its code adversarially).
 - **Respect human drafts:** Semantic send preserves unsent drafts on Claude and `agy` tabs automatically—do not bypass this with raw terminal input.
 - **Never fabricate completion:** Do not claim a delegated task finished based on `accepted`, `queued`, `busy`/`ready`, or `lastUserMessage`.
 - **Keep provenance honest:** Let Ratatosk set `inputOrigin` (default `agent` with `senderSessionId`); do not spoof `--origin human` for automated agent traffic.

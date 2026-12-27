@@ -22,7 +22,7 @@ Build an ordinary person's gradual ascent into capability and a recognized place
 
 An unknown traveler earns equipment carrying supplies between farms. The wooded road is dangerous. Later, better gear and learned routes make that journey routine. With two familiar players, they restore the valley's mill: a settlement gains flour, and the participants gain customers, access, and recognition. Define that settlement's shared state; later arrivals can join its continuing life. The mountain pass beyond it remains forbidding.
 
-**Provisional controlling idea:** A powerless outsider gains lasting influence because accumulated experience supplies the skills, resources, and relationships needed to pursue greater ambitions. The enacted gains must support that positive final charge. Other arcs may test independence, exploitation, or costly ambition.
+**Controlling idea:** Derive each major arc's one-sentence controlling idea (`value + final charge + chief cause`) from what the player's accumulated skills, choices, and relationships actually secure or cost using [controlling-idea.md](../controlling-idea.md).
 
 Reject instant chosen-one status, world-saving errands before local attachment, ceremonial praise unsupported by changed capability, and content resets that erase every achievement. Ask what the player can now do, who has reason to remember it, and what still lies beyond them.
 

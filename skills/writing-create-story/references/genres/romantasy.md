@@ -21,6 +21,6 @@ Use when the central relationship and fantasy conflict change each other's possi
 | Dystopian romance | Institutions regulate or punish attachment. |
 | Mythological romance | Divine obligations, inherited stories, or prohibitions constrain choice. |
 
-**Provisional controlling idea:** Love survives when the lovers disclose the curse binding them and surrender its power to compel devotion. The ending must demonstrate freely chosen attachment and the operative cost; a magical declaration alone cannot establish either.
+**Controlling idea:** Derive one concise sentence (`value + final charge + chief cause`) from what the love revelation and fantasy climax actually secure or cost using [controlling-idea.md](../controlling-idea.md) and the verified love benchmarks in [love.md](love.md).
 
 Determine which promises the ending must fulfill. A fantasy victory can leave the relationship broken; that is a different outcome from the hopeful union promised by a romance. See [mixed genres](../genre-and-form.md#mixed-genres) for integrating both obligations.

@@ -6,7 +6,7 @@ This compact overview gives our strong dramatic default through LOTR. Its accoun
 
 **What gives that movement its spine?** The controlling idea: **value + final charge + chief cause**. It is the meaning of the entire progression compressed into one statement. For LOTR:
 
-> **Freedom is preserved because it is given to those who give themselves; the pursuit of domination destroys the freedom it promises.**
+> **Freedom survives because grace finishes through mercy what self-sacrifice cannot.**
 
 The story’s task is to make that statement an experience we undergo, not merely a proposition we understand.
 
@@ -24,7 +24,7 @@ What makes the speech human is the collision of desires beneath it. A speaker se
 
 The external and internal movements are therefore connected, but not synchronized. **Outside, the question is whether Middle-earth will remain free; inside, whether Frodo can remain master of his own will.** His mercy develops while the Ring increasingly overpowers him. Becoming wiser or better does not guarantee becoming stronger—and losing power does not erase moral growth.
 
-**What makes the opposition worthy of that struggle?** It must threaten the protagonist’s answer, not merely obstruct his route. The strongest counter-idea is: **“Freedom is lost because good people refuse the power necessary to defend it.”** Boromir makes that claim urgent. Innocent people really are endangered; refusing the Ring really does surrender an apparent means of protecting them.
+**What makes the opposition worthy of that struggle?** It must threaten the protagonist’s answer, not merely obstruct his route. The strongest counter-idea—the worldly lie the story tests and refutes—is: **“Freedom is lost if we rely on mercy and self-sacrifice, because only seizing power can save us.”** Boromir makes that claim urgent. Innocent people really are endangered, sparing Gollum really does bring betrayal, and refusing the Ring really does surrender an apparent means of defense.
 
 The conflict deepens through distinct conditions: **freedom, restraint, slavery, then slavery perceived as freedom**. This last condition—the negation of the negation—is not simply greater suffering. It corrupts the meaning of the desired good. **The Ring makes surrender to its power feel like achieving mastery.** The Nazgûl possess formidable power while being possessed themselves.
 
@@ -34,9 +34,9 @@ The conflict deepens through distinct conditions: **freedom, restraint, slavery,
 
 **How does LOTR bring all of this together?** We know the Ring must be destroyed, and expect Frodo’s endurance to culminate in relinquishment. Instead, **he claims it**. At the point where the external quest should succeed, the internal struggle overwhelms him.
 
-But his earlier choices have changed what remains possible. Mercy has preserved Gollum; possessiveness drives Gollum to seize the Ring; his triumphant seizure culminates in the fall that destroys it. **The person Frodo spared unintentionally completes what Frodo cannot complete deliberately.** Mercy and corruption do not deliver separate lessons: their consequences collide in the same climactic event.
+But earlier choices have changed what remains possible. Mercy from Bilbo, Frodo, and Sam has preserved Gollum; possessiveness drives Gollum to seize the Ring; his triumphant seizure culminates in the fall that destroys it. **The creature mercy spared unintentionally completes what Frodo cannot complete deliberately.** Mercy and corruption do not deliver separate lessons: their consequences collide in the same climactic event.
 
-Freedom is therefore **given** when Frodo can no longer secure it. His self-giving remains consequential beyond his remaining strength.
+**Grace finishes through mercy what self-sacrifice cannot.** Frodo's endurance carries the burden to the brink, and earlier mercy remains consequential after his own strength runs out.
 
 **Why is that ending ironic rather than merely unexpected?** Irony opens a gap between **what an action or outcome appears to mean and what it actually means**. Mercy appeared to preserve the danger; it preserved deliverance. Possession appeared to complete victory; it completed destruction. The climax changes our understanding of the whole preceding struggle.
 

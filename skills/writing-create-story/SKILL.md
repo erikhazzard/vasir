@@ -81,7 +81,7 @@ The reader can care without approving, understand without agreeing, and find a p
 
 Irony is not any surprise or a blurred ending. It can expose a meaningful inversion between expected and actual outcomes; an ironic climax can also make simultaneous, distinct declarations of gain and loss. Do not cancel either charge in a vague claim that everything worked out.
 
-The LOTR anchor exemplifies this causal-value architecture at full scale: Frodo's earlier mercy toward Gollum is a planted setup whose ironic payoff settles the Ring when present willpower fails, and every major subplot tests, resonates, or contradicts the controlling idea. Preserve the difference between freedom **given** through prepared mercy and success earned by invulnerability. Elsewhere, let the actual story's causes and values determine its meaning.
+The LOTR anchor exemplifies this causal-value architecture at full scale: a chain of earlier mercies toward Gollum (Bilbo's, Frodo's, and Sam's) is the concrete setup through which **grace** finishes what exhausted self-sacrifice cannot, and every major subplot tests, resonates with, or contradicts the controlling idea. Preserve the difference between freedom **finished by grace** through mercy and success earned by invulnerable will or seized power. Elsewhere, let the actual story's causes and values determine its meaning.
 
 ## Ownership and boundaries
 

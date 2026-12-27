@@ -21,13 +21,13 @@ The analytical order below is not an answer template. For an unfamiliar reader, 
 
 ## The controlling idea is the whole movement compressed
 
-> Freedom is preserved because it is given to those who give themselves; the pursuit of domination destroys the freedom it promises.
+> Freedom survives because grace finishes through mercy what self-sacrifice cannot.
 
-The value is freedom. The final positive charge is its preservation and deliverance from domination. The chief causal claim concerns self-giving and mercy; the opposed movement makes domination a means that destroys the good it promises. The two clauses are not unrelated morals attached to different characters. Their consequences meet in the destruction of the Ring.
+The value is freedom. The final positive charge is its survival and deliverance from domination. The chief cause joins three linked elements inside one causal spine: **self-sacrifice** (laying down power and spending oneself to carry the burden to the brink), **mercy** (sparing the ruined enemy when killing him looks safer), and **grace** (the uncommanded deliverance that completes what mortal will cannot finish alone).
 
-“Given” matters. Frodo does not establish eligibility for freedom by passing an ultimate test of invulnerable will. He expends himself carrying the burden, then receives a deliverance he cannot execute. Earlier choices remain consequential when present capacity fails. Replacing the sentence with “heroes earn freedom by refusing power” changes the story being interpreted.
+Every term earns its place. Frodo does not earn freedom by passing an ultimate test of invulnerable will; at Sammath Naur, self-sacrifice reaches the absolute limit of mortal endurance and breaks. Grace—working through the chain of earlier mercies toward Gollum and turning the Ring's own possessive mania back on itself—finishes what Frodo cannot execute. Replacing the sentence with “heroes earn freedom by resisting temptation” or reducing Mount Doom to a purely mechanical plot trap changes the story being interpreted.
 
-The formulation also needs its surrounding story. Self-givers make others' freedom possible, not only their own; a gift need not return as the giver's former happiness. It does not promise that good conduct reliably purchases compensation. Galadriel loses a preserved world; Frodo cannot recover the life he saved. Those qualifications are not cosmetic exceptions. They prevent the controlling idea from becoming an accounting system the novel refuses to support.
+The formulation also keeps value accounts distinct. “Freedom survives” names Middle-earth's liberation without promising personal restoration for the self-givers. Grace is not an accounting system that repays good conduct with former happiness: Galadriel accepts Lórien's fading, and Frodo saves the Shire “not for me.” Those costs remain real alongside the deliverance.
 
 ## Desire turns philosophy into conduct
 
@@ -77,15 +77,15 @@ This does not mean good dialogue is always disguised coercion. Sam's care can ac
 
 ## The counter-idea must be dangerous because it has a case
 
-A serious opposed proposition is:
+A serious opposed proposition—the worldly lie that tests the characters from Rivendell to Mount Doom—is:
 
-> Freedom is lost because good people refuse the power necessary to defend it.
+> Freedom is lost if we rely on mercy and self-sacrifice, because only seizing power can save us.
 
-This is not the voice of an idiot who secretly prefers evil. Gondor faces real danger. Courage and good intentions do not by themselves supply sufficient force. The apparent instrument of salvation is available, and destroying it appears to discard an advantage in a desperate struggle.
+This is not the voice of an idiot who secretly prefers evil. Gondor faces real annihilation; sparing Gollum really does lead Frodo into Shelob's lair; and Frodo's self-sacrifice really does run out at the Crack of Doom. Courage, pity, and good intentions look suicidal against overwhelming force when an apparent instrument of salvation lies within reach.
 
-The story must answer that claim in what the instrument does. The Ring's dominion is not a neutral tool made safe by the holder's stated benevolence. The aspiration to secure a free world through mastery threatens to reproduce the enslaving relation. Gandalf's and Galadriel's refusals are serious because their power and their good purposes make the temptation credible.
+The novel refutes this counter-idea on both fronts. First, trying to seize power to save yourself cannot deliver freedom: the Ring is not a neutral tool made safe by the holder's benevolence, and mastering it reproduces enslavement (the fate of the Nazgûl, Saruman, Gollum, and Boromir's fall at Amon Hen). Gandalf's and Galadriel's refusals are serious because their power and their good purposes make the temptation credible. Second, refusing domination while spending oneself in self-sacrifice and mercy leaves room for grace to complete what seized power could only corrupt.
 
-The resulting distinction is not “power is bad.” Defending others, governing, organizing, and serving can require power. The question is whether power remains answerable to a good beyond its possessor or makes everyone's good depend on submission to that possessor. The story tests the means by which freedom is to be secured.
+The resulting distinction is not “power is bad.” Defending others, governing, organizing, and serving can require power. The question is whether power remains answerable to a good beyond its possessor or claims authority to save the world by domination. The story tests the means by which freedom is to be secured.
 
 ## Negative depth changes the kind of defeat
 
@@ -114,7 +114,7 @@ A subplot may qualify the central claim, demonstrate its boundary, or contradict
 
 The intended final act is clear: destroy the Ring. The expected heroic completion is also clear: endurance culminates in relinquishment. At the decisive point, Frodo cannot do it. He claims the Ring.
 
-Then the accumulated causal conditions pay off through **retrospective logic**. Gollum is alive solely because of earlier planted acts of mercy (Bilbo's in the dark, Frodo's on the slopes of Mordor). His obsession with the Ring drives his seizure; the struggle, his exultation, and his fall destroy the Ring. His action does not become virtuous because its unintended result is deliverance, and Frodo's earlier mercy does not become irrelevant because his present will fails. Far from breaking dramatic structure, this ironic climax is one of its highest expressions: a single planted setup recontextualizes the entire novel at the exact moment the protagonist hits the absolute limit of human capacity, while every major subplot across the book resonates with or contradicts the same controlling idea.
+Then the accumulated causal conditions pay off through **retrospective logic**. Gollum reaches Mount Doom alive because of a chain of earlier planted acts of mercy across all three Ring-bearers—Bilbo's in the dark, Frodo's in the Emyn Muil and at the Forbidden Pool, and finally Sam's on the slopes of Mount Doom (after bearing the Ring himself teaches him pity). His obsession with the Ring drives his seizure; the struggle, his exultation, and his fall destroy the Ring. His action does not become virtuous because its unintended result is deliverance, and earlier mercy does not become irrelevant because Frodo's present will fails. Far from breaking dramatic structure, this ironic climax is one of its highest expressions: a succession of planted mercies recontextualizes the entire novel at the exact moment the protagonist hits the absolute limit of human capacity, while every major subplot across the book resonates with or contradicts the same controlling idea.
 
 This is not a license for arbitrary rescue. The location, the burden, the rival's survival, his motive, and the path bringing the agents together all matter. Nor is it a mechanical demonstration that mercy guarantees a favorable accident. The final contingency exceeds the characters' control. The story makes its possibility and meaning prepared without making deliverance something the characters calculate or command.
 
@@ -138,7 +138,7 @@ A further synthesis concerns the audience: Frodo learns to see Gollum as more th
 
 The Ring's destruction settles the central struggle over Sauron's domination, but consequences still have to be lived. The return home is not a reset. Frodo's later departure leaves the freedom of the Shire and his inability fully to inhabit its peace side by side.
 
-His passage West offers healing, not a simple restoration of his previous life or a grant of immortality. The loss remains particular. Treating it as a hidden prize that makes every sacrifice profitable would flatten the ending into the very transaction “given” was meant to escape.
+His passage West offers healing, not a simple restoration of his previous life or a grant of immortality. The loss remains particular. Treating it as a hidden prize that makes every sacrifice profitable would flatten grace into the very transaction the novel refuses.
 
 Resolution can therefore deepen a settled meaning rather than reopen the same decisive contest. The audience must have room to experience the distinction between a world saved, a person delivered, wounds remaining, and a life continuing elsewhere.
 

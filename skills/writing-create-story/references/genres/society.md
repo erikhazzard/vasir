@@ -26,4 +26,4 @@ The guide emphasizes exile and bittersweet outcomes. Treat these as prompts to d
 
 **Political** is the guide's developed subgenre here: gaining, retaining, or losing power. Decide whether the ending redistributes effective authority or merely replaces its holder. The guide's claims about autocracy, pluralism, and conformity are candidate fictional arguments, not established social laws.
 
-**Provisional controlling idea — illustrative synthesis:** Workers gain power when coordinated refusal forces the council to grant enforceable representation. **Value:** power. **Final charge:** gained. **Chief cause:** collective leverage converted into durable decision rights.
+**Verified controlling-idea benchmarks (McKee, *Story*, Ch. 6):** *Missing* (Political) — *“Tyranny prevails because it's supported by a corrupt CIA.”* *In the Heat of the Night* (Social/Crime) — *“Justice is restored because a perceptive black outsider sees the truth of white perversion.”* Derive your story's own one-sentence controlling idea (`value + final charge + chief cause`) from the actual transfer or entrenchment of power using [controlling-idea.md](../controlling-idea.md).

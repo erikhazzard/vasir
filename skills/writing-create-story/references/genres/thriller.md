@@ -29,4 +29,4 @@ The **protagonist** seeks to stop the villain and prevent further victimization.
 - **Woman in jeopardy:** the source names a woman's struggle against personal physical and psychological threat; gender alone does not supply a plot.
 - **Hitchcock:** an ordinary person enters extraordinary danger, with suspense foregrounded over action.
 
-**Provisional controlling idea:** Life is preserved because the captive dispatcher turns the killer's rehearsed emergency script into a location code that brings her team before the execution deadline. Her capacity enables others' action; rescue is not an automatic reward for courage.
+**Verified controlling-idea benchmarks:** *The Silence of the Lambs* (Coyne, *The Story Grid*, Ch. 64) — external: *“Justice triumphs when the protagonist empathizes with the victims”*; global ironic: *“Justice prevails when the protagonist engages her inner darkness as passionately as she does her 'positive' side.”* *Missing* (McKee, *Story*, Ch. 6): *“Tyranny prevails because it's supported by a corrupt CIA.”* Derive your story's own one-sentence controlling idea from its actual ending using [controlling-idea.md](../controlling-idea.md).

@@ -22,6 +22,11 @@ Expect meeting or renewed recognition, intimate connection, confession, threaten
 
 **Obsession** holds desire apart from mutual recognition and may bring life/death stakes. **Historical** and **paranormal** variants should make their social rules or supernatural differences alter relational choices. **Erotic romance** makes physical intimacy consequential to emotional intimacy. None establishes that someone unable or unwilling to love has a moral defect.
 
-## Provisional controlling idea
+## Verified controlling-idea benchmarks
 
-**Intimacy is destroyed because a lover secretly sabotages the beloved's scholarship rather than risk separation.** Value: intimacy; final charge: negative; chief cause: possessive interference with the beloved's freedom. Discovery must change the relationship.
+- ***Kramer vs. Kramer*** (McKee, *Story*, Ch. 6): *“Love triumphs when we sacrifice our needs for others.”*
+- ***The War of the Roses*** (McKee, *Story*, Ch. 6): *“Love destroys when self-interest rules.”*
+- ***Dangerous Liaisons*** (McKee, *Story*, Ch. 6): *“Hatred destroys us when we fear the opposite sex.”*
+- ***Hannah and Her Sisters*** (McKee, *Story*, Ch. 6): *“Love fills our lives when we conquer intellectual illusions and follow our instincts.”*
+
+Derive your story's own one-sentence controlling idea (`value + final charge + chief cause`) from its actual proof of love and ending using [controlling-idea.md](../controlling-idea.md).

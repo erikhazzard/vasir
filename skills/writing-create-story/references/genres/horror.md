@@ -27,4 +27,4 @@ For concrete information arrangements, practical threat rules, and an adapting p
 - **Gothic:** inherited secrets and the past entangle romance, melodrama, and present danger, often in a historical setting.
 - **Slasher:** stalking and successive attacks change a group's remaining protection and escape possibilities.
 
-**Provisional controlling idea:** Life becomes unending captivity because the caretaker surrenders the only exit in exchange for continued visits from the dead child. The negative final charge follows an enacted bargain; the story must establish why surrendering that exit binds the caretaker.
+**Verified controlling-idea benchmark — *The Shining*** (Coyne, *The Story Grid*, Ch. 34): *“Narcissistic self-abuse annihilates all forms of human love.”* Derive your story's own one-sentence controlling idea (`value + final charge + chief cause`) from its actual confrontation and ending using [controlling-idea.md](../controlling-idea.md).

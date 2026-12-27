@@ -27,6 +27,11 @@ For a worked fair-evidence scene, read [suspense, mystery and horror](../suspens
 - **Organized crime / caper:** give criminal goals and execution causal priority; do not force a detective to become the protagonist.
 - **Newsroom / espionage / prison:** center publication, conflicted loyalties, or institutional confinement as applicable; identification may be only the beginning of redress.
 
-## Provisional controlling idea
+## Verified controlling-idea benchmarks
 
-**Justice remains defeated because the investigator trades evidence against a powerful employer for her own immunity.** Value: justice; final charge: negative; chief cause: the investigator's self-protective bargain. Enact the exposure and bargain.
+- ***Dirty Harry*** (McKee, *Story*, Ch. 6): *“Justice triumphs because the protagonist is more violent than the criminals.”*
+- ***Columbo*** (McKee, *Story*, Ch. 6): *“Justice is restored because the protagonist is more clever than the criminal.”*
+- ***The Firm*** (Coyne, *The Story Grid*, Ch. 34): *“Justice prevails when an everyman victim is more clever than the criminals.”*
+- ***Chinatown*** (McKee, *Story*, Ch. 6; Coyne, *The Story Grid*, Ch. 26): *“Evil triumphs because it's part of human nature”* / *“Evil reigns, to fight it is folly.”*
+
+Derive your story's own one-sentence controlling idea (`value + final charge + chief cause`) from its actual exposure and ending using [controlling-idea.md](../controlling-idea.md).

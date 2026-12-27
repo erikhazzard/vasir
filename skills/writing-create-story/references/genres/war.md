@@ -30,4 +30,4 @@ The guide offers controlling-idea sketches, not complete specifications:
 - **Anti-War:** make the gap between promised glory and devastation consequential.
 - **Kinship of War:** center what soldiers owe one another and what survives their sacrifice.
 
-**Provisional controlling idea — illustrative synthesis:** Honor is preserved when a defeated unit risks its escape to evacuate wounded comrades. **Value:** honor. **Final charge:** preserved. **Chief cause:** costly protection of those who cannot protect themselves. Military defeat remains real.
+**Verified controlling-idea benchmark — *The Deer Hunter*** (McKee, *Story*, Ch. 12): *“We save our own humanity when we stop killing other living beings.”* Derive your story's own one-sentence controlling idea (`value + final charge + chief cause`) from its actual battle and aftermath using [controlling-idea.md](../controlling-idea.md).

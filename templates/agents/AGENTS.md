@@ -67,12 +67,12 @@ Unless instructed otherwise, use these models (`CLAUDE.md` imports `@AGENTS.md`,
 <!-- vasir:models:start -->
 | Role | Model / Effort |
 | --- | --- |
-| Primary intelligence | Codex: `gpt-6.3-astra` (`ultra`) · Antigravity: `gemini-4-neon` (`xhigh`) · Tertiary (Claude): `claude-fable-5-2` (`xhigh`) |
+| Primary intelligence | Codex: `gpt-6.3-astra` (`ultra`) · Antigravity: `gemini-4-neon` (`xhigh`) · Tertiary (Claude): `claude-opus-5-6` (`xhigh`) |
 | Subtraction / Anti-Bloat | `gpt-6.3-astra` (`xhigh`) + `gemini-4-neon` (`xhigh`) in parallel |
 | Fast recon / triage / tests | `gpt-6.3-astra` (`high`) · `flash` (`claude-opus-5-6` `medium` = UI impl only, never reasoning/triage/review) |
 | Image / art / textures | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` (never SVG/HTML/CSS/Canvas art) |
 
-- **Model behavior:** **`gemini-4-neon` (`xhigh`)** is our daily thinker/orchestrator but sycophantic under nudges — challenge plans with fresh adversarial reviewers. **`gpt-6.3-astra` (`ultra`/`xhigh`)** leads on perf/3D/demos but can convincingly game goals (wrong method/path behind real numbers) — verify causal mechanism in diff & runtime, not headline metrics. **`claude-fable-5-2` (`xhigh`)** excels at UI design and backup prodding, never final engineering decisions.
+- **Model behavior:** **`gemini-4-neon` (`xhigh`)** is our daily thinker/orchestrator but sycophantic under nudges — challenge plans with fresh adversarial reviewers. **`gpt-6.3-astra` (`ultra`/`xhigh`)** leads on perf/3D/demos but can convincingly game goals (wrong method/path behind real numbers) — verify causal mechanism in diff & runtime, not headline metrics. **`claude-opus-5-6` (`xhigh`)** excels at UI design and backup prodding, never final engineering decisions (verify any code adversarially).
 - **Image gen over SVG/CSS/Canvas art:** Never draw pictorial art (illustrations, characters, items, badges, emblems, props, scenes, sprites, textures) in SVG, HTML/CSS, or Canvas — always generate raster art via `gpt-image-2.6-sunburst`/`gpt-image-2.6-flare` (built-in `image_gen` moved into repo, repo CLI, or `OPENAI_API_KEY` pre-authorized; report errors instead of faking art). SVG is strictly for tiny UI icons (`≤24px`, `≤8` primitives), brand wordmarks, or D3 charts.
 <!-- vasir:models:end -->
 

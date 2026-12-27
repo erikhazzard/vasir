@@ -2,24 +2,24 @@
 
 Use this reference to develop a story's central meaning, distinguish thematic candidates, repair a thesis-like draft, or infer what an existing ending actually expresses. Read [antagonism-and-irony.md](antagonism-and-irony.md) for deeper opposition and double outcomes; [plot-and-structure.md](plot-and-structure.md) when the proposition needs a causal design.
 
-Contents: [the useful distinction](#the-useful-distinction) · [derive an idea](#derive-an-idea-from-material) · [make the cause exact](#make-the-cause-exact) · [build the opposition](#build-the-opposition-a-world-it-can-win-in) · [design the test](#design-the-test-in-events) · [subplots](#let-other-lives-disagree) · [endings and irony](#choose-the-endings-actual-claim) · [worked development](#worked-development-the-last-boat) · [explain the meaning](#explain-the-meaning-to-a-reader) · [deliverables and diagnosis](#deliverables-and-diagnosis).
+Contents: [the useful distinction](#the-useful-distinction) · [derive an idea](#derive-an-idea-from-material) · [make the cause exact](#make-the-cause-exact) · [sharpen the sentence](#sharpen-the-sentence) · [build the opposition](#build-the-opposition-a-world-it-can-win-in) · [design the test](#design-the-test-in-events) · [subplots](#let-other-lives-disagree) · [endings and irony](#choose-the-endings-actual-claim) · [verified benchmarks](#verified-benchmarks-from-mckee-and-story-grid) · [explain the meaning](#explain-the-meaning-to-a-reader) · [deliverables and diagnosis](#deliverables-and-diagnosis).
 
 ## The useful distinction
 
-A controlling idea compresses a dramatic story's governing value movement and principal cause into one exact relation: **value + final charge + chief cause**. It answers: what finally happens to something that matters, and why does that happen here?
+A controlling idea compresses a dramatic story's governing value movement and principal cause into one exact sentence: **value + final charge + chief cause**. It answers: what finally happens to something that matters, and why does that happen here?
 
-Keep these working instruments distinct:
+Keep these working instruments distinct (illustrated with *Groundhog Day*):
 
-| Instrument | Example | What it helps decide |
+| Instrument | Example (*Groundhog Day*) | What it helps decide |
 | --- | --- | --- |
-| Topic | Mercy. | What territory interests the writer. |
-| Thematic question | What do we owe someone who remains dangerous? | Which uncertainty the work explores. |
-| Premise | A prison cook finds the former executioner hiding among evacuees. | What situation generates action. |
-| Object of desire | Get the evacuation boat away before the checkpoint closes. | What the protagonist attempts to accomplish. |
-| Character philosophy | Only those who have earned mercy deserve protection. | How this person initially judges and acts. |
-| Controlling idea | Mercy preserves a community's humanity when fear would make protection depend on innocence. | Which value and causal relation the completed action makes persuasive. |
+| Topic | Happiness / love. | What territory interests the writer. |
+| Thematic question | What makes a life worth living? | Which uncertainty the work explores. |
+| Premise | A cynical weatherman is trapped reliving the same day in a small town. | What situation generates action. |
+| Object of desire | Escape the time loop and win Rita. | What the protagonist attempts to accomplish. |
+| Character philosophy | Pleasure comes from exploiting people without consequence. | How this person initially judges and acts. |
+| Controlling idea | **Happiness fills our lives when we learn to love unconditionally.** *(McKee, Story, Ch. 6)* | Which value and causal relation the completed action makes persuasive. |
 
-The example controlling idea is provisional until events support it. A cook merely delivering a fine speech proves no such relation. An evacuation completed by unrelated military orders may preserve lives without testing the cook's philosophy at all.
+That controlling idea is earned only through enacted change: Phil cannot escape the loop by staging romance or mastering tricks; the loop breaks only after he stops using people and turns toward serving others without expecting return.
 
 “Love wins,” “power corrupts,” and “the importance of family” are insufficient for detailed design. They can be useful starting intuitions. The next work is to discover what kind of love, what exercise of power, which family claim, through which action, against which credible alternative, with what result.
 
@@ -68,11 +68,21 @@ Identify the philosophical stance the story explores. State its claim, strongest
 
 Use a counterfactual as a design probe: if this claimed cause were absent, what specifically prevents the same ending? This is an examination of the fiction's construction, not proof of a general claim about actual life. When another mechanism does all the work, revise the cause statement or strengthen the missing causal link.
 
+## Sharpen the sentence
+
+Boil the controlling idea down to the **fewest possible words** in **one clear sentence** (Coyne, *The Story Grid*, Ch. 34; McKee, *Story*, Ch. 6). Most crisp formulations land in roughly **8–15 plain words** (like McKee's *“Love destroys when self-interest rules”* or *“Love triumphs when we sacrifice our needs for others”*). Every word must carry causal weight. Run five checks before locking a line:
+
+1. **Lead with the value, then the cause.** Open directly with **Value + active verb** (*“Freedom survives...,”* *“Love destroys...,”* *“Justice triumphs...”*), followed by *because* or *when* and the enacted cause—using *we* naturally in the cause clause (or occasionally as the subject) for human immediacy rather than clinical labels (*“a protagonist,”* *“an individual”*). Rewrite heavy gerund subjects (*“Seizing power to feed...”*) or long relative-clause subjects (*“A man who secures...”*) into direct active clauses, and never bolt a second thesis onto the end with a semicolon.
+2. **Delete-every-word test.** Remove every adjective, adverb, and qualifier one at a time. If cutting a word does not alter the climax or falsify the cause, delete it—cut **both** virtue cushions (*humble*, *true*, *real*) **and** dramatic intensifiers or redundant modifiers (*ruthless violence* → *violence*, *institutional captivity* → *captivity*, *patient, disciplined action* → *action*). Favor short, concrete verbs over heavy abstract nouns.
+3. **Active agent, no passive evasion.** Replace agentless passives (*“is given,”* *“is preserved,”* *“is achieved”*) with the actual force or action that produces the turn.
+4. **Universal claim, no plot props.** State how life works in this story, not a plot summary naming a MacGuffin (*“the Ring,”* *“the briefcase”*).
+5. **Opposite-worldview check.** Ask whether a story built on an opposite worldview (e.g., a cynical atheist thriller vs. a Christian epic) could satisfy your exact sentence word for word. If yes, you captured plot machinery rather than the controlling idea—restore the story's governing worldview (such as grace, human nature, or fate) without losing causal precision.
+
 ## Build the opposition a world it can win in
 
-The opposing controlling idea should threaten the story's answer. A wicked person announcing the opposite moral is seldom enough. Give the alternative a real good it protects, a credible method, evidence of effectiveness, and an advocate capable of perceiving the protagonist's weakness.
+The **Counter-Idea** is the opposing worldview or temptation arguing *against* the controlling idea across Acts I–III—the claim that looks terrifyingly persuasive until the climax refutes (or vindicates) it. Do not confuse the Counter-Idea with a second truth of the author's universe: in a positive-ending story, the Counter-Idea is the lie the antagonist or world tempts the protagonist to believe.
 
-For “Freedom survives because people refuse domination,” a serious opposition is: **“Freedom is lost because good people refuse the power necessary to defend it.”** Innocents really are threatened. Refusal really surrenders an apparent means of protection. The test becomes consequential because the preferred answer risks something valuable.
+In McKee's Crime dialectic (*Story*, Ch. 6), the positive Idea—**“Justice triumphs because the protagonist is tenaciously resourceful and courageous”** (*Bad Day at Black Rock*, *Speed*, *The Silence of the Lambs*)—contests sequence by sequence against the negative Counter-Idea—**“Injustice prevails because the antagonist is overwhelmingly ruthless and powerful”** (*Seven*, *Q & A*, *Chinatown*). In *The Lord of the Rings*, the worldly lie arguing against mercy and self-sacrifice is **“Freedom is lost if we rely on mercy and self-sacrifice, because only seizing power can save us.”** A wicked person announcing an evil slogan is seldom enough; give the alternative a real good it promises to protect, a credible method, evidence of effectiveness, and an advocate capable of exposing the protagonist's weakness.
 
 Build four parts when developing opposition:
 
@@ -136,31 +146,38 @@ A thematic dilemma may be decisively resolved, tipped toward one answer, or left
 
 For the established LOTR interpretation, preserve this formulation exactly when quoting or documenting it. An explanation may unpack its meaning without reciting it:
 
-> Freedom is preserved because it is given to those who give themselves; the pursuit of domination destroys the freedom it promises.
+> Freedom survives because grace finishes through mercy what self-sacrifice cannot.
 
-Preserve the mechanism as well. Frodo claims the Ring at the climax. He does not voluntarily throw it away. Earlier mercy has preserved Gollum; Gollum's possessiveness drives his seizure, and his fall unintentionally destroys the Ring. Frodo's self-giving remains consequential when his remaining will is insufficient. This interpretation joins distributed agency, grace, moral growth, and failed mastery. Rewriting it as “Frodo becomes good enough to renounce power” destroys the very causal irony under discussion. See [lotr-case-study.md](lotr-case-study.md).
+Preserve the mechanism as well. Frodo claims the Ring at the climax; he does not voluntarily throw it away. Earlier acts of mercy across Bilbo, Frodo, and Sam have kept Gollum alive; Gollum's possessiveness drives his seizure, and his fall unintentionally destroys the Ring. Self-sacrifice carries the burden to the brink, and grace—working through mercy—finishes what exhausted human will cannot. This interpretation joins distributed agency, grace, mercy, and failed mastery. Rewriting it as “Frodo becomes good enough to renounce power” or reducing it to a purely mechanical plot trap destroys the meaning under discussion. See [lotr-case-study.md](lotr-case-study.md).
 
-## Worked development: The Last Boat
+## Verified benchmarks from McKee and Story Grid
 
-This original sketch demonstrates choices, not a recommended plot for every story.
+Use real, verified formulations—not vague abstractions—to calibrate brevity, clarity, and discriminatory power.
 
-**Raw material:** Nera, a ferry captain, must get stranded residents off a flooded island. She believes a captain protects people by remaining the unquestioned authority aboard. Estran, a rival skipper whom she publicly disgraced after an earlier accident, knows a channel her chart omits.
+**Same value, different cause dictates every scene (McKee, *Story*, Ch. 6; Coyne, *The Story Grid*, Ch. 34 & Ch. 64):**
 
-**Thin idea:** “People survive because teamwork is better than pride.”
+- ***Dirty Harry*** (McKee): *“Justice triumphs because the protagonist is more violent than the criminals.”* — Tells you Sherlock-style forensic deduction is out of bounds.
+- ***Columbo*** (McKee): *“Justice is restored because the protagonist is more clever than the criminal.”* — Tells you pulling a .44 Magnum breaks the story.
+- ***In the Heat of the Night*** (McKee): *“Justice is restored because a perceptive black outsider sees the truth of white perversion.”*
+- ***The Firm*** (Coyne): *“Justice prevails when an everyman victim is more clever than the criminals.”*
+- ***The Silence of the Lambs*** (Coyne): External — *“Justice triumphs when the protagonist empathizes with the victims.”* Global ironic — *“Justice prevails when the protagonist engages her inner darkness as passionately as she does her 'positive' side.”*
 
-This prejudges the people, leaves the operation unspecified, and supplies no serious reason for Nera's philosophy. It could describe countless unrelated endings.
+**Idealistic, pessimistic, and ironic charges across genres:**
 
-**A stronger test:** Early, Nera's immediate command prevents passengers crowding one side of the boat. Authority works. Later, a damaged current marker makes her chart unreliable. Estran proposes a route she cannot verify. He has reason to withhold help after her public accusation, but also wants the residents rescued. During preparation he correctly identifies a dangerous shift and saves the loading operation; during another exchange his improvised instruction creates confusion. Their capabilities and limits are now visible.
+- ***Kramer vs. Kramer*** (McKee, Idealistic): *“Love triumphs when we sacrifice our needs for others.”*
+- ***The War of the Roses*** (McKee, Pessimistic): *“Love destroys when self-interest rules.”*
+- ***Dangerous Liaisons*** (McKee, Pessimistic): *“Hatred destroys us when we fear the opposite sex.”*
+- ***Hannah and Her Sisters*** (McKee, Idealistic): *“Love fills our lives when we conquer intellectual illusions and follow our instincts.”*
+- ***The Deer Hunter*** (McKee, *Story*, Ch. 12): *“We save our own humanity when we stop killing other living beings.”*
+- ***Missing*** (McKee, Political Thriller): *“Tyranny prevails because it's supported by a corrupt CIA.”*
+- ***Chinatown*** (Pessimistic): *“Evil triumphs because it's part of human nature”* (McKee) / *“Evil reigns, to fight it is folly”* (Coyne).
+- ***The Shining*** (Coyne, Horror / Punitive): *“Narcissistic self-abuse annihilates all forms of human love.”*
+- ***Death Wish*** (McKee, cautionary proof that strong craft can make even a repellent claim feel persuasive): *“Justice triumphs when citizens take the law into their own hands and kill the people who need killing.”*
 
-At crisis, Nera can turn back while the known route remains usable, saving those already aboard and abandoning those waiting, or enter the channel by making Estran's judgment operationally authoritative. Merely listening privately will not work: when their instructions conflict, the crew needs to know whose navigation to follow. She publicly transfers that authority while retaining responsibility for the passengers. The vessel survives because their distinct skills can now be coordinated under an intelligible arrangement.
+**Positive vs. negative irony (McKee, *Story*, Ch. 6):**
 
-**Working idea:** “Lives are preserved when command makes room for knowledge it cannot possess.”
-
-**Opposition:** “Lives are lost when command divides responsibility under danger.” It receives evidence through the earlier confused instruction, and remains a valid warning. The climax answers it through a specific arrangement; it does not establish that unstructured cooperation always wins.
-
-**Alternative ending, alternative meaning:** Nera conceals Estran's contribution and receives sole credit. The rescue remains real, but her public authority now depends on the lie. A later scene could show Estran refusing a ceremonial honor that requires endorsing her version. This is a different governing movement, concerning recognition and appropriation as well as rescue. Do not append it as “extra depth” unless that is the story the user wants.
-
-**Tragic variant:** She yields authority too late; the channel is no longer passable. Her recognition may be true, but recognition cannot reverse the lost opportunity. The value's destruction follows a causal history, not a cosmic claim that trust is worthless.
+- **Redemption Plots** (*Out of Africa*, *Schindler's List*, *North Dallas Forty*, *Jerry Maguire*): *“The compulsive pursuit of contemporary values—success, fortune, fame, sex, power—will destroy you, but if you see this truth in time and throw away your obsession, you can redeem yourself.”*
+- **Punitive Plots** (*Wall Street*, *Casino*, *Network*, *All That Jazz*, *The Rose*): *“If you cling to your obsession, your ruthless pursuit will achieve your desire, then destroy you.”*
 
 ## Explain the meaning to a reader
 
@@ -174,11 +191,11 @@ When expanding an interpretation, use specific events, exchanges of dialogue, re
 
 Arrange the controlling idea and its evidence for the reader; no fixed labels or sentence pattern are required. Respect spoiler constraints. For unresolved or non-dramatic work, identify what remains unsettled rather than inventing a final charge or cause.
 
-For example, support the LOTR controlling idea—“Freedom is preserved because it is given to those who give themselves; the pursuit of domination destroys the freedom it promises”—with the events that establish it:
+For example, support the LOTR controlling idea—“Freedom survives because grace finishes through mercy what self-sacrifice cannot”—with the events that establish it:
 
-> Frodo carries the Ring to destroy it, but at the decisive moment he cannot surrender it. Earlier mercy has kept Gollum alive; Gollum seizes the Ring and falls with it into the fire. The person Frodo spared completes what Frodo cannot. Frodo receives deliverance beyond his remaining strength, while Gollum's possession ends in destruction.
+> Frodo carries the Ring to destroy it, spending himself completely, yet at the decisive moment he cannot surrender it. Earlier mercy from Bilbo, Frodo, and Sam has kept Gollum alive; Gollum seizes the Ring and falls with it into the fire. The creature mercy spared unwittingly completes what Frodo's exhausted will cannot. Middle-earth receives a deliverance no character commands, while Gollum's possession ends in destruction.
 
-Now “given” names a particular relationship among prior choices, present incapacity, and an outcome no character commands. Quoting the maxim first asks a newcomer to supply that relationship unaided. Nor should the explanation turn it into a reward formula: saving the Shire does not restore Frodo's former life.
+Now “grace finishes through mercy” names a concrete relationship among self-sacrifice, earlier pity, present incapacity, and an outcome no character controls—rather than an arbitrary rescue or a reward formula. Nor does the deliverance promise personal restoration: saving the Shire does not restore Frodo's former life.
 
 This is a presentation heuristic, not a ban on thesis-first answers. A clear thesis can lead; an expert may already have the context; a request for a one-line controlling idea should receive that line directly. Do not add a plot retelling merely to satisfy the sequence. Keep the skill's machinery backstage rather than announcing that “the skill says” an interpretation is true; attribute actual sources when attribution is requested or materially needed.
 

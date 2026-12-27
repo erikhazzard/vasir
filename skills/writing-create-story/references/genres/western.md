@@ -30,4 +30,4 @@ Design implications drawn from the guide's sketches:
 - **Transition:** let changing institutions, alliances, and stories of the past determine who gains freedom.
 - **Professional:** test chosen obligations against payment, private advantage, and communal need.
 
-**Provisional controlling idea — illustrative synthesis:** The town's freedom is preserved when a hired defender forfeits payment to break the rancher's armed monopoly. **Value:** freedom. **Final charge:** preserved. **Chief cause:** costly intervention that removes the means of coercion.
+**Controlling idea:** Derive one concise sentence (`value + final charge + chief cause`) from what the Big Showdown actually secures or destroys—and why—using [controlling-idea.md](../controlling-idea.md).
