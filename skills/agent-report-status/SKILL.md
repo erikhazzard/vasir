@@ -1,6 +1,6 @@
 ---
 name: agent-report-status
-description: "Give a short fixed-shape status update while work continues (Needs you, Now, Bottleneck, Numbers, Preview, Next). Use for mid-work check-ins; not for handoffs or final reports."
+description: "Give a short fixed-shape status update while work continues (Needs you, Now, Progress, Bottleneck, Numbers, Preview, Next). Use for mid-work check-ins; not for handoffs or final reports."
 metadata:
   gc-owner: "erik"
   gc-capability: "ai-workflows"
@@ -36,6 +36,8 @@ Use these labels, in this order, each starting its own short one-two liner, so t
 
 **Now:** one line: what you are working on and the outcome it serves.
 
+**Progress:** compact progress-bar estimate across all active workstreams (e.g., `[██████░░░░] ~60% est. — Auth [██████████] done · Sync [████░░░░░░] ~40%`).
+
 **Bottleneck:** the one thing holding the outcome back, how you know, and what you are doing about it.
 
 **Numbers:** (if applicable)
@@ -46,7 +48,7 @@ Use these labels, in this order, each starting its own short one-two liner, so t
 
 How and when these were measured, in one line.
 
-**Preview:** live URL and/or screenshot path(s) of the work if relevant (share what is already live or captured; never pause work to take new ones). Otherwise leave the line out.
+**Preview:** include any relevant screenshots (already captured) and/or live URL if applicable; never pause work to capture new ones. Otherwise leave the line out.
 
 **Next:** 
 * One liner of the next most immediate work
