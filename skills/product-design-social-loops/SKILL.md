@@ -1,6 +1,6 @@
 ---
 name: product-design-social-loops
-description: Designs/audits self-reinforcing social, creator-supply, and playable loops and plans consumer-app acquisition. Use for invite/share/challenge/co-play/UGC/social-proof mechanics, graph density, creator upside, leakage, non-defensible growth, consumer-app marketing, promotional creator campaigns, or acquisition funnels.
+description: "Design or audit self-reinforcing social, creator-supply, and playable loops plus consumer-app acquisition funnels: invites, shares, UGC, graph density, social cover, and creator campaigns."
 license: MIT
 metadata:
   gc-owner: "erik"

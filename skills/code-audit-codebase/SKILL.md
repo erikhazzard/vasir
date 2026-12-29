@@ -1,6 +1,6 @@
 ---
 name: code-audit-codebase
-description: "Review or audit existing code, a diff or a subsystem for bugs, design defects, unnecessary work and what can be simplified or deleted. Use whenever someone asks to review a change, asks whether code is ready to merge or production-ready, asks what should change or how to improve maintainability, or asks whether something such as a cache, a flag or a layer can be removed, even if they never say audit. Reports evidence-backed recommendations and does not modify the audited code. Not for implementing a change or explaining a concept."
+description: "Audit code, a diff, or a subsystem (read-only) for bugs, design defects, unnecessary work, and what to simplify or delete. Use for merge/prod readiness, maintainability, or removal checks; not for implementing changes."
 license: MIT
 metadata:
   gc-owner: "erik"

@@ -1,6 +1,6 @@
 ---
 name: game-design-ai
-description: "Designs, critiques, and tunes deterministic classical game AI: enemies, companions, NPCs, bots, encounter directors, perception/fairness models, and scripted autoplay/QA agents. Use when architecting gameplay AI behavior, fixing unfair or dumb enemy tactics, balancing difficulty/pacing directors, or designing deterministic autoplay and exploit-testing harnesses. Not for training neural/RL policies or self-play ML loops, nor for general non-game software agents."
+description: "Design, critique, and tune deterministic classical game AI: enemies, companions, NPCs, bots, encounter directors, perception/fairness, and scripted autoplay/QA agents. Not for neural/RL training or general software agents."
 license: MIT
 metadata:
   gc-owner: "erik"

@@ -1,6 +1,6 @@
 ---
 name: code-analyze-failure
-description: Keep what a failure taught, after it is fixed. Use after a bug fix, incident or regression, or when asked why something broke, to run a root cause analysis that separates evidence from inference and turns the cause into layers of prevention; or to write or update a durable incident postmortem that preserves the ruled-out hypotheses, the misleading signals, the proven mechanism and the fast path for next time. A postmortem is written when asked for, or when the diagnosis would be expensive or dangerous to work out again; a routine bug nobody asked about gets none. Not for finding or fixing the bug.
+description: "Run a post-fix root cause analysis separating evidence from inference into prevention layers, or write/update a durable incident postmortem (only when asked or diagnosis is costly to re-derive). Not for finding/fixing the bug."
 license: MIT
 metadata:
   gc-owner: "erik"

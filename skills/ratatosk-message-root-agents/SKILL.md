@@ -1,6 +1,6 @@
 ---
 name: ratatosk-message-root-agents
-description: Autonomous cross-tab messaging and coordination between independent Ratatosk-managed Codex, native Claude, and Antigravity (Rata or agy) sessions. Use when sending messages, steering work, delegating tasks, reading replies, or coordinating tabs across Ratatosk; not for spawned subagents in the same collaboration tree.
+description: "Coordinate independent Ratatosk-managed Codex, Claude, and Antigravity tabs via semantic send, UUID receipts, and reply waits. Not for native subagents in the same tree."
 license: MIT
 metadata:
   gc-owner: "erik"

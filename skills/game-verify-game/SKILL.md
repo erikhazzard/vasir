@@ -1,6 +1,6 @@
 ---
 name: game-verify-game
-description: Judge a game that already runs, or footage of one, from play and evidence. Use to run end-to-end browser-game QA and return one release verdict, only when game QA or complete verification of a game feature is explicitly asked for; to audit whether a first-time player understands a first playable and wants another try, before claiming initialization, a vertical slice, publish readiness or handoff; or, when asked, to turn supplied gameplay footage into evidence-cited analysis or a reconstruction spec. First-playable and footage analysis only judge; QA can also set up its test rig and coordinate fixes and re-verification. Not for tooling, build scripts, infrastructure or non-game code, and not for design critique with no build or footage.
+description: "Judge a running game or gameplay footage from play and evidence: browser-game QA with release verdict (when explicitly asked), first-playable comprehension audit, or footage analysis/reconstruction spec. Not for non-game code or design without a build/footage."
 license: MIT
 metadata:
   gc-owner: "erik"

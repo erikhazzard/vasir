@@ -1,6 +1,6 @@
 ---
 name: agent-write-prompts
-description: "Write, analyze or repair the instructions agents run on. Use to analyze a prompt or prompt chain for failure modes without rewriting it; to rewrite a prompt from such an analysis; to reconstruct a reusable prompt from output that worked; to write an expert persona or the framing of a system prompt; or to write, audit or decline a folder AGENTS.md as a steering map for one subtree. Not for designing, debugging or analyzing a skill, which is `agent-create-skill`, and not for a repository's root AGENTS file."
+description: "Analyze, rewrite, or reverse-engineer agent prompts, write expert personas/system framing, or author/audit a subtree folder AGENTS.md. Not for skills (agent-create-skill) or root AGENTS.md."
 license: MIT
 metadata:
   gc-owner: "erik"

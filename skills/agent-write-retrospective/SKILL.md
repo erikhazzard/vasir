@@ -1,6 +1,6 @@
 ---
 name: agent-write-retrospective
-description: "Produces a private retrospective of Claude and Codex work across accounts and machines. It answers what was asked for, where the agents spent their time, which outcomes can be verified, which problems kept interrupting the work, and what each activity cost in tokens and API-equivalent dollars. It ends with the few changes that evidence supports. Use when asked for an agent retrospective, a weekly or periodic review of agent work, agent-hours, token usage or token cost by activity, or the recurring friction across sessions. Not for a status update on work in progress, which is agent-report-status."
+description: "Produce a private cross-account retrospective of Claude and Codex work: requests, agent-hours, verified outcomes, recurring friction, and token/USD cost by activity. Not for mid-task check-ins (agent-report-status)."
 metadata:
   gc-owner: "erik"
   gc-capability: "ai-workflows"

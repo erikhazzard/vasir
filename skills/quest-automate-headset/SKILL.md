@@ -1,6 +1,6 @@
 ---
 name: quest-automate-headset
-description: "Operates physical Meta Quest 2, Quest 3, and Quest 3S headsets headlessly via ADB, Oculus Browser CDP, and Meta VR CLI (`metavr`) using a bundled zero-dependency CLI for preflight, prep/restore, keep-awake, zero-gesture WebXR launch, VrApi FPS timing, live JS/console inspection, rectilinear `metacam` screenshots/video, and native Perfetto GPU profiling. Use when setting up, keeping awake, debugging, screenshotting, or profiling WebXR or native apps on a physical Quest headset in any repository; not for desktop-only IWER simulation or 3D GLB mesh optimization."
+description: "Operate physical Meta Quest 2/3/3S headsets headlessly via bundled CLI (ADB, Oculus Browser CDP, metavr): preflight, keep-awake, zero-gesture WebXR launch, VrApi FPS, JS/console inspection, metacam capture, and Perfetto GPU profiling. Not for desktop IWER or GLB optimization."
 license: MIT
 metadata:
   gc-owner: "erik"

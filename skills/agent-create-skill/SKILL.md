@@ -1,6 +1,6 @@
 ---
 name: agent-create-skill
-description: Designs, rewrites, audits, and debugs reusable agent skills by encoding expert judgment into decision steering. Use when creating skills, preparing expert interviews for skills, extracting durable doctrine, fixing triggers, choosing granularity, or pruning manifests; and, only when explicitly asked, to analyze an existing skill for its highest-leverage gaps.
+description: "Design, rewrite, audit, and debug reusable agent skills by encoding expert judgment into decision steering: interviews, doctrine, triggers, granularity, and manifest pruning."
 license: MIT
 metadata:
   gc-owner: "erik"

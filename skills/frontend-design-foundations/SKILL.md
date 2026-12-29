@@ -1,6 +1,6 @@
 ---
 name: frontend-design-foundations
-description: "Build interfaces that look designed, not generated. Use whenever frontend UI is built, edited, polished or reviewed: components, forms, layouts, pages, interaction states, responsive behavior, touch, keyboard, focus and accessibility; for a game interface: a menu, a HUD, an inventory or a character screen, on a TV with a controller, a handheld or a phone; when writing HTML or CSS, or starting a frontend project, component library, visual identity or CSS architecture from nothing: one committed aesthetic direction, canonical BEM markup, class naming, design tokens and shadows; when adding, reviewing or fixing interface animation: transitions, easing, durations, springs, choreography, motion tokens and performance; or when choosing fonts, type scales, hierarchy and numerals, shipping web fonts, or making text survive localization. Holds the rules for what no interface ships, with specific numbers."
+description: "Build, polish, or review web/game UI that looks designed, not generated: components, layouts, states, accessibility, game HUDs/menus, BEM HTML/CSS, tokens, shadows, motion, and typography. Holds strict anti-slop rules and specific values."
 license: MIT
 metadata:
   gc-owner: "erik"

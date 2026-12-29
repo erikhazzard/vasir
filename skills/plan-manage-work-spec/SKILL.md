@@ -1,6 +1,6 @@
 ---
 name: plan-manage-work-spec
-description: Create, maintain, review, or implement a work spec that preserves the requested outcome across substantial work and context changes. Use when asked to plan a substantial feature, revise or audit its spec, or begin, continue, or resume implementation from a spec. Also use to design the proof for a spec, build a proof harness an eval plan names, recover where the work stands after lost context, or give an independent ship or no-ship judgment. Small self-contained tasks do not require a work spec.
+description: "Create, maintain, audit, or implement a substantial feature work spec, design proof gates/harnesses, recover context after loss, or issue an independent ship/no-ship gate. Skip for small self-contained tasks."
 license: MIT
 metadata:
   gc-owner: "erik"

@@ -1,6 +1,6 @@
 ---
 name: code-audit-pr
-description: "Adversarially audit a pull request, branch, or commit range for bugs, specification gaming, rigged tests, architectural dead-ends, and performance cliffs, returning an evidence-backed merge verdict. Use when asked to review, audit, red-team, or gate a PR before merge; reports findings without repairing, posting, or merging. For whole-subsystem simplification or redesign without a merge decision, use code-audit-codebase."
+description: "Adversarially audit a PR, branch, or commit range (read-only) for bugs, spec gaming, rigged tests, architectural dead-ends, and perf cliffs with a merge verdict. For non-PR subsystem redesign, use code-audit-codebase."
 license: MIT
 metadata:
   gc-owner: "erik"
@@ -76,7 +76,7 @@ Assume this PR was written at the same time by a **careless junior engineer** an
 7. **Attribute against `base`, try to kill every finding, and keep boundaries clean.**
    - Distinguish defects, lock-in, and scaling regressions **introduced, worsened, newly exposed, or depended on** by this PR from pre-existing debt and environment failures.
    - Build the strongest innocent explanation for each suspicion (upstream guard, static bound, real requirement) and check it. Separate **FACT** (`file:line` / observed output), **INFERENCE**, and **ASSUMPTION / UNKNOWN**. Prefer owner-level fixes or deleting/collapsing a bad layer over patch-staircase workarounds.
-   - **Sibling skills & council discipline:** Own the PR decision directly—no companion skill is required. Name a specialist only for a specific unresolved deep-domain question (`$code-audit-codebase` for whole-subsystem simplification/accretion sweeps; `$code-audit-security`, `$code-audit-tests`, `$node-audit-backend-performance`, or `$threejs-improve-performance` for deep domain blind spots); never claim an unavailable specialist ran. When acting as council lead (`$agent-run-review-council`), challenge and deduplicate independent findings and evaluate cuts before patches; if you are already a delegated fresh reviewer, perform that challenge directly—never spawn nested reviewers or claim independent corroboration.
+   - **Sibling skills & council discipline:** Own the PR decision directly—no companion skill is required. Name a specialist only for a specific unresolved deep-domain question (`$code-audit-codebase` for whole-subsystem simplification/accretion sweeps; `$code-audit-security`, `$code-audit-tests`, or `$threejs-improve-performance` for deep domain blind spots); never claim an unavailable specialist ran. When acting as council lead (`$agent-run-review-council`), challenge and deduplicate independent findings and evaluate cuts before patches; if you are already a delegated fresh reviewer, perform that challenge directly—never spawn nested reviewers or claim independent corroboration.
 
 ## Severity calibration & precision
 

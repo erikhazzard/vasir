@@ -1,6 +1,6 @@
 ---
 name: frontend-visualize-data
-description: "Explain data or a concept by showing it. Use to design, build, audit, or critique a web chart, data visualization, dashboard, data story, editorial visual essay, bespoke D3/SVG/Canvas graphic, interactive web/SVG system or process diagram, or offline D3-first interactive article (explorable explanation, visual tutorial, or live simulation). Not for general app UI or game HUDs (frontend-design-foundations), backend architecture decisions (plan-design-backend-architecture), Markdown/Mermaid repo doc sketches, code-quality PR reviews (code-audit-codebase), terminal dashboards (code-design-cli), or gameplay footage analysis (game-verify-game)."
+description: "Design, build, or critique web charts, dashboards, data stories, bespoke D3/SVG/Canvas graphics, interactive system diagrams, or offline explorable articles. Not for general UI/HUDs (frontend-design-foundations), Mermaid docs, or PR reviews."
 license: MIT
 metadata:
   gc-owner: "erik"

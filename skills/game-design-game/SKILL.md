@@ -1,6 +1,6 @@
 ---
 name: game-design-game
-description: "Decide what a game is, before or while it is built. Use to establish or revise a game's concept, design brief, core mechanics and scope; to bring genre knowledge (platformer, roguelike, idle, tower defense, endless runner, grid puzzle, auto-battler, MMO) to a design, tuning or critique decision; to model systems with explicit state, resources, randomness and invariants; to balance economy and progression: XP, currencies, sinks, unlock trees, difficulty, reward schedules, prestige; to design a first level that teaches through play; to architect narrative and canon for a world that runs for years; and to art-direct: visual identity, shape language, materials, composition, readability, art specs and art briefs. They design, model, tune and critique, a playable build's look included, and systems and economy carry production JavaScript. Not for assembling a whole game or for a release verdict."
+description: "Decide what a game is before or during builds: concept, core mechanics, genre playbooks, systems modeling, economy/progression balancing, onboarding, everlasting narrative, and art direction. Not for assembling builds (game-build-game) or QA verdicts."
 license: MIT
 metadata:
   gc-owner: "erik"

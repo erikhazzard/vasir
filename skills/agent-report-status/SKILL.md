@@ -1,6 +1,6 @@
 ---
 name: agent-report-status
-description: "Gives a short status update in a fixed shape while the work carries on. Use when asked, in the middle of ongoing work, for a status update, a progress report, a check-in, where things stand, what you are working on, or what the bottleneck is. Not for a handoff, for recovering a lane after lost context, or for the report at the end of a task."
+description: "Give a short fixed-shape status update while work continues (Needs you, Now, Bottleneck, Numbers, Preview, Next). Use for mid-work check-ins; not for handoffs or final reports."
 metadata:
   gc-owner: "erik"
   gc-capability: "ai-workflows"

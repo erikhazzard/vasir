@@ -1,6 +1,6 @@
 ---
 name: writing-style-prose
-description: Writes prose in one of five house voices, lyrical fiction, lyrical realism, narrative journalism, explanatory and technical prose, and the house voice for players and users. Use for fantasy or real-world storyteller fiction (in the vein of The Name of the Wind), reported narrative, columns and newsletters, technical explanations, docs and reviews, or in-game and in-app copy.
+description: "Write prose in one of five house voices: lyrical fiction (Rothfuss-vein), lyrical realism, narrative journalism, explanatory/technical prose, or player/user copy."
 license: MIT
 metadata:
   gc-owner: "erik"

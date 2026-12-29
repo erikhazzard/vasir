@@ -6,7 +6,7 @@ The earlier Vasir repository, now [vasir-archive](https://github.com/erikhazzard
 | --- | --- |
 | `agents__creating-folder-agents` | `agent-write-prompts` (folder-agents) |
 | `art-direction__defining-game-art` | `game-design-game` (art-briefs) |
-| `audit__optimizing-node-backend` | `node-audit-backend-performance` |
+| `audit__optimizing-node-backend` | Retired. No successor. |
 | `audit-ai-code-accretion` | `code-audit-codebase` |
 | `audited-pdf-to-markdown` | `pdf-convert-to-markdown` |
 | `code__auditing` | `code-audit-codebase` |

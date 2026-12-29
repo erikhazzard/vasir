@@ -1,6 +1,6 @@
 ---
 name: game-build-game
-description: "Build a playable game and make it feel right. Use to create a game, rescue a prototype, or raise a whole build's quality through play, critique and repair; or to design, implement, diagnose or tune one part of one: the core loop, pacing, session flow and input-to-feedback timing; combat, damage, hitboxes, health, combos and cooldowns; items, inventory, equipment, crafting and drag-and-drop; loot, drop tables, rarity, pity and reward fanfare; seeded procedural levels, terrain, dungeons, waves and placement; game feel, impact, camera response and feedback; grabbing, holding, throwing, two-hand handling and telekinesis of physics objects in Three.js and WebXR with Rapier; and results, victory, game-over, reward and share screens. A fix inside one of these systems goes to that system's procedure; orchestration is not for an isolated bug, a UI edit or performance diagnosis. Not for deciding what the game is or for a release verdict on a build."
+description: "Build or polish a playable game across core loop, combat, inventory, loot, procedural levels, game feel/juice, Three.js/Rapier/WebXR physics interaction, and end screens. Not for game concept/design (game-design-game) or release QA verdicts (game-verify-game)."
 license: MIT
 metadata:
   gc-owner: "erik"

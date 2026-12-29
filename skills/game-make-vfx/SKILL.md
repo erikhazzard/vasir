@@ -1,6 +1,6 @@
 ---
 name: game-make-vfx
-description: "Designs, builds, and repairs readable game VFX across choreography, silhouettes, effect materials, shaders, atlases, and coexistence. Use when making or fixing spells, impacts, telegraphs, auras, buffs, shields, AoEs, beams, trails, slashes, decals, fire, smoke, weather, particles, weapon enchantments, or effect shaders, or resolving misleading coverage, additive blowout, or visual clutter. Not for whole-game art direction, cross-channel juice/camera/audio tuning, gameplay hitbox or damage rules, UI/HUD layout or interface motion, or general GPU profiling."
+description: "Design, build, and repair readable game VFX: spells, impacts, telegraphs, auras, AoEs, beams, trails, slashes, decals, fire/smoke/particles, and effect shaders/atlases. Not for whole-game art direction, hitbox/damage rules, UI motion, or general GPU profiling."
 license: MIT
 metadata:
   gc-owner: "erik"

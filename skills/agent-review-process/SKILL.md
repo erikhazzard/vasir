@@ -1,6 +1,6 @@
 ---
 name: agent-review-process
-description: "Reviews an active agent or swarm workflow in flight and proposes up to three concrete ways to shorten verified feedback cycles and iterate faster without weakening verification. Use when asked—by a user, another agent, or a recurring schedule—for a high-level view of your current process and how to improve iteration speed, shorten feedback loops, or remove workflow friction. Not for a progress check-in (agent-report-status), a cross-session retrospective (agent-write-retrospective), or auditing code."
+description: "Review an active agent or swarm loop in flight and propose up to 3 concrete ways to iterate faster without weakening verification. Use when asked by user, agent, or schedule; not for status check-ins (agent-report-status) or code audits."
 metadata:
   gc-owner: "erik"
   gc-capability: "ai-workflows"
