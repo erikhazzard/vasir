@@ -11,7 +11,7 @@
 - [What Makes This S-Tier](#what-makes-this-s-tier)
 - [Reusable Grammar](#reusable-grammar)
 
-This reference is the benchmark for S-tier platformer onboarding. It is not here because Mega Man X is flawless or because every game should copy its highway, mentor rescue, wall pit, or boss select. It is here because the opening sequence aligns five things unusually well:
+This reference encodes the design philosophy popularized in **Egoraptor's *"Sequelitis: Mega Man Classic vs. Mega Man X"* level-design video** (`https://www.youtube.com/watch?v=8FpigqfcvlM`). It is a benchmark for **playable conveyance and level design across a whole game**—not merely a first-level tutorial, and not because every game should copy its highway, mentor rescue, wall pit, or boss select. It is here because the sequence aligns five things unusually well:
 
 1. Mechanical learning.
 2. World-rule learning.

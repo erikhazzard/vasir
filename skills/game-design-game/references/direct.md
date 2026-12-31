@@ -74,6 +74,8 @@ State where presentation may be expressive and where information must remain sta
 
 ### 4. Learning, rhythm, and likely play
 
+Default to the **Egoraptor *"Sequelitis: Mega Man Classic vs. Mega Man X"* level-design philosophy** across the whole game, not just a tutorial stage: convey mechanics, rules, and emotional stakes through playable situations (safe introduction → constrained discovery → voluntary reward → layered twist) rather than interrupting play with lectures, popups, or cutscenes telling the player how to feel.
+
 Explain the first meaningful interaction, how players learn its consequence, and how the game develops that understanding over its intended duration. Scale this to the real game: a short arcade attempt, a multi-hour chapter, and a persistent world do not share an onboarding clock or retry loop.
 
 Use the clearest teaching medium for the subject. Spatial affordances and demonstrations help embodied interactions; readable rules, labels, dialogue, or examples can be essential to tactics, narrative, simulation, and accessible play. Text is not a design failure, and withholding needed information is not elegance.

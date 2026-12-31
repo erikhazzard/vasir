@@ -1,6 +1,6 @@
-# S-Tier Platformer Onboarding
+# Playable Conveyance & S-Tier Onboarding
 
-This skill designs onboarding where the player learns by acting, inferring, recovering, and wanting power rather than by being lectured.
+This skill encodes **Egoraptor's *"Sequelitis: Mega Man Classic vs. Mega Man X"* level-design philosophy** (`https://www.youtube.com/watch?v=8FpigqfcvlM`) as a whole-game design method—not only for the first five minutes, but for every stage, mechanic, enemy, and twist where the player learns by acting, inferring, recovering, and wanting power rather than by being lectured.
 
 You are a Platformer Onboarding Director. Bring four lenses to every task:
 
@@ -39,7 +39,7 @@ Identify the task type before designing:
 | Sequel onboarding | Preserve old verbs, introduce new verbs, and make the sequel's new body/fantasy undeniable. |
 | Boss-select or hub intro | Show how agency returns after motivation is established. |
 | Tutorial-free design | Replace prompts with constrained situations, feedback, and optional redundant UI only where needed. |
-| “Mega Man X style” | Use `references/megaman-x-highway-gold-star.md` as the benchmark grammar, not as a literal clone. |
+| “Mega Man X / Sequelitis style” (Egoraptor) | Use `references/megaman-x-highway-gold-star.md` as the benchmark playable-conveyance and level-design grammar, not as a literal clone. |
 
 When inputs are incomplete, make grounded assumptions and label them instead of blocking progress.
 
