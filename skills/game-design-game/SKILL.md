@@ -1,6 +1,6 @@
 ---
 name: game-design-game
-description: "Decide what a game is before or during builds: concept, core mechanics, level design & playable conveyance (Egoraptor's Sequelitis / Mega Man X philosophy), genre playbooks, systems modeling, economy/progression balancing, onboarding, everlasting narrative, and art direction. Use whenever doing game design or level design; not for assembling builds (game-build-game) or QA verdicts."
+description: "Game and level design across mechanics, playable conveyance, systems, economy, onboarding, narrative, and art direction. Use for any game or level design; not for builds (game-build-game) or QA."
 license: MIT
 metadata:
   gc-owner: "erik"
